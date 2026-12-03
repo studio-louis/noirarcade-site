@@ -1,0 +1,6 @@
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.noirarcade\.com$ [NC]
+RewriteRule ^(.*)$ https://noirarcade.com/$1 [R=301,L]

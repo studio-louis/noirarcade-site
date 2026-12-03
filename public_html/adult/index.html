@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>大人エリア（18歳以上） | NOIR ARCADE</title>
+<meta name="theme-color" content="#0b0b0f">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">NOIR<span>ARCADE</span></a>
+  <nav><a href="/#games">ゲーム</a><a href="/adult/">大人エリア</a><a href="/about.html">このサイトについて</a></nav>
+</header>
+<div class="gate" id="gate">
+  <p class="eyebrow" style="color:#e46b5d">ADULT AREA ／ 18+</p>
+  <h1>年齢の確認</h1>
+  <p>この先は、色気のある演出を含む作品のエリアです。<br>露骨な性的表現はありませんが、18歳未満の方はご利用いただけません。</p>
+  <p style="margin-top:14px">あなたは18歳以上ですか？</p>
+  <div class="row"><button class="yes" id="yes">はい、18歳以上です</button><button class="no" id="no">いいえ</button></div>
+</div>
+<main id="area" hidden>
+  <h2 class="sec">ADULT AREA<span>大人エリア（18歳以上）</span></h2>
+  <!-- 広告枠（忍者AdMax・アダルト属性）: このエリアにはアダルト属性の枠だけを置く -->
+  <div class="ad-slot" data-admax="adult-top" hidden></div>
+  <div class="grid">
+    <div class="card soon"><div class="thumb"><span class="soon-label">COMING SOON</span><span class="rate r18">18+</span></div>
+      <div class="meta"><h3>準備中</h3><p>大人エリアの最初の作品を制作しています。</p><span class="tags">近日公開</span></div></div>
+  </div>
+</main>
+<script>
+(function(){
+  var k='noir_age_ok';
+  function open(){document.getElementById('gate').hidden=true;document.getElementById('area').hidden=false;}
+  try{if(sessionStorage.getItem(k)==='1')open();}catch(e){}
+  document.getElementById('yes').onclick=function(){try{sessionStorage.setItem(k,'1');}catch(e){}open();};
+  document.getElementById('no').onclick=function(){location.href='/';};
+})();
+</script>
+<footer>
+  <nav><a href="/about.html">このサイトについて</a><a href="/privacy.html">プライバシーポリシー</a><a href="/terms.html">利用規約</a></nav>
+  <p>© 2026 NOIR ARCADE</p>
+</footer>
+</body>
+</html>

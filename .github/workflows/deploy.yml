@@ -1,0 +1,47 @@
+# main に入った public_html/ の中身をサーバー（noirarcade.com）へ送ります。
+# ・サーバーのファイルは消しません（送るのは追加と上書きだけ）
+# ・コミットメッセージに [skip deploy] があると送りません
+# ・Actions 画面の「Run workflow」から手動でも送れます
+name: サーバーへ自動アップロード
+
+on:
+  push:
+    branches: [main]
+    paths: ['public_html/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: xserver
+  cancel-in-progress: false
+
+env:
+  XS_USER: nachubio   # サーバーID
+  XS_PORT: "10022"
+  REMOTE_DIR: noirarcade.com/public_html
+
+jobs:
+  deploy:
+    if: ${{ !contains(github.event.head_commit.message, '[skip deploy]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SSHの準備
+        env:
+          KEY: ${{ secrets.XSERVER_SSH_KEY }}
+        run: |
+          test -n "$KEY" || { echo "::error::Secret XSERVER_SSH_KEY が登録されていません（ayudar-site と同じ鍵を登録してください）"; exit 1; }
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/xserver
+          chmod 600 ~/.ssh/xserver
+          ssh-keyscan -p "$XS_PORT" "$XS_USER.xsrv.jp" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: アップロード
+        run: |
+          rsync -rlptvz --chmod=D755,F644 \
+            -e "ssh -i $HOME/.ssh/xserver -p $XS_PORT -o BatchMode=yes" \
+            public_html/ "$XS_USER@$XS_USER.xsrv.jp:$REMOTE_DIR/"
+
+      - name: 後片付け
+        if: always()
+        run: rm -f ~/.ssh/xserver
