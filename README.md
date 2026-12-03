@@ -1,6 +1,8 @@
 # NOIR ARCADE（noirarcade.com）
 
-大人向けブラウザゲームサイト。`public_html/` の中身が main に入ると、GitHub Actions がエックスサーバー（nachubio.xsrv.jp の `noirarcade.com/public_html`）へ自動で送ります。
+大人向けブラウザゲームサイト。`public_html/` の中身が main に入ると、サーバー側のCronが10分ごとに main の最新版を取りに来て反映します（鍵やパスワードは使いません）。
+
+**このリポジトリは公開です。パスワード・APIキー・広告の管理画面情報などは絶対に入れないこと。**
 
 - 表現の上限は CERO D（17歳以上）相当。R18/Z相当は扱わない。全作品に対象年齢を表示。
 - 色気のある作品は `public_html/adult/`（18歳確認つきの大人エリア）へ。広告枠もアダルト属性はここだけ。
@@ -13,4 +15,4 @@
 | `public_html/adult/` | 大人エリア（年齢確認） |
 | `public_html/about.html` ほか | このサイトについて・プライバシーポリシー・利用規約 |
 
-初回だけ：リポジトリの Settings → Secrets and variables → Actions に `XSERVER_SSH_KEY`（ayudar-site と同じ秘密鍵）を登録する。
+反映のしくみ：Cronが GitHub の main の最新コミットを確認し、前回と違えば `public_html/` の中身を上書きします（サーバー側のファイルは消しません）。
