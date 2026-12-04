@@ -1,3 +1,4 @@
 User-agent: *
-Disallow: /adult/
+Allow: /
+
 Sitemap: https://noirarcade.com/sitemap.xml

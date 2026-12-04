@@ -3,8 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ラストオーダー | NOIR ARCADE</title>
-<meta name="description" content="雨の夜の小さなバー。指先でボトルを傾け、グラスの線ぴったりに注ぐ。注ぐ勢いと止めどきで勝負する、大人のためのバーテンダーゲーム。">
+<title>ラストオーダー｜無料のバーテンダー・カクテルゲーム | NOIR ARCADE</title>
+<meta name="description" content="雨の夜の小さなバーで、指先でボトルを傾けてグラスの線ぴったりに注ぐ無料ブラウザゲーム。ハイボールやマティーニなど10種類以上のカクテルを作る、大人のためのバーテンダーゲーム。">
+<link rel="canonical" href="https://noirarcade.com/games/lastorder/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ラストオーダー｜無料のバーテンダー・カクテルゲーム">
+<meta property="og:description" content="雨の夜の小さなバーで、指先でボトルを傾けてグラスの線ぴったりに注ぐ無料ブラウザゲーム。ハイボールやマティーニなど10種類以上のカクテルを作る、大人のためのバーテンダーゲーム。">
+<meta property="og:url" content="https://noirarcade.com/games/lastorder/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/lastorder.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/games/lastorder/#game","name":"ラストオーダー","url":"https://noirarcade.com/games/lastorder/","description":"雨の夜の小さなバーで、指先でボトルを傾けてグラスの線ぴったりに注ぐ無料ブラウザゲーム。ハイボールやマティーニなど10種類以上のカクテルを作る、大人のためのバーテンダーゲーム。","image":"https://noirarcade.com/assets/og/lastorder.jpg","inLanguage":"ja","genre":["アクション","パズル"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 15+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"author":{"@id":"https://noirarcade.com/#org"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png","email":"contact@noirarcade.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"ラストオーダー","item":"https://noirarcade.com/games/lastorder/"}]}]}
+</script>
 <meta name="theme-color" content="#0b0b0f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
@@ -55,6 +70,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .list b{color:var(--ink);font-weight:600}
 @media (max-height:560px){.screen{justify-content:flex-start}.screen h1{font-size:30px}.screen p{font-size:13px;line-height:1.7}.shop{grid-template-columns:1fr 1fr;width:min(720px,100%)}.bt i{height:20px}.btn{padding:9px 18px}}
 .art{width:min(340px,76vw);aspect-ratio:16/10;border:1px solid #3a2c1c;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 60px rgba(201,164,92,.12);overflow:hidden;flex-shrink:0}.art svg{display:block;width:100%;height:100%}@media (max-height:700px){.art{display:none}}
+.info{width:min(440px,100%);text-align:left;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}.info summary{cursor:pointer;text-align:center;letter-spacing:.1em;list-style-position:inside}.info h2{font-size:15px;letter-spacing:.06em;margin:12px 0 6px}.info ol{padding-left:1.4em;line-height:1.8}.info p{font-size:12px;margin-top:8px;line-height:1.8}.info a{color:var(--gold)}
 </style>
 <script>(function(){var o={passive:false},d=document;function stop(e){if(e.cancelable)e.preventDefault();}
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){d.addEventListener(t,stop,o);});
@@ -110,6 +126,14 @@ window.addEventListener('orientationchange',function(){setTimeout(reset,300);});
   <div class="row"><button class="btn main" id="bStart">店を開ける</button></div>
   <div class="shop" id="shop"></div>
   <p style="font-size:12px">到達 <span id="tBest">NIGHT 1</span> ／ <span class="rate">対象年齢 15+</span><br><span id="tKeys"></span></p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>ラストオーダーの遊び方</h2>
+    <ol><li>お客の注文が入ったら、画面を押してボトルを傾けます。下へ引くほど勢いよく注がれます。</li><li>酒は少し遅れてグラスに届きます。線の手前で手を離し、ぴったりで止めればPERFECT。</li><li>ハイボール、ジントニック、ネグローニ、マンハッタンなど、夜が進むほどメニューが増えます。層を重ねるカクテルは勢いを抑えて注ぎます。</li><li>一晩の売上目標を達成すると次の夜へ。チップは店の金庫に貯まり、手の感覚やルーペ、ジャズのレコードなど店の強化に使えます。</li></ol>
+    <p>PC：マウスを押して注ぐ（下へ引くほど勢い）、スペース長押しでも可 ／ 数字キーでボトル持ち替え ／ Enterで出す</p>
+    <p>ジャンル：アクション・パズル ／ プレイ時間：1日約2分 ／ 対象年齢：15+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p>お酒を題材にしているため15歳以上を対象にしています。実在の飲酒をすすめるものではありません。</p>
+    <p><a href="/">NOIR ARCADEのほかのゲームを見る</a></p>
+  </details>
 </div>
 
 <div class="screen" id="sOver">
