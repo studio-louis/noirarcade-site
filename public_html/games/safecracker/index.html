@@ -41,7 +41,6 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 82px);transform:translateX(-50%);font-size:13px;color:var(--dim);letter-spacing:.08em;text-align:center;pointer-events:none;width:92%;line-height:1.7}
 .back{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 10px);font-size:12px;color:var(--dim);text-decoration:none;letter-spacing:.1em;z-index:6}
 .rate{display:inline-block;border:1px solid var(--dim);color:var(--dim);font-size:11px;padding:2px 6px;letter-spacing:.1em}
-.ad-box{width:300px;height:250px;overflow:hidden;position:relative;transform:translateZ(0)}.ad-box>*,.ad-box iframe,.ad-box img{max-width:300px!important;max-height:250px!important}@media (max-width:560px){.ad-box{transform:scale(.8);transform-origin:top center;margin-bottom:-50px}}
 </style>
 <script>(function(){var o={passive:false},d=document;function stop(e){if(e.cancelable)e.preventDefault();}
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){d.addEventListener(t,stop,o);});
@@ -97,7 +96,7 @@ window.addEventListener('orientationchange',function(){setTimeout(reset,300);});
   <div class="big" id="oLoot">$0</div>
   <p id="oText"></p>
   <div class="row"><button class="btn main" id="bAgain">隠れ家へ戻る</button></div>
-  <div class="ad" style="flex-shrink:0;margin-top:6px;display:flex;flex-direction:column;align-items:center"><span style="display:block;font-size:10px;color:#6b6458;letter-spacing:.2em">広告</span><div class="ad-box"><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div></div>
+  <div class="ad" style="flex-shrink:0;margin-top:6px;display:flex;flex-direction:column;align-items:center"><span style="display:block;font-size:10px;color:#6b6458;letter-spacing:.2em">広告</span><div class="ad-box" style="width:240px;height:200px;overflow:hidden;position:relative;margin:0 auto;contain:paint"><div class="ad-in" style="position:absolute;left:0;top:0;width:300px;transform-origin:0 0;transform:scale(.8)"><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div></div><script>(function(){var b=document.currentScript.previousElementSibling;if(!b||b.className!=='ad-box'){b=document.currentScript.parentNode.querySelector('.ad-box');}if(!b)return;var i=b.firstElementChild;function f(){var T=innerWidth<=560?240:300,s=parseFloat((i.style.transform.match(/scale\(([\d.]+)/)||[0,1])[1])||1,r=i.getBoundingClientRect(),W=300,H=250;i.querySelectorAll('*').forEach(function(e){var q=e.getBoundingClientRect();if(!q.width||!q.height)return;W=Math.max(W,(q.right-r.left)/s);H=Math.max(H,(q.bottom-r.top)/s);});var n=Math.min(T/W,T*250/300/H);var v='scale('+n.toFixed(4)+')';if(i.style.transform!==v)i.style.transform=v;b.style.width=T+'px';b.style.height=Math.round(T*250/300)+'px';}var k=0,t=setInterval(function(){f();if(++k>40)clearInterval(t);},300);addEventListener('resize',f);addEventListener('load',f);(window.__adfit=window.__adfit||[]).push(f);try{new MutationObserver(f).observe(i,{childList:true,subtree:true})}catch(e){}f();})();</script></div>
 </div>
 
 <script>
@@ -247,7 +246,7 @@ function endScreen(sub,title,loot,text){
   mode='over';$('ctrl').style.display='none';$('hud').style.display='none';hint('');
   $('oSub').textContent=sub;$('oTitle').textContent=title;$('oLoot').textContent=loot;$('oText').innerHTML=text;show('sOver');
 }
-function show(id){['sTitle','sClear','sOver'].forEach(function(s){$(s).classList.toggle('on',s===id);});}
+function show(id){['sTitle','sClear','sOver'].forEach(function(s){$(s).classList.toggle('on',s===id);});(window.__adfit||[]).forEach(function(f){f();});}
 
 /* ---------- shop ---------- */
 var ITEMS=[

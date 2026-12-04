@@ -45,7 +45,6 @@ a.card:hover{border-color:var(--gold);transform:translateY(-3px)}
 .rating .rate{min-width:44px;text-align:center}
 .note{margin-top:18px;font-size:12px;color:var(--dim)}
 .ad-slot{max-width:1080px;margin:40px auto 0;padding:0 10px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
-.ad-box{width:300px;height:250px;overflow:hidden;position:relative;transform:translateZ(0)}.ad-box>*,.ad-box iframe,.ad-box img{max-width:300px!important;max-height:250px!important}@media (max-width:560px){.ad-box{transform:scale(.8);transform-origin:top center;margin-bottom:-50px}}
 .ad-slot[hidden]{display:none}
 .ad-label{display:block;font-size:10px;color:var(--dim);letter-spacing:.2em;margin-bottom:4px}
 footer{border-top:1px solid var(--line);padding:30px 20px 50px;text-align:center;color:var(--dim);font-size:12px}
