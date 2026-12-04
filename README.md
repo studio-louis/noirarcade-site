@@ -15,6 +15,7 @@
 | `public_html/games/getaway/` | ネオン・ゲッタウェイ（12+、夜の街のカーチェイス） |
 | `public_html/games/lastorder/` | ラストオーダー（15+、バーで注ぐ精度ゲーム） |
 | `public_html/adult/` | 大人エリア（年齢確認） |
+| `public_html/adult/velvet/` | ベルベット・トラップ（18+、色仕掛けのスパイゲーム。ページ単体でも年齢確認） |
 | `public_html/about.html` ほか | このサイトについて・プライバシーポリシー・利用規約 |
 
 反映のしくみ：Cronが GitHub の main の最新コミットを確認し、前回と違えば `public_html/` の中身を上書きします（サーバー側のファイルは消しません）。
