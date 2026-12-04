@@ -85,6 +85,23 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .list b{color:var(--ink);font-weight:600}
 .art{width:min(340px,76vw);aspect-ratio:16/10;border:1px solid #4a2234;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 60px rgba(208,86,111,.15);overflow:hidden;flex-shrink:0}.art svg{display:block;width:100%;height:100%}
 .ad-slot{min-height:0}
+.keyart{width:min(460px,88vw);aspect-ratio:16/9;border:1px solid #4a2234;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 60px rgba(208,86,111,.18);overflow:hidden;flex-shrink:0;background:#120a10}.keyart img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-height:700px){.keyart{width:min(300px,60vw)}}
+.portrait{float:left;width:96px;aspect-ratio:3/4;margin:2px 14px 6px 0;border:1px solid #4a3a2a;overflow:hidden;background:#120a10}.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.how{display:grid;gap:10px;width:min(520px,100%);text-align:left}
+.step{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;border:1px solid #3a2a30;background:rgba(10,8,12,.6);padding:10px}
+.step svg{width:110px;height:70px;display:block}
+.step b{display:block;color:var(--gold);font-size:15px;letter-spacing:.06em;margin-bottom:2px;font-weight:600}
+.step span{font-size:13px;color:var(--ink);line-height:1.7}
+.step em{font-style:normal;color:#ffb38a}
+.tag{position:absolute;transform:translate(-50%,-100%);font-size:13px;font-weight:600;letter-spacing:.08em;padding:3px 9px;border-radius:2px;white-space:nowrap;pointer-events:none;z-index:2;text-shadow:none;transition:background .15s,color .15s}
+.tag.in{background:#c9a45c;color:#1a0e08}.tag.close{background:#9fc3dd;color:#0a1420}.tag.far{background:#5a2232;color:#f3d6dc}
+.tag.away{background:#c9a45c;color:#1a0e08}.tag.warn{background:#ffcf80;color:#2a1a0a}.tag.watch{background:#c0392b;color:#fff}
+.hud:not(.caps) .meter small{display:none!important}
+.meter small{display:block;font-size:10px;color:#6b6458;letter-spacing:0;grid-column:2;margin-top:-3px}
+.askh{font-size:12px;color:var(--dim);letter-spacing:.1em;width:min(92vw,520px);text-align:left}
+.askh em{font-style:normal;color:var(--gold)}
+@media (max-height:560px){.step{grid-template-columns:80px 1fr;padding:6px}.step svg{width:80px;height:50px}.portrait{width:70px}}
 @media (max-height:700px){.art{display:none}}
 @media (max-height:560px){.screen h1{font-size:30px}.screen p{font-size:13px;line-height:1.7}.shop{grid-template-columns:1fr 1fr;width:min(740px,100%)}.btn{padding:9px 18px}.opt{padding:7px 10px;font-size:13px}.say{font-size:14px}}
 </style>
@@ -105,15 +122,17 @@ window.addEventListener('orientationchange',function(){setTimeout(reset,300);});
 <div class="hud" id="hud">
   <div class="who"><b id="hName">—</b><span id="hPref"></span></div>
   <div class="meters">
-    <div class="meter" id="rIntel">本音<i id="mIntel"><u></u></i></div>
-    <div class="meter" id="rInt">興味<i id="mInt"><u></u></i></div>
-    <div class="meter" id="rSus">警戒<i id="mSus"><u></u></i></div>
+    <div class="meter" id="rIntel">本音<i id="mIntel"><u></u></i><small class="cap">満タンで成功</small></div>
+    <div class="meter" id="rInt">興味<i id="mInt"><u></u></i><small class="cap">0で帰られる</small></div>
+    <div class="meter" id="rSus">警戒<i id="mSus"><u></u></i><small class="cap">満タンでバレる</small></div>
   </div>
 </div>
 <div class="say" id="say"></div>
 <div class="hint" id="hint"></div>
+<div class="tag" id="tag" style="display:none"></div>
 <button class="drink" id="bDrink">もう一杯 <span id="dN">2</span></button>
 <div class="ask" id="ask">
+  <div class="askh" id="askh"></div>
   <div class="timer"><u id="aT"></u></div>
   <button class="opt" data-i="0"></button>
   <button class="opt" data-i="1"></button>
@@ -131,39 +150,33 @@ window.addEventListener('orientationchange',function(){setTimeout(reset,300);});
 <div class="screen" id="sTitle">
   <a class="back" href="/adult/">← 大人エリア</a>
   <button class="snd" id="bSnd">音 ON</button>
-  <div class="art"><svg viewBox="0 0 320 200" role="img" aria-label="ラウンジのテーブルで、黒い手袋の指先が相手の手に近づく">
-    <defs><radialGradient id="ta" cx="50%" cy="10%" r="95%"><stop offset="0" stop-color="#4a1a2c"/><stop offset="1" stop-color="#0b0b0f"/></radialGradient>
-    <linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1410"/><stop offset="1" stop-color="#120807"/></linearGradient>
-    <radialGradient id="tz" cx="50%" cy="50%"><stop offset="0" stop-color="#ffb070" stop-opacity=".55"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient></defs>
-    <rect width="320" height="200" fill="url(#ta)"/>
-    <text x="26" y="44" fill="#ff6fa8" font-family="Georgia,serif" font-style="italic" font-size="24" opacity=".9">Velvet</text>
-    <circle cx="250" cy="30" r="9" fill="#c9a45c" opacity=".18"/><circle cx="280" cy="52" r="6" fill="#ff6fa8" opacity=".18"/><circle cx="214" cy="56" r="5" fill="#c9a45c" opacity=".2"/>
-    <ellipse cx="160" cy="62" rx="24" ry="30" fill="#c79a84"/>
-    <path d="M134 60c-4-30 18-44 34-40 20 4 26 26 20 52l-8-4c2-16-4-28-20-30-12 0-20 10-18 26z" fill="#1a0e10"/>
-    <path d="M122 132c6-30 20-40 38-40s32 10 38 40z" fill="#5a1426"/>
-    <path d="M148 70q12 6 24 0" stroke="#a02040" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M146 58q5-3 10 0M164 58q5-3 10 0" stroke="#1a0e10" stroke-width="2" fill="none"/>
-    <rect x="0" y="126" width="320" height="74" fill="url(#tb)"/>
-    <ellipse cx="200" cy="160" rx="46" ry="14" fill="url(#tz)"/>
-    <path d="M0 168h150" stroke="#0a0a0c" stroke-width="16" stroke-linecap="round"/>
-    <path d="M150 168c6-6 20-6 26-2M150 170h30M150 173h28" stroke="#0a0a0c" stroke-width="5" stroke-linecap="round"/>
-    <path d="M320 158h-90" stroke="#20242e" stroke-width="16" stroke-linecap="round"/>
-    <path d="M232 158h-20M232 154h-16M232 162h-18" stroke="#c79a84" stroke-width="5" stroke-linecap="round"/>
-    <rect x="206" y="166" width="22" height="14" rx="2" fill="#c9a45c"/><text x="210" y="177" font-size="8" fill="#2a1a0a" font-family="Georgia,serif">707</text>
-  </svg></div>
+  <div class="keyart"><img src="img/keyart.jpg" alt="ラウンジのテーブル越しに、黒い手袋の指先が赤いドレスの女性へ伸びる" width="1280" height="720"></div>
   <div class="sub">NOIR ARCADE ORIGINAL</div>
   <h1>ベルベット<br>・トラップ</h1>
-  <p>1960年代、雨の街のホテル・ラウンジ。あなたは色仕掛けを得意とする諜報員。<br>長押しで指先を相手の手へ近づけ、離せば引く。<b style="color:var(--ink);font-weight:600">近すぎれば警戒され、遠すぎれば退屈される。</b><br>心地よい距離を保ち、言葉で本音を引き出し、目を逸らした隙にカードキーを抜け。</p>
+  <p>1960年代、雨の街のホテル・ラウンジ。あなたは色仕掛けの諜報員。<br>標的と<b style="color:var(--ink);font-weight:600">ちょうどいい距離</b>を保って本音を引き出し、目を逸らした隙に部屋のカードキーを奪え。</p>
   <div class="big" id="tCash">$0</div>
-  <div class="row"><button class="btn main" id="bStart">任務へ</button></div>
+  <div class="row"><button class="btn main" id="bStart">任務へ</button><button class="btn ghost" id="bHow">遊び方</button></div>
   <div class="shop" id="shop"></div>
   <p style="font-size:12px">進行 <span id="tProg">1 / 8</span> ／ <span class="rate">対象年齢 18+</span><br><span id="tKeys"></span></p>
+</div>
+
+<div class="screen dim" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+    <div class="step"><svg viewBox="0 0 110 70"><rect width="110" height="70" fill="#1a0c10"/><ellipse cx="62" cy="40" rx="22" ry="8" fill="#ffb070" opacity=".5"/><path d="M0 40h40" stroke="#000" stroke-width="10" stroke-linecap="round"/><path d="M40 40h12" stroke="#000" stroke-width="4" stroke-linecap="round"/><path d="M96 40h14" stroke="#c79a84" stroke-width="8" stroke-linecap="round"/><path d="M58 22l8 0-4-6z" fill="#c9a45c"/><text x="45" y="64" fill="#e9e4d8" font-size="9">長押し→</text></svg><div><b>1. 長押しで近づく、離すと引く</b><span>テーブルの上の<em>光の中</em>に、自分の指先を留めよう。手の上に「いい距離」と出ればOK。</span></div></div>
+    <div class="step"><svg viewBox="0 0 110 70"><rect width="110" height="70" fill="#1a0c10"/><rect x="8" y="12" width="94" height="6" fill="#333"/><rect x="8" y="12" width="70" height="6" fill="#c9a45c"/><text x="8" y="32" fill="#c9a45c" font-size="9">本音 満タンで成功</text><rect x="8" y="40" width="94" height="5" fill="#333"/><rect x="8" y="40" width="20" height="5" fill="#9fc3dd"/><text x="8" y="58" fill="#9fc3dd" font-size="9">近すぎ→警戒UP</text></svg><div><b>2. 3つのメーターを見る</b><span><em>本音</em>が満タンになれば成功。近すぎると<em>警戒</em>が上がりバレる。遠すぎると<em>興味</em>が減って帰られる。</span></div></div>
+    <div class="step"><svg viewBox="0 0 110 70"><rect width="110" height="70" fill="#1a0c10"/><rect x="6" y="8" width="98" height="16" fill="#2a1a22" stroke="#e48aa0"/><text x="12" y="20" fill="#e48aa0" font-size="9">♡ 甘く …</text><rect x="6" y="28" width="98" height="16" fill="#2a1a22" stroke="#c9a45c"/><text x="12" y="40" fill="#c9a45c" font-size="9">✒ 知的 …</text><rect x="6" y="48" width="98" height="16" fill="#2a1a22" stroke="#9fc3dd"/><text x="12" y="60" fill="#9fc3dd" font-size="9">♠ 危うく …</text></svg><div><b>3. 返事は相手の好みで選ぶ</b><span>ときどき話しかけられる。資料の「好む話」と同じ印の返事を選ぶと本音が一気にたまる。</span></div></div>
+    <div class="step"><svg viewBox="0 0 110 70"><rect width="110" height="70" fill="#1a0c10"/><path d="M30 18q14-12 28 0q-14 10-28 0z" fill="none" stroke="#c9a45c" stroke-width="2"/><circle cx="36" cy="18" r="3" fill="#c9a45c"/><text x="64" y="22" fill="#c9a45c" font-size="9">よそ見中</text><rect x="40" y="38" width="30" height="20" rx="2" fill="#c9a45c"/><text x="46" y="52" fill="#2a1a0a" font-size="9">707</text><path d="M10 48h24" stroke="#000" stroke-width="8" stroke-linecap="round"/></svg><div><b>4. よそ見の隙にカードキーを抜く</b><span>最後は<em>相手がよそ見している間だけ</em>長押し。こちらを見たら指を離す。</span></div></div>
+  </div>
+  <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
 </div>
 
 <div class="screen dim" id="sBrief">
   <div class="sub">TARGET DOSSIER</div>
   <div class="dossier">
     <span class="stamp">極秘</span>
+    <div class="portrait"><img id="bImg" alt=""></div>
     <small style="color:var(--dim);letter-spacing:.2em;font-size:11px" id="bNo">MISSION 1</small>
     <h3 id="bName">—</h3>
     <dl>
@@ -185,15 +198,15 @@ window.addEventListener('orientationchange',function(){setTimeout(reset,300);});
   <p id="oText"></p>
   <div class="list" id="oList"></div>
   <div class="row"><button class="btn main" id="bNext">次の任務へ</button><button class="btn" id="bHome">隠れ家へ</button></div>
-  <!-- 広告枠（忍者AdMax・アダルト属性）: 大人エリアにはアダルト属性の枠だけを置く。枠のコードを受け取ったら貼って hidden を外す -->
-  <div class="ad-slot" data-admax="adult-game" hidden></div>
+  <!-- 広告枠（忍者AdMax・アダルト属性 NOIR成人300x250）: 大人エリアにはアダルト属性の枠だけを置く -->
+  <div class="ad" data-admax="adult-game" style="min-height:250px;width:300px;max-width:100%;flex-shrink:0;margin-top:6px;display:flex;flex-direction:column;align-items:center;overflow:hidden"><span style="display:block;font-size:10px;color:#6b6458;letter-spacing:.2em">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/d28c4b7d5ecea2b5342a32fca6b4c72a"></script><!-- admax --></div>
 </div>
 
 <script>
 (function(){
 'use strict';
 var KEY='noir_velvet_v1';
-var DEF={cash:0,stage:0,best:0,snd:1,up:{perfume:0,tongue:0,hands:0,bottle:0,eye:0},done:0,perfect:0};
+var DEF={cash:0,stage:0,best:0,snd:1,tut:0,up:{perfume:0,tongue:0,hands:0,bottle:0,eye:0},done:0,perfect:0};
 var save=load();
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.cash==='number'){var o=Object.assign({},DEF,s);o.up=Object.assign({},DEF.up,s.up||{});return o;}}catch(e){}return JSON.parse(JSON.stringify(DEF));}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
@@ -208,35 +221,35 @@ function pick(a){return a[Math.floor(Math.random()*a.length)];}
 var TONE={sweet:'♡ 甘く',wit:'✒ 知的',dare:'♠ 危うく'};
 var TONEW={sweet:'♡ 甘い言葉',wit:'✒ 気の利いた会話',dare:'♠ 危うい誘い'};
 var TARGETS=[
- {name:'ヴィクトル',title:'酔いどれの外交官',me:'私',g:'m',like:'sweet',hate:'dare',w:.32,drift:.32,susp:.6,bore:.55,hide:0,fee:300,
+ {name:'ヴィクトル',img:'img/t1.jpg',title:'酔いどれの外交官',me:'私',g:'m',like:'sweet',hate:'dare',w:.32,drift:.32,susp:.6,bore:.55,hide:0,fee:300,
   secret:'大使館の金庫の番号',note:'寂しがり。褒められると弱い。',look:{hair:'slick',hc:'#3a3a40',skin:'#d1a88e',suit:'#1f2230',tie:'#7a1d22',acc:'mustache'},
   intro:'ここの酒は本国より旨い。……君も一杯どうだね',steal:'……部屋で、もう少し飲まないか',
   after:'翌朝、大使館の金庫は空だった。昨夜のことを、彼は誰にも話さないだろう。'},
- {name:'リラ・モンロウ',title:'映画女優',me:'私',g:'f',like:'dare',hate:'wit',w:.28,drift:.45,susp:.8,bore:.8,hide:0,fee:450,
+ {name:'リラ・モンロウ',img:'img/t2.jpg',title:'映画女優',me:'私',g:'f',like:'dare',hate:'wit',w:.28,drift:.45,susp:.8,bore:.8,hide:0,fee:450,
   secret:'スタジオ重役の裏帳簿の在りか',note:'退屈が何より嫌い。理屈っぽい男女はもっと嫌い。',look:{hair:'wave',hc:'#e2c27a',skin:'#e0b79e',dress:'#7a1430',lips:'#b0182e',acc:'mole'},
   intro:'サインなら後にして。今夜は"女優"はお休みなの',steal:'……ねえ、上で続きを話さない？',
   after:'廊下にはスカーフが一枚。スタジオの裏帳簿は、その夜のうちに写真に収められた。'},
- {name:'ハインツ',title:'プライベートバンクの頭取',me:'私',g:'m',like:'wit',hate:'sweet',w:.25,drift:.55,susp:1,bore:.85,hide:0,fee:600,
+ {name:'ハインツ',img:'img/t3.jpg',title:'プライベートバンクの頭取',me:'私',g:'m',like:'wit',hate:'sweet',w:.25,drift:.55,susp:1,bore:.85,hide:0,fee:600,
   secret:'貸金庫の鍵',note:'お世辞を嫌う。会話の質で人を値踏みする。',look:{hair:'short',hc:'#8a8a8a',skin:'#d6b29a',suit:'#2a2a2a',tie:'#1d3a5a',acc:'glasses'},
   intro:'失礼。数字の話以外は不得手でね',steal:'……ここでは人目がある。続きは上の階で',
   after:'貸金庫の鍵は、朝までに元のポケットへ戻った。中身の写しだけが消えていた。'},
- {name:'セレーナ',title:'クラブの歌姫',me:'あたし',g:'f',like:'sweet',hate:'wit',w:.24,drift:.8,susp:.9,bore:1,hide:0,fee:750,
+ {name:'セレーナ',img:'img/t4.jpg',title:'クラブの歌姫',me:'あたし',g:'f',like:'sweet',hate:'wit',w:.24,drift:.8,susp:.9,bore:1,hide:0,fee:750,
   secret:'楽屋に届く暗号の楽譜',note:'気分屋。心地よい距離がよく動く。',look:{hair:'bob',hc:'#14100e',skin:'#c9967a',dress:'#1c2a5a',lips:'#c0284a',acc:'earring'},
   intro:'さっきのステージ、見てた？ ……最後まで？',steal:'楽屋に来る？ 誰にも内緒で',
   after:'暗号の楽譜は、彼女の口紅と一緒に化粧台の上にあった。'},
- {name:'ドラゴミル大佐',title:'駐在武官',me:'俺',g:'m',like:'dare',hate:'sweet',w:.23,drift:.62,susp:1.35,bore:.9,hide:.35,fee:900,
+ {name:'ドラゴミル大佐',img:'img/t5.jpg',title:'駐在武官',me:'俺',g:'m',like:'dare',hate:'sweet',w:.23,drift:.62,susp:1.35,bore:.9,hide:.35,fee:900,
   secret:'基地の通行証',note:'疑り深い。距離の光が見えにくい。表情で読め。',look:{hair:'crop',hc:'#2a2420',skin:'#cfa282',suit:'#2c3424',tie:'#2c3424',acc:'scar'},
   intro:'座るなら名を名乗れ。……冗談だ。座れ',steal:'……今夜は帰したくない気分だ',
   after:'通行証は朝五時に複製され、六時には元の胸ポケットに戻っていた。'},
- {name:'ノエル',title:'画商',me:'僕',g:'m',like:'wit',hate:'dare',w:.21,drift:.8,susp:1.1,bore:1,hide:.55,fee:1100,unknown:1,
+ {name:'ノエル',img:'img/t6.jpg',title:'画商',me:'僕',g:'m',like:'wit',hate:'dare',w:.21,drift:.8,susp:1.1,bore:1,hide:.55,fee:1100,unknown:1,
   secret:'贋作の目録',note:'好みは不明。最初の答えへの反応で見極めろ。',look:{hair:'long',hc:'#3a2216',skin:'#e2c0a8',suit:'#4a2a3a',tie:'#e9e4d8',acc:'earring'},
   intro:'本物と偽物の違い、わかる？ 僕にはわかる。……君はどっちかな',steal:'アトリエに、見せたい絵があるんだ。二人きりで',
   after:'贋作の目録の最後のページに、口紅で小さな印が残されていた。'},
- {name:'カーチャ',title:'同業者（他国の諜報員）',me:'私',g:'f',like:'dare',hate:'sweet',w:.19,drift:1,susp:1.3,bore:1.05,hide:.75,fee:1400,unknown:1,
+ {name:'カーチャ',img:'img/t7.jpg',title:'同業者（他国の諜報員）',me:'私',g:'f',like:'dare',hate:'sweet',w:.19,drift:1,susp:1.3,bore:1.05,hide:.75,fee:1400,unknown:1,
   secret:'二重スパイの名簿',note:'こちらの手口を知っている。好みは不明。',look:{hair:'bun',hc:'#b0432a',skin:'#e6c4ae',dress:'#111114',lips:'#8a1020',acc:'choker'},
   intro:'同業者の匂いがする。……安心して、今夜は非番',steal:'……お互い、今夜だけは嘘をやめない？',
   after:'名簿を抜いたのはこちらか、抜かせたのは彼女か。答えはシーツの皺の中に消えた。'},
- {name:'“マエストロ”',title:'組織の首領',me:'私',g:'m',like:'wit',hate:'sweet',flip:'dare',w:.18,drift:1.1,susp:1.4,bore:1.1,hide:.9,fee:2000,unknown:1,
+ {name:'“マエストロ”',img:'img/t8.jpg',title:'組織の首領',me:'私',g:'m',like:'wit',hate:'sweet',flip:'dare',w:.18,drift:1.1,susp:1.4,bore:1.1,hide:.9,fee:2000,unknown:1,
   secret:'組織の全名簿',note:'気まぐれ。途中で好みが変わるという噂。',look:{hair:'silver',hc:'#c8c8cc',skin:'#d3ac92',suit:'#0e0e12',tie:'#5a1426',acc:'monocle'},
   intro:'君の噂は聞いている。……私を楽しませてくれるかね',steal:'上に部屋を取ってある。最後の一杯は、そこで',
   after:'夜明け、組織の名簿は各国の新聞社に届いた。マエストロの指揮棒は、もう誰も振らない。'}
@@ -332,8 +345,8 @@ function resize(){
   L.len=Math.min(W*0.82,640*L.k);
   L.xa=W/2-L.len/2;L.xb=W/2+L.len/2;
   var say=$('say');
-  if(W>H*1.25){var sw=Math.min(W/2-80*L.k-24,380);say.style.left=Math.max(12,W/2-80*L.k-sw)+'px';say.style.transform='none';say.style.width=sw+'px';say.style.top=(L.hy-30*L.k)+'px';}
-  else{say.style.left='50%';say.style.transform='translateX(-50%)';say.style.width='';say.style.top=Math.max(84,L.hy-150*L.k)+'px';}
+  if(W>H*1.25){var sw=Math.min(W/2-80*L.k-24,380);say.style.left=Math.max(12,W/2-80*L.k-sw)+'px';say.style.transform='none';say.style.width=sw+'px';say.style.top=(L.tableY*0.42)+'px';}
+  else{say.style.left='50%';say.style.transform='translateX(-50%)';say.style.width='';say.style.top=Math.max(84,L.tableY-100)+'px';}
 }
 addEventListener('resize',resize);
 var FT=50;
@@ -351,7 +364,7 @@ function newMission(){
 function hide(){return Math.max(0,G.T.hide-save.up.eye*0.25);}
 
 /* ================= UI helpers ================= */
-var screens=['sGate','sTitle','sBrief','sOver'];
+var screens=['sGate','sTitle','sHow','sBrief','sOver'];
 function show(id){screens.forEach(function(s){$(s).classList.toggle('on',s===id);});}
 function setSay(name,text,fb){
   var s=$('say');s.innerHTML='<small>'+name+'</small>'+text+(fb||'');s.classList.add('on');
@@ -386,13 +399,13 @@ function brief(){
   $('bName').textContent=T.name;$('bTitle').textContent=T.title;$('bSecret').textContent=T.secret;
   $('bLike').textContent=T.unknown?'？（不明）':TONEW[T.like];
   $('bHate').textContent=T.unknown?'？（不明）':TONEW[T.hate];
-  $('bNote').textContent=T.note;$('bFee').textContent=fmt(T.fee);
+  $('bNote').textContent=T.note;$('bImg').src=T.img;pimg(T.img);$('bImg').alt=T.name;$('bFee').textContent=fmt(T.fee);
   mode='brief';show('sBrief');
 }
 function begin(){
   audio();show(null);mode='play';G.state='in';
   $('hud').classList.add('on');$('bDrink').classList.add('on');updDrink();
-  $('hName').textContent=G.T.name;prefText();
+  $('hName').textContent=G.T.name;prefText();$('hud').classList.toggle('caps',G.i<3);
   setSay(G.T.name,G.T.intro);G.sayT=3.2;
   if(G.i===0)hint(TOUCH?'画面を長押しすると指先が相手の手に近づく。離すと引く。':'スペースかクリックを長押しすると指先が近づく。離すと引く。');
   else hint('');
@@ -417,6 +430,8 @@ function ask(){
   var bs=document.querySelectorAll('.opt');
   bs.forEach(function(b,i){var o=opts[i];b.innerHTML='<b class="'+o.t+'">'+TONE[o.t]+'</b><span>'+o.s+'</span>'+(TOUCH?'':'<kbd>'+(i+1)+'</kbd>');
     b.classList.toggle('glow',save.up.tongue>=3&&o.t===G.like);});
+  var lk=G.known.like?'<em>'+TONE[G.like]+'</em>':'<em>？</em>（反応で見極めろ）';
+  $('askh').innerHTML='返事を選ぶ ― この相手の好み：'+lk;
   $('ask').classList.add('on');hint('');updDrink();
   tone([392,523],0.2,'sine',0.05);
 }
@@ -505,7 +520,7 @@ function startSteal(){
   G.steal={prog:0,ph:'away',t:rnd(1.3,2),done:false,out:0};
   G.intel=100;holding=false;keyHold=false;hideSay();
   setSay(G.T.name,G.T.steal);G.sayT=2.6;
-  hint('相手が目を逸らした隙に、長押しでカードキーを抜き取れ。見られている間は手を止めて。');G.hintT=99;
+  hint('最後の仕上げ：相手がよそ見している間だけ長押しして、カードキーを抜き取れ。');G.hintT=99;
   $('bDrink').classList.remove('on');
   tone([392,494,587,740],0.4,'sine',0.06);
   // the first glance away comes after the line
@@ -627,6 +642,19 @@ function draw(){
   cx.fillStyle=vg;cx.fillRect(0,0,W,H);
   if(G&&G.susp>60&&mode!=='end'){cx.strokeStyle='rgba(159,195,221,'+((G.susp-60)/40*0.5*(0.6+0.4*Math.sin(now*8)))+')';cx.lineWidth=10;cx.strokeRect(0,0,W,H);}
   cx.restore();
+  placeTag();
+}
+var tagEl=null,tagKey='';
+function placeTag(){
+  tagEl=tagEl||$('tag');
+  if(!G||(mode!=='play')){if(tagEl.style.display!=='none')tagEl.style.display='none';return;}
+  var k=L.k,x=posX(G.p)+FT*k*0.6,y=L.trackY-26*k,cls,txt;
+  if(G.steal){var ph=G.steal.ph;cls=ph;txt=ph==='away'?'今だ！ 長押しで抜く':ph==='warn'?'こっちを見る…！':'見られてる 指を離して';x=W/2;y=L.tableY-30*k;}
+  else{cls=G.state;txt=G.state==='in'?'いい距離 ♥':G.state==='close'?'近すぎ！ 離して':'遠い… 長押しで寄る';}
+  tagEl.style.display='block';
+  if(tagKey!==cls){tagKey=cls;tagEl.className='tag '+cls;tagEl.textContent=txt;}
+  var tw=tagEl.offsetWidth||120;x=clamp(x,tw/2+8,W-tw/2-8);
+  tagEl.style.left=Math.round(x)+'px';tagEl.style.top=Math.round(y)+'px';
 }
 function drawGlass(x,y,lip){
   var k=L.k;cx.save();cx.translate(x,y);
@@ -648,6 +676,7 @@ function drawTrack(G){
       cx.save();cx.translate(mx,y);cx.scale(1,0.35);cx.translate(-mx,-y);cx.fillStyle=zg;cx.beginPath();cx.arc(mx,y,rw*1.2,0,7);cx.fill();cx.restore();
       cx.strokeStyle='rgba(255,200,150,'+(a*0.9)+')';cx.lineWidth=1.2;
       cx.beginPath();cx.moveTo(x1,y-14*k);cx.lineTo(x1,y+14*k);cx.moveTo(x2,y-14*k);cx.lineTo(x2,y+14*k);cx.stroke();
+      if(G.i<2){cx.fillStyle='rgba(255,210,170,'+Math.min(1,a*1.6)+')';cx.font=Math.round(12*k)+'px serif';cx.textAlign='center';cx.fillText('ここをキープ',mx,y+30*k);}
     }
   }
   // target hand (from right)
@@ -700,7 +729,31 @@ function drawHand(col,dir,nail,glove){
   if(nail){cx.fillStyle=nail;for(var j=0;j<4;j++){cx.beginPath();cx.arc((14+fl[j]-1)*k,(fy[j]+j*0.6-1)*k,2*k,0,7);cx.fill();}}
   cx.restore();
 }
+var PIMG={};
+function pimg(src){if(!PIMG[src]){var im=new Image();im.src=src;PIMG[src]={im:im,c:null};}return PIMG[src];}
+function feathered(p){
+  if(p.c)return p.c;if(!p.im.complete||!p.im.naturalWidth)return null;
+  var c=document.createElement('canvas');c.width=336;c.height=420;var x=c.getContext('2d');x.drawImage(p.im,0,0,336,420);
+  x.globalCompositeOperation='destination-in';
+  var g=x.createLinearGradient(0,0,336,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.2,'rgba(0,0,0,1)');g.addColorStop(0.8,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,336,420);
+  g=x.createLinearGradient(0,0,0,420);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.16,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,1)');x.fillStyle=g;x.fillRect(0,0,336,420);
+  p.c=c;return c;
+}
+function drawPortrait(G,P){
+  var e=G.ex,S=G.steal,h=L.tableY-Math.max(56,L.tableY*0.1),w=h*0.8;
+  if(w>W*0.96){w=W*0.96;h=w/0.8;}
+  var z=1+e.warm*0.035-e.wary*0.02,away=S&&S.ph==='away'?1:S&&S.ph==='warn'?0.4:0;
+  var cxp=W/2+e.bored*12*L.k-away*16*L.k+(G.shake>0?rnd(-3,3):0),bot=L.tableY+14*L.k;
+  var dw=w*z,dh=h*z,x=cxp-dw/2,y=bot-dh;
+  // warm glow behind
+  if(e.warm>0.02){var g=cx.createRadialGradient(cxp,y+dh*0.45,0,cxp,y+dh*0.45,dw*0.75);g.addColorStop(0,'rgba(255,90,150,'+(e.warm*0.35)+')');g.addColorStop(1,'rgba(255,90,150,0)');cx.fillStyle=g;cx.fillRect(cxp-dw,y-20,dw*2,dh+40);}
+  cx.save();cx.globalAlpha=1-e.bored*0.3-away*0.15;cx.drawImage(P,x,y,dw,dh);cx.restore();
+  // cold tint when wary
+  if(e.wary>0.02){var b=cx.createRadialGradient(cxp,y+dh*0.4,0,cxp,y+dh*0.4,dw*0.6);b.addColorStop(0,'rgba(120,170,230,'+(e.wary*0.22)+')');b.addColorStop(1,'rgba(120,170,230,0)');cx.fillStyle=b;cx.fillRect(x,y,dw,dh);}
+}
 function drawTarget(G){
+  var Pimg=G.T.img?feathered(pimg(G.T.img)):null;
+  if(Pimg){drawPortrait(G,Pimg);return;}
   var k=L.k,T=G.T,lk=T.look,e=G.ex,x=L.hx,y=L.hy;
   var tilt=e.warm*0.07-e.bored*0.03+(G.steal&&G.steal.ph==='away'?-0.06:0);
   var lean=e.warm*6*k-e.wary*6*k;
@@ -815,6 +868,7 @@ addEventListener('keydown',function(e){
   if(mode==='play'&&(k==='d'||k==='D'))drink();
   if(k==='Enter'&&!e.repeat){
     if($('sTitle').classList.contains('on'))$('bStart').click();
+    else if($('sHow').classList.contains('on'))$('bHowOk').click();
     else if($('sBrief').classList.contains('on'))$('bGo').click();
     else if($('sOver').classList.contains('on'))$('bNext').click();
   }
@@ -825,7 +879,11 @@ addEventListener('contextmenu',function(e){e.preventDefault();});
 addEventListener('wheel',function(e){if(!e.target.closest('.screen'))e.preventDefault();},{passive:false});
 document.addEventListener('visibilitychange',function(){if(document.hidden){holding=false;keyHold=false;}});
 
-$('bStart').addEventListener('click',function(){audio();brief();});
+var howNext=null;
+function showHow(next){howNext=next;show('sHow');}
+$('bStart').addEventListener('click',function(){audio();if(!save.tut)showHow('brief');else brief();});
+$('bHow').addEventListener('click',function(){showHow('title');});
+$('bHowOk').addEventListener('click',function(){save.tut=1;persist();if(howNext==='brief')brief();else{renderTitle();show('sTitle');}});
 $('bGo').addEventListener('click',begin);
 $('bBack').addEventListener('click',function(){G=null;mode='title';renderTitle();show('sTitle');});
 $('bNext').addEventListener('click',function(){audio();brief();});
