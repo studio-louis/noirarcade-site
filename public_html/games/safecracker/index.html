@@ -3,8 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ミッドナイト・セーフクラッカー | NOIR ARCADE</title>
-<meta name="description" content="雨の夜、指先と耳だけで金庫を開ける。ダイヤルの手応えを聴き分けて番号を探す、大人のための金庫破りゲーム。">
+<title>ミッドナイト・セーフクラッカー｜無料の金庫破りパズルゲーム | NOIR ARCADE</title>
+<meta name="description" content="雨の夜、指先と耳だけで金庫を開ける無料ブラウザゲーム。ダイヤルの手応えを聴き分けて番号を探す、大人のための金庫破りパズル。インストール不要、スマホ・PC対応。">
+<link rel="canonical" href="https://noirarcade.com/games/safecracker/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ミッドナイト・セーフクラッカー｜無料の金庫破りパズルゲーム">
+<meta property="og:description" content="雨の夜、指先と耳だけで金庫を開ける無料ブラウザゲーム。ダイヤルの手応えを聴き分けて番号を探す、大人のための金庫破りパズル。インストール不要、スマホ・PC対応。">
+<meta property="og:url" content="https://noirarcade.com/games/safecracker/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/safecracker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/games/safecracker/#game","name":"ミッドナイト・セーフクラッカー","url":"https://noirarcade.com/games/safecracker/","description":"雨の夜、指先と耳だけで金庫を開ける無料ブラウザゲーム。ダイヤルの手応えを聴き分けて番号を探す、大人のための金庫破りパズル。インストール不要、スマホ・PC対応。","image":"https://noirarcade.com/assets/og/safecracker.jpg","inLanguage":"ja","genre":["パズル"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 12+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"author":{"@id":"https://noirarcade.com/#org"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png","email":"contact@noirarcade.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"ミッドナイト・セーフクラッカー","item":"https://noirarcade.com/games/safecracker/"}]}]}
+</script>
 <meta name="theme-color" content="#0b0b0f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
@@ -42,6 +57,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .back{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 10px);font-size:12px;color:var(--dim);text-decoration:none;letter-spacing:.1em;z-index:6}
 .rate{display:inline-block;border:1px solid var(--dim);color:var(--dim);font-size:11px;padding:2px 6px;letter-spacing:.1em}
 .art{width:min(340px,76vw);aspect-ratio:16/10;border:1px solid #3a2c1c;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 60px rgba(201,164,92,.12);overflow:hidden;flex-shrink:0}.art svg{display:block;width:100%;height:100%}@media (max-height:700px){.art{display:none}}
+.info{width:min(440px,100%);text-align:left;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}.info summary{cursor:pointer;text-align:center;letter-spacing:.1em;list-style-position:inside}.info h2{font-size:15px;letter-spacing:.06em;margin:12px 0 6px}.info ol{padding-left:1.4em;line-height:1.8}.info p{font-size:12px;margin-top:8px;line-height:1.8}.info a{color:var(--gold)}
 </style>
 <script>(function(){var o={passive:false},d=document;function stop(e){if(e.cancelable)e.preventDefault();}
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){d.addEventListener(t,stop,o);});
@@ -90,6 +106,14 @@ window.addEventListener('orientationchange',function(){setTimeout(reset,300);});
   <div class="row"><button class="btn main" id="bStart">仕事を始める</button></div>
   <div class="shop" id="shop"></div>
   <p style="font-size:12px">最高記録 <span id="tBest">0</span> 件 ／ <span class="rate">対象年齢 12+</span> ／ イヤホン推奨</p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>ミッドナイト・セーフクラッカーの遊び方</h2>
+    <ol><li>ダイヤルを指でなぞって回すと、正しい番号の近くで手応え（振動と音）が強くなります。</li><li>いちばん重い「コトッ」が来たところで止めると、ダイヤルが一段開きます。全段そろえば金庫が開いて報酬を獲得。</li><li>見張りが戻るまでが制限時間です。見つかると、その夜の稼ぎは3割しか持ち出せません。</li><li>稼いだお金で「聴診器」「静音グローブ」「小型ドリル」を買うと、手応えが分かりやすくなったり、時間が延びたりします。</li></ol>
+    <p>PC：マウスでドラッグ、ホイール、または←→キーで回す（Shiftで5目盛り）／ スペース・Enterで止める ／ Dでドリル</p>
+    <p>ジャンル：パズル ／ プレイ時間：1回1〜10分 ／ 対象年齢：12+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p>軽い犯罪（金庫破り）を題材にしています。暴力表現はありません。イヤホンで遊ぶと手応えの音が聴き取りやすくなります。</p>
+    <p><a href="/">NOIR ARCADEのほかのゲームを見る</a></p>
+  </details>
 </div>
 
 <div class="screen" id="sClear">

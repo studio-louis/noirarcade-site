@@ -3,8 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ネオン・ゲッタウェイ | NOIR ARCADE</title>
-<meta name="description" content="雨の夜の街を、逃走車で駆け抜ける。指でなぞった方向へ走り、ドリフトでニトロを溜め、追ってくるパトカー同士をぶつけて撒く。大人のためのカーチェイス。">
+<title>ネオン・ゲッタウェイ｜無料のカーチェイス・ドリフトゲーム | NOIR ARCADE</title>
+<meta name="description" content="雨の夜の街を逃走車で駆け抜ける無料ブラウザゲーム。指でなぞった方向へ走り、ドリフトでニトロを溜め、追ってくるパトカー同士をぶつけて撒く。スマホ・PC対応のカーチェイス。">
+<link rel="canonical" href="https://noirarcade.com/games/getaway/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ネオン・ゲッタウェイ｜無料のカーチェイス・ドリフトゲーム">
+<meta property="og:description" content="雨の夜の街を逃走車で駆け抜ける無料ブラウザゲーム。指でなぞった方向へ走り、ドリフトでニトロを溜め、追ってくるパトカー同士をぶつけて撒く。スマホ・PC対応のカーチェイス。">
+<meta property="og:url" content="https://noirarcade.com/games/getaway/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/getaway.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/games/getaway/#game","name":"ネオン・ゲッタウェイ","url":"https://noirarcade.com/games/getaway/","description":"雨の夜の街を逃走車で駆け抜ける無料ブラウザゲーム。指でなぞった方向へ走り、ドリフトでニトロを溜め、追ってくるパトカー同士をぶつけて撒く。スマホ・PC対応のカーチェイス。","image":"https://noirarcade.com/assets/og/getaway.jpg","inLanguage":"ja","genre":["アクション","レース"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 12+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"author":{"@id":"https://noirarcade.com/#org"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png","email":"contact@noirarcade.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"ネオン・ゲッタウェイ","item":"https://noirarcade.com/games/getaway/"}]}]}
+</script>
 <meta name="theme-color" content="#0b0b0f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
@@ -53,6 +68,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .snd{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:6;border:1px solid var(--line);background:none;color:var(--dim);font-size:12px;padding:6px 10px;letter-spacing:.1em}
 @media (max-height:560px){.screen{justify-content:flex-start}.screen h1{font-size:28px}.screen p{font-size:13px;line-height:1.7}.shop{grid-template-columns:1fr 1fr;width:min(720px,100%)}}
 .art{width:min(340px,76vw);aspect-ratio:16/10;border:1px solid #3a2c1c;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 60px rgba(201,164,92,.12);overflow:hidden;flex-shrink:0}.art svg{display:block;width:100%;height:100%}@media (max-height:700px){.art{display:none}}
+.info{width:min(440px,100%);text-align:left;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}.info summary{cursor:pointer;text-align:center;letter-spacing:.1em;list-style-position:inside}.info h2{font-size:15px;letter-spacing:.06em;margin:12px 0 6px}.info ol{padding-left:1.4em;line-height:1.8}.info p{font-size:12px;margin-top:8px;line-height:1.8}.info a{color:var(--gold)}
 </style>
 <script>(function(){var o={passive:false},d=document;function stop(e){if(e.cancelable)e.preventDefault();}
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){d.addEventListener(t,stop,o);});
@@ -109,6 +125,14 @@ window.addEventListener('orientationchange',function(){setTimeout(reset,300);});
   <div class="row"><button class="btn main" id="bStart">エンジンをかける</button></div>
   <div class="shop" id="shop"></div>
   <p style="font-size:12px">最高記録 <span id="tBest">$0</span> ／ <span class="rate">対象年齢 12+</span><br><span id="tKeys"></span></p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>ネオン・ゲッタウェイの遊び方</h2>
+    <ol><li>画面に指を置いた方向へハンドルを切ります。急カーブでタイヤを鳴らす（ドリフトする）とニトロが溜まります。</li><li>ニトロを噴くと一気に加速。追ってくるパトカーをビルや仲間の車にぶつけると撒けます。</li><li>逃げ続けるほど、パトカーを撒くほど稼ぎが増えます。時間が経つと手配度（★）が上がり、追っ手が手強くなります。</li><li>稼いだお金で「エンジン」「タイヤ」「装甲」「ニトロ」を強化できます。</li></ol>
+    <p>PC：マウス長押しの方向、または←→キーで曲がる ／ スペースでニトロ ／ ↓でブレーキ</p>
+    <p>ジャンル：アクション・レース ／ プレイ時間：1回1〜5分 ／ 対象年齢：12+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p>逃走劇を題材にしたカーアクションです。流血などの暴力表現はありません。</p>
+    <p><a href="/">NOIR ARCADEのほかのゲームを見る</a></p>
+  </details>
 </div>
 
 <div class="screen" id="sOver">
