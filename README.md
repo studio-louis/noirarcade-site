@@ -12,6 +12,8 @@
 | --- | --- |
 | `public_html/index.html` | トップページ |
 | `public_html/games/safecracker/` | ミッドナイト・セーフクラッカー（12+） |
+| `public_html/games/getaway/` | ネオン・ゲッタウェイ（12+、夜の街のカーチェイス） |
+| `public_html/games/lastorder/` | ラストオーダー（15+、バーで注ぐ精度ゲーム） |
 | `public_html/adult/` | 大人エリア（年齢確認） |
 | `public_html/about.html` ほか | このサイトについて・プライバシーポリシー・利用規約 |
 
