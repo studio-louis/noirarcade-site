@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>アリバイ・ブレイカー｜無料の推理ゲーム・犯人当てパズル | NOIR ARCADE</title>
+<meta name="description" content="雨の夜の取調室で、容疑者たちの証言の食い違いから嘘つきを見抜く無料の推理ゲーム。事件は毎回自動で作られ、何度でも新しい犯人当てが遊べる。今日の事件モードつき。スマホとPCのブラウザで遊べる大人のための探偵パズル。">
+<link rel="canonical" href="https://noirarcade.com/games/alibi/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="アリバイ・ブレイカー｜無料の推理ゲーム・犯人当てパズル">
+<meta property="og:description" content="雨の夜の取調室で、容疑者たちの証言の食い違いから嘘つきを見抜く無料の推理ゲーム。事件は毎回自動で作られ、何度でも新しい犯人当てが遊べる。">
+<meta property="og:url" content="https://noirarcade.com/games/alibi/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/alibi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/games/alibi/#game","name":"アリバイ・ブレイカー","url":"https://noirarcade.com/games/alibi/","description":"雨の夜の取調室で、容疑者たちの証言の食い違いから嘘つきを見抜く無料の推理ゲーム。事件は毎回自動で作られ、何度でも新しい犯人当てが遊べる。","image":"https://noirarcade.com/assets/og/alibi.jpg","inLanguage":"ja","genre":["推理","パズル"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 15+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"author":{"@id":"https://noirarcade.com/#org"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png","email":"contact@noirarcade.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"アリバイ・ブレイカー","item":"https://noirarcade.com/games/alibi/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b0b0f;--ink:#e9e4d8;--dim:#8a8578;--gold:#c9a45c;--red:#c0392b;--rd:#e0604f;--line:#2a2830;--panel:rgba(14,13,18,.86)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;background:none;border:0}
+.btn{white-space:nowrap;border:1px solid var(--gold);background:rgba(201,164,92,.08);padding:12px 22px;border-radius:2px;letter-spacing:.2em;font-size:16px}
+.btn.main{background:var(--gold);color:#111;font-weight:700;min-width:140px}
+.btn.ghost{border-color:var(--line);color:var(--dim);font-size:14px;padding:12px 14px;letter-spacing:.1em}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.rate{display:inline-block;border:1px solid var(--dim);color:var(--dim);font-size:11px;padding:2px 6px;letter-spacing:.1em}
+/* screens */
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);background:radial-gradient(ellipse at 50% 25%,rgba(40,30,24,.88),rgba(8,8,10,.97));text-align:center;z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.screen.on{display:flex}
+.screen:before,.screen:after{content:"";margin:auto}
+.screen h1{font-size:clamp(30px,7.4vw,50px);letter-spacing:.12em;color:var(--gold);font-weight:600;line-height:1.2}
+.screen h2{font-size:23px;letter-spacing:.14em;color:var(--gold);font-weight:600}
+.screen p{color:var(--dim);font-size:14px;line-height:1.9;max-width:470px}
+.sub{font-size:12px;letter-spacing:.4em;color:var(--dim);font-family:Georgia,serif}
+.big{font-size:32px;color:var(--ink);letter-spacing:.06em;font-family:Georgia,serif}
+.back{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 10px);font-size:12px;color:var(--dim);text-decoration:none;letter-spacing:.1em;z-index:6}
+.snd{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:6;border:1px solid var(--line);color:var(--dim);font-size:12px;padding:6px 10px;letter-spacing:.1em}
+.art{width:min(420px,88vw);aspect-ratio:16/9;border:1px solid #3a2c1c;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 60px rgba(201,164,92,.12);overflow:hidden;flex-shrink:0;position:relative}
+.art canvas{display:block;width:100%;height:100%}
+@media (max-height:640px){.art{display:none}}
+.info{width:min(470px,100%);text-align:left;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}.info summary{cursor:pointer;text-align:center;letter-spacing:.1em;list-style-position:inside}.info h2{font-size:15px;letter-spacing:.06em;margin:12px 0 6px}.info ol{padding-left:1.4em;line-height:1.8}.info p{font-size:12px;margin-top:8px;line-height:1.8}.info a{color:var(--gold)}
+.stat{font-size:12px;color:var(--dim);letter-spacing:.06em;line-height:1.9}
+.stat b{color:var(--ink);font-weight:600}
+.daily{border:1px solid #5a4a2c;background:rgba(201,164,92,.06);padding:10px 14px;width:min(420px,100%);font-size:13px;color:var(--dim);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.daily b{display:block;color:var(--gold);font-size:14px;letter-spacing:.08em}
+/* how */
+.how{display:grid;gap:10px;width:min(540px,100%);text-align:left}
+.step{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;border:1px solid #3a3026;background:rgba(10,9,8,.6);padding:10px}
+.step svg{width:104px;height:70px;display:block}
+.step b{display:block;color:var(--gold);font-size:15px;letter-spacing:.06em;margin-bottom:2px;font-weight:600}
+.step span{font-size:13px;color:var(--ink);line-height:1.7}
+.step em{font-style:normal;color:#ffcf86}
+.rules{width:min(540px,100%);text-align:left;border:1px solid #5a2c26;background:rgba(40,10,8,.35);padding:10px 14px;font-size:13px;line-height:1.8}
+.rules b{color:var(--rd);letter-spacing:.1em;display:block;margin-bottom:2px}
+.rules li{margin-left:1.2em}
+@media (max-height:600px){.step{grid-template-columns:76px 1fr;padding:6px}.step svg{width:76px;height:52px}}
+/* game */
+#game{position:absolute;inset:0;display:none;flex-direction:column;z-index:2;max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 6px) 8px calc(env(safe-area-inset-bottom) + 8px)}
+#game.on{display:flex}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;letter-spacing:.04em;padding:2px 2px 6px;text-shadow:0 1px 6px #000}
+.gh .cn{font-family:Georgia,serif;color:var(--gold);font-size:17px;letter-spacing:.12em}
+.gh .lv{display:flex;gap:3px;align-items:center}
+.badge{width:14px;height:16px;display:inline-block;background:var(--gold);clip-path:polygon(50% 0,100% 20%,92% 70%,50% 100%,8% 70%,0 20%)}
+.badge.off{background:#3a3630}
+.cig{display:inline-flex;align-items:center;gap:4px;font-family:Georgia,serif;font-size:16px}
+.cig i{display:inline-block;width:18px;height:4px;background:linear-gradient(90deg,#e9e4d8 75%,#c06a3a 75%);border-radius:1px;box-shadow:0 0 6px rgba(255,140,60,.5)}
+.clock{font-family:Georgia,serif;color:var(--dim);font-size:14px;min-width:40px;text-align:right}
+.quit{color:var(--dim);font-size:18px;padding:0 6px}
+.file{background:linear-gradient(180deg,#e2d6bc,#cbbd9c);color:#2a2118;padding:8px 12px 9px;border-radius:2px;box-shadow:0 6px 24px rgba(0,0,0,.55);position:relative;font-size:13px;line-height:1.65;margin-bottom:8px}
+.file:before{content:"CASE FILE";position:absolute;right:10px;top:6px;font-family:Georgia,serif;font-size:10px;letter-spacing:.3em;color:#8a2a20;border:1px solid #8a2a20;padding:0 5px;transform:rotate(3deg)}
+.file .ttl{font-weight:700;letter-spacing:.06em;font-size:14px;padding-right:80px}
+.file .crime{color:#8a1c14;font-weight:700}
+.file .ev{display:block;margin-top:3px;padding-top:3px;border-top:1px dashed rgba(60,40,20,.35)}
+.file .ev:before{content:"証拠 ";font-weight:700;color:#5a3a14}
+.sus{flex:1;min-height:0;display:grid;gap:8px;grid-auto-rows:1fr;position:relative}
+.sus.c2{grid-template-columns:repeat(2,1fr)}.sus.c3{grid-template-columns:repeat(3,1fr)}
+.card{position:relative;min-height:0;display:flex;flex-direction:column;border:1px solid #2e2a26;background:#0c0b0e;overflow:hidden;text-align:left;transition:transform .15s,border-color .2s}
+.card:active{transform:scale(.97)}
+.card canvas{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 30%;display:block}
+.card .nm{padding:4px 7px 5px;background:linear-gradient(0deg,#0c0b0e,#16141a);border-top:1px solid #2a2620}
+.card .nm b{display:block;font-size:14px;letter-spacing:.06em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .nm small{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);white-space:nowrap;gap:4px}
+.card .nm small i{font-style:normal;color:var(--gold)}
+.card .stamp{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%) rotate(-14deg);border:3px double #6fb08a;color:#6fb08a;font-weight:700;font-size:22px;letter-spacing:.2em;padding:2px 10px 2px 14px;display:none;background:rgba(0,0,0,.35);white-space:nowrap}
+.card.white .stamp{display:block}
+.card.white canvas{filter:grayscale(1) brightness(.55)}
+.card.newq:after{content:"";position:absolute;right:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.accusing .card{border-color:var(--red);box-shadow:inset 0 0 0 1px rgba(192,57,43,.5)}
+.accusing .card.white{opacity:.5}
+.accbar{display:none;position:absolute;left:0;right:0;top:-2px;z-index:3;text-align:center}
+.accusing .accbar{display:block}
+.accbar span{display:inline-block;background:var(--red);color:#fff;font-size:13px;padding:4px 12px;letter-spacing:.1em;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.gb{display:flex;gap:8px;padding-top:8px}
+.gb .btn{flex:1;padding:12px 4px;font-size:15px;letter-spacing:.1em;min-width:0}
+.gb .btn small{font-size:11px;opacity:.75;letter-spacing:0}
+/* sheets */
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;display:none;flex-direction:column;z-index:10;background:linear-gradient(180deg,#17141a,#0d0c10);border-top:1px solid #4a3c26;box-shadow:0 -10px 40px rgba(0,0,0,.7);max-width:760px;margin:0 auto;padding-bottom:env(safe-area-inset-bottom)}
+.sheet.on{display:flex;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.veil{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:9;display:none}
+.veil.on{display:block}
+.sh-h{display:flex;gap:12px;align-items:center;padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+.sh-h canvas{width:64px;height:75px;border:1px solid #3a3026;flex-shrink:0}
+.sh-h .who{flex:1;min-width:0}
+.sh-h .who b{font-size:19px;letter-spacing:.08em;display:block;font-weight:600}
+.sh-h .who small{color:var(--dim);font-size:12px}
+.sh-h .x{font-size:24px;color:var(--dim);padding:4px 8px;align-self:flex-start}
+.mark{border:1px solid #3a5a46;color:#8fc8a4;font-size:12px;padding:5px 9px;letter-spacing:.1em;margin-top:4px}
+.mark.on{background:#2a4a36;color:#d8f0e0}
+.sh-b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px 16px;touch-action:pan-y;display:flex;flex-direction:column;gap:10px}
+.tm{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start}
+.tm .t{font-family:Georgia,serif;font-size:16px;color:var(--dim);padding-top:8px;text-align:right}
+.tm.crime .t{color:var(--rd)}
+.tm.crime .t:after{content:"犯行";display:block;font-size:10px;letter-spacing:.2em;font-family:inherit}
+.say{background:#ece3cf;color:#221a12;padding:9px 12px;border-radius:3px 12px 12px 12px;font-size:15px;line-height:1.75;position:relative;box-shadow:0 3px 12px rgba(0,0,0,.4)}
+.say .rm{font-weight:700;border-bottom:2px solid}
+.ask{border:1px dashed #6a5a3a;color:var(--gold);padding:11px 12px;font-size:14px;text-align:left;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+.ask small{color:var(--dim);font-size:12px;white-space:nowrap}
+.ask:disabled{opacity:.4}
+.note-legend{font-size:12px;color:var(--dim);line-height:1.7;padding:0 2px}
+.note-legend b{color:var(--rd)}
+.tbl{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}
+.tbl th,.tbl td{border:1px solid #2a2830;padding:4px 3px;vertical-align:top}
+.tbl th{font-weight:400;color:var(--dim);font-family:Georgia,serif;font-size:13px}
+.tbl th.cr{color:var(--rd)}
+.tbl th.cr small{display:block;font-size:10px;font-family:"Hiragino Mincho ProN",serif}
+.tbl td.pn{font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:72px}
+.tbl tr.white td.pn{color:#6fb08a;text-decoration:line-through}
+.tbl td.bad{outline:2px solid var(--rd);outline-offset:-2px;background:rgba(192,57,43,.12)}
+.chip{display:block;padding:1px 4px;margin:1px 0;border-left:3px solid;background:rgba(255,255,255,.04);line-height:1.45;font-size:12px;word-break:break-all}
+.chip small{color:var(--dim);font-size:10px}
+.chip.neg{color:#e7a296;border-left-style:dotted}
+/* coach / modal / toast */
+.coach{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 72px);transform:translateX(-50%);width:min(520px,94%);background:#ece3cf;color:#221a12;padding:10px 14px 10px 46px;font-size:14px;line-height:1.7;z-index:15;box-shadow:0 8px 30px rgba(0,0,0,.7);border-radius:3px;display:none}
+.coach.on{display:block;animation:up .25s}
+.coach:before{content:"";position:absolute;left:10px;top:50%;margin-top:-14px;width:26px;height:26px;border-radius:50%;background:#2a2118 radial-gradient(circle at 50% 38%,#e0b48a 0 22%,transparent 23%);box-shadow:0 0 0 2px #c9a45c}
+.coach b{color:#8a2a20}
+body.sheeton .coach{pointer-events:none;opacity:.95;bottom:auto;top:calc(env(safe-area-inset-top) + 8px)}
+.modal{position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.65);padding:20px}
+.modal.on{display:flex}
+.mbox{width:min(460px,100%);max-height:90%;overflow-y:auto;background:linear-gradient(180deg,#1a161c,#0f0d12);border:1px solid #4a3c26;padding:18px 18px 16px;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.8);touch-action:pan-y}
+.mbox h3{color:var(--gold);font-size:18px;letter-spacing:.1em;font-weight:600;margin-bottom:8px}
+.mbox .mt{font-size:14px;line-height:1.85;color:var(--ink);white-space:pre-wrap}
+.mbox .mt q{display:block;quotes:none;background:#ece3cf;color:#221a12;padding:6px 10px;margin:6px 0;font-size:13px;border-radius:2px}
+.mbox .row{margin-top:14px}
+.toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:rgba(10,9,12,.92);border:1px solid var(--gold);color:var(--ink);padding:10px 18px;font-size:14px;z-index:40;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap}
+.toast.on{opacity:1}
+/* result */
+.res-por{width:120px;height:140px;border:1px solid #5a2c26;box-shadow:0 0 40px rgba(192,57,43,.3)}
+.conf{font-size:16px;color:var(--ink);font-style:italic;max-width:420px;line-height:1.8}
+.lie{background:#ece3cf;color:#221a12;padding:8px 12px;font-size:13px;max-width:420px;text-align:left;line-height:1.7;position:relative}
+.lie:before{content:"嘘";position:absolute;right:-8px;top:-10px;background:var(--red);color:#fff;font-size:12px;padding:2px 6px;transform:rotate(8deg)}
+.brk{font-size:13px;color:var(--dim);line-height:1.9;width:min(300px,100%)}
+.brk div{display:flex;justify-content:space-between}
+.brk div b{color:var(--ink);font-weight:400;font-family:Georgia,serif}
+.adbox{min-height:250px;width:300px;max-width:100%;flex-shrink:0;margin-top:6px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.typing:after{content:"▍";animation:bl .6s steps(2) infinite;margin-left:1px}
+@keyframes bl{50%{opacity:0}}
+@media (min-width:700px){.sus.c3{grid-template-columns:repeat(3,1fr)}.card .nm b{font-size:16px}}
+@media (max-height:620px){.file{font-size:12px;padding:6px 10px}.gb .btn{padding:9px 4px}}
+</style>
+<script>(function(){var o={passive:false},d=document;function stop(e){if(e.cancelable)e.preventDefault();}
+['gesturestart','gesturechange','gestureend'].forEach(function(t){d.addEventListener(t,stop,o);});
+d.addEventListener('touchstart',function(e){if(e.touches.length>1)stop(e);},o);
+d.addEventListener('touchmove',function(e){if(e.touches.length>1||(e.scale!==undefined&&e.scale!==1))stop(e);},o);
+d.addEventListener('dblclick',stop,o);})();</script>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div id="game">
+  <div class="gh">
+    <button class="quit" id="bQuit" aria-label="タイトルへ">‹</button>
+    <div class="cn" id="hCase">CASE 1</div>
+    <div class="lv" id="hLives"></div>
+    <div class="cig" title="残りの質問"><i></i><span id="hQ">0</span></div>
+    <div class="clock" id="hClock">0:00</div>
+  </div>
+  <div class="file" id="file"></div>
+  <div class="sus" id="sus"><div class="accbar"><span>犯人だと思う人物をタップ</span></div></div>
+  <div class="gb">
+    <button class="btn ghost" id="bNote">手帳</button>
+    <button class="btn ghost" id="bHint">ヒント <small>-30点</small></button>
+    <button class="btn red" id="bAcc">告発する</button>
+  </div>
+</div>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet">
+  <div class="sh-h"><canvas id="shPor" width="128" height="150"></canvas><div class="who"><b id="shName"></b><small id="shJob"></small><div><button class="mark" id="shMark">シロ印をつける</button></div></div><button class="x" id="shX" aria-label="閉じる">×</button></div>
+  <div class="sh-b" id="shBody"></div>
+</div>
+<div class="sheet" id="note">
+  <div class="sh-h"><div class="who"><b>捜査手帳</b><small>聞いた証言から、誰がいつどこにいたかを自動でまとめています</small></div><button class="x" id="ntX" aria-label="閉じる">×</button></div>
+  <div class="sh-b" id="ntBody"></div>
+</div>
+<div class="coach" id="coach"></div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="screen on" id="sTitle">
+  <a class="back" href="/">‹ NOIR ARCADE</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">RAINY NIGHT INTERROGATION</div>
+  <h1>アリバイ・<br>ブレイカー</h1>
+  <div class="art"><canvas id="artCv" width="840" height="472"></canvas></div>
+  <p>嘘をついているのは、犯人ただひとり。<br>食い違う証言から、雨夜の殺人犯を指させ。</p>
+  <div class="row"><button class="btn main" id="bStart">捜査開始</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <div class="daily" id="dailyBox"><div><b>今日の事件</b><span id="dailyTxt">全員同じ事件。1日1回の腕試し</span></div><button class="btn" id="bDaily" style="padding:9px 14px;font-size:14px">挑む</button></div>
+  <div class="stat" id="tStat"></div>
+  <p style="font-size:12px"><span class="rate">対象年齢 15+</span>　殺人事件を題材にした推理ゲームです（残酷な描写はありません）</p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>アリバイ・ブレイカーの遊び方</h2>
+    <ol><li>事件ファイルで、犯行時刻・現場・証拠を確認します。</li><li>容疑者のカードをタップすると、犯行時刻の証言が聞けます。ほかの時刻のことは「質問」で聞けますが、回数に限りがあります。</li><li>嘘をつくのは犯人だけ。ほかの人は本当のことだけを話し、証言では「その部屋にいた全員」を名前で挙げます。</li><li>食い違う証言を見つけたら、誰が犯人なら筋が通るかを考えて「告発」。外すと警察バッジを1つ失い、3つ失うと捜査打ち切りです。</li><li>困ったら「ヒント」。シロの人物とその理由や、聞くべき質問を教えてくれます（得点が少し減ります）。</li></ol>
+    <p>事件は毎回自動で作られるので、何度でも新しい犯人当てが遊べます。「今日の事件」は全員が同じ事件に挑む1日1回のモードです。</p>
+    <p>ジャンル：推理パズル ／ プレイ時間：1事件約2〜5分 ／ 対象年齢：15+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/">NOIR ARCADEのほかのゲームを見る</a></p>
+  </details>
+</div>
+
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+    <div class="step"><svg viewBox="0 0 104 70"><rect width="104" height="70" fill="#14110e"/><rect x="10" y="8" width="84" height="54" fill="#d9ccb0" transform="rotate(-3 52 35)"/><text x="18" y="26" font-size="9" fill="#2a2118" transform="rotate(-3 52 35)">22時 書斎で</text><text x="18" y="40" font-size="9" fill="#8a1c14" transform="rotate(-3 52 35)">殺人事件</text><text x="18" y="54" font-size="8" fill="#5a3a14" transform="rotate(-3 52 35)">証拠: 温室の土</text></svg><div><b>1. 事件ファイルを読む</b><span><em>犯行時刻</em>と<em>現場</em>、ときどき<em>証拠</em>が書いてある。犯行時刻、現場には<em>犯人しかいなかった</em>。</span></div></div>
+    <div class="step"><svg viewBox="0 0 104 70"><rect width="104" height="70" fill="#14110e"/><circle cx="22" cy="28" r="11" fill="#6a4a36"/><path d="M4 70q4-26 18-28q14 2 18 28z" fill="#222"/><rect x="44" y="10" width="54" height="22" rx="4" fill="#ece3cf"/><text x="48" y="24" font-size="8" fill="#221a12">22時はバーに</text><rect x="44" y="40" width="54" height="18" fill="none" stroke="#c9a45c" stroke-dasharray="3 2"/><text x="48" y="52" font-size="8" fill="#c9a45c">21時は？ 🚬</text></svg><div><b>2. 容疑者に話を聞く</b><span>カードをタップすると証言が聞ける。ほかの時刻は<em>質問</em>で聞く（タバコ1本＝1回。数に限りあり）。</span></div></div>
+    <div class="step"><svg viewBox="0 0 104 70"><rect width="104" height="70" fill="#14110e"/><g font-size="8" fill="#e9e4d8"><text x="6" y="14">ローズ</text><text x="6" y="34">ジョー</text><text x="6" y="54">カーター</text></g><rect x="44" y="4" width="54" height="16" fill="none" stroke="#e0604f" stroke-width="2"/><text x="47" y="15" font-size="8" fill="#e9e4d8">バー / 書斎?</text><rect x="44" y="24" width="54" height="16" fill="none" stroke="#2a2830"/><text x="47" y="35" font-size="8" fill="#e9e4d8">バー</text><rect x="44" y="44" width="54" height="16" fill="none" stroke="#2a2830"/><text x="47" y="55" font-size="8" fill="#e9e4d8">温室</text></svg><div><b>3. 食い違いを探す</b><span><em>手帳</em>に誰がどこにいたかが自動でまとまる。<em>赤枠</em>は証言が食い違っている所。どちらかが嘘だ。</span></div></div>
+    <div class="step"><svg viewBox="0 0 104 70"><rect width="104" height="70" fill="#14110e"/><rect x="30" y="8" width="44" height="52" fill="#222" stroke="#c0392b" stroke-width="2"/><circle cx="52" cy="26" r="9" fill="#6a4a36"/><path d="M36 60q4-20 16-22q12 2 16 22z" fill="#111"/><path d="M70 50l18 14M88 50l-18 14" stroke="#c0392b" stroke-width="0"/><text x="78" y="20" font-size="16" fill="#c0392b">!</text></svg><div><b>4. 犯人を告発する</b><span>嘘つきが分かったら<em>告発</em>。外すとバッジが1つ減り、3つで捜査打ち切り。迷ったら<em>ヒント</em>。</span></div></div>
+  </div>
+  <div class="rules"><b>この街のルール</b><ul><li>嘘をつくのは<span style="color:var(--rd)">犯人だけ</span>。ほかの全員は本当のことしか言わない。</li><li>証言では、その部屋に<span style="color:var(--rd)">いた全員</span>の名前を挙げる。「ひとりだった」なら、ほかに誰もいなかった。</li><li>犯行時刻、現場には<span style="color:var(--rd)">犯人しかいなかった</span>。</li></ul></div>
+  <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
+</div>
+
+<div class="screen" id="sRes">
+  <div class="sub" id="rSub">CASE CLOSED</div>
+  <h2 id="rTitle">事件解決</h2>
+  <canvas class="res-por" id="rPor" width="240" height="280"></canvas>
+  <div class="conf" id="rConf"></div>
+  <div class="lie" id="rLie"></div>
+  <div class="big" id="rScore">0</div>
+  <div class="brk" id="rBrk"></div>
+  <div class="row"><button class="btn main" id="bNext">次の事件へ</button><button class="btn" id="bShare" style="display:none">結果をシェア</button><button class="btn ghost" id="bHome">タイトルへ</button></div>
+  <div class="adbox"><span style="display:block;font-size:10px;color:#6b6458;letter-spacing:.2em">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='noir_alibi_v1';
+var DEF={best:0,bestCase:0,solved:0,snd:1,tut:0,how:0,daily:{}};
+var save=load();
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.best==='number')return Object.assign({},DEF,s);}catch(e){}return Object.assign({},DEF);}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+/* ================= data ================= */
+var SETS=[
+ {name:'ブラックウッド邸',vic:'屋敷の主ブラックウッド',rooms:[['書斎','インクの染み'],['温室','湿った土'],['厨房','小麦粉'],['応接間','暖炉の煤'],['庭','泥'],['地下室','古いワインの染み']]},
+ {name:'豪華客船オーロラ号',vic:'船主ハミルトン',rooms:[['甲板','潮のしずく'],['食堂','ソースの染み'],['機関室','機械油'],['船長室','葉巻の灰'],['客室','香水の香り'],['バー','ジンの香り']]},
+ {name:'クラブ・ブルームーン',vic:'支配人ルチアーノ',rooms:[['ステージ','金色の紙吹雪'],['楽屋','白粉'],['厨房','揚げ油'],['事務所','タイプライターのインク'],['裏口','雨のしずく'],['VIP席','葉巻の灰']]},
+ {name:'グランド・ノワール・ホテル',vic:'ホテル王グレイ',rooms:[['ロビー','赤いバラの花びら'],['バー','ウイスキーの香り'],['屋上','雨のしずく'],['支配人室','封蝋のかけら'],['厨房','小麦粉'],['ボイラー室','石炭の煤']]}
+];
+var RCOL=['#d8b25e','#5fa8d8','#d8606e','#7cc98a','#a882d8','#d88d56'];
+/* s: speech style 0=丁寧 1=女性 2=男性ぶっきら 3=男性丁寧 */
+var PEOPLE=[
+ {n:'ローズ',j:'クラブ歌手',s:1,f:1,hat:'cloche',hair:'bob',col:'#c04a58',acc:'pearl',lip:1},
+ {n:'マーガレット',j:'秘書',s:0,f:1,hat:'',hair:'bun',col:'#5a86c0',acc:'glasses',lip:1},
+ {n:'エヴリン',j:'令嬢',s:0,f:1,hat:'beret',hair:'long',col:'#9a62c0',acc:'pearl',lip:1},
+ {n:'ヴェラ',j:'新聞記者',s:1,f:1,hat:'beret',hair:'bob',col:'#c08a3a',acc:'',lip:1},
+ {n:'リリー',j:'踊り子',s:1,f:1,hat:'',hair:'long',col:'#d0603a',acc:'flower',lip:1},
+ {n:'ジョー',j:'運転手',s:2,f:0,hat:'cap',hair:'',col:'#b0843a',acc:'cig'},
+ {n:'ブルーノ',j:'元ボクサー',s:2,f:0,hat:'',hair:'buzz',col:'#a04040',acc:'scar'},
+ {n:'カーター',j:'医師',s:3,f:0,hat:'',hair:'slick',col:'#3a9a86',acc:'glasses'},
+ {n:'ヴィクター',j:'画商',s:3,f:0,hat:'fedora',hair:'',col:'#b09a3a',acc:'mous'},
+ {n:'ハリス',j:'弁護士',s:3,f:0,hat:'fedora',hair:'',col:'#4a74aa',acc:'bow'},
+ {n:'ウォルトン',j:'執事',s:0,f:0,hat:'',hair:'slick',col:'#8a8a8a',acc:'bow'},
+ {n:'サム',j:'ピアニスト',s:2,f:0,hat:'fedora',hair:'',col:'#3a64a0',acc:'cig'}
+];
+var CONF=['……そうよ。あの人は、全部を奪っていったの。','雨の音がうるさくてな。気づいたら終わってた。','あんた、いい耳をしてる。','完璧なアリバイのはずだったのに。','金のためさ。いつだってそうだろう？','あの夜、ほかに道はなかった。','証言なんて、誰も覚えちゃいないと思ってた。','……煙草を一本、くれないか。'];
+
+/* ================= rng ================= */
+function mk(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var R=mk(Date.now()&0xffffffff);
+function ri(n){return Math.floor(R()*n);}
+function pick(a){return a[ri(a.length)];}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* ================= case generation ================= */
+function diff(lv){
+  if(lv<=1)return{ns:3,nt:2,nr:4,ev2:-1,slack:3,lie2:0};
+  if(lv<=2)return{ns:4,nt:2,nr:4,ev2:0,slack:3,lie2:.3};
+  if(lv<=4)return{ns:4,nt:3,nr:5,ev2:0,slack:2,lie2:.5};
+  if(lv<=7)return{ns:5,nt:3,nr:5,ev2:.4,slack:2,lie2:.6};
+  if(lv<=11)return{ns:5,nt:3,nr:6,ev2:.6,slack:1,lie2:.7};
+  return{ns:6,nt:3,nr:6,ev2:.7,slack:1,lie2:.7};
+}
+function sfacts(C,s,F){
+  F.push({p:s.p,t:s.t,r:s.r,pos:1,src:s});
+  for(var i=0;i<s.comp.length;i++)F.push({p:s.comp[i],t:s.t,r:s.r,pos:1,src:s});
+  for(var y=0;y<C.ns;y++)if(y!==s.p&&s.comp.indexOf(y)<0)F.push({p:y,t:s.t,r:s.r,pos:0,src:s});
+  if(s.sight)F.push({p:s.sight.q,t:s.t,r:s.sight.r,pos:1,src:s});
+}
+function conflict(F){
+  var M={};
+  for(var i=0;i<F.length;i++){var f=F[i],k=f.p+'_'+f.t,m=M[k]||(M[k]={pos:null,neg:{}});
+    if(f.pos){if(m.pos&&m.pos.r!==f.r)return[m.pos,f];if(m.neg[f.r])return[m.neg[f.r],f];if(!m.pos)m.pos=f;}
+    else{if(m.pos&&m.pos.r===f.r)return[m.pos,f];if(!m.neg[f.r])m.neg[f.r]=f;}}
+  return null;
+}
+/* returns null when "x is the culprit" is consistent with the statements, else the conflicting pair */
+function cons(C,set,x){
+  var F=[];
+  F.push({p:x,t:C.T,r:C.CR,pos:1,src:'crime'});
+  for(var y=0;y<C.ns;y++)if(y!==x)F.push({p:y,t:C.T,r:C.CR,pos:0,src:'crime'});
+  for(var e=0;e<C.evs.length;e++)F.push({p:x,t:C.evs[e].te,r:C.evs[e].E,pos:1,src:'ev',ev:C.evs[e]});
+  for(var i=0;i<set.length;i++)if(set[i].p!==x)sfacts(C,set[i],F);
+  return conflict(F);
+}
+function nCons(C,set){var n=0;for(var x=0;x<C.ns;x++)if(!cons(C,set,x))n++;return n;}
+function try1(lv){
+  var d=diff(lv),set=pick(SETS),rooms=shuf(set.rooms).slice(0,d.nr),ppl=shuf(PEOPLE).slice(0,d.ns);
+  var ns=d.ns,nt=d.nt,nr=d.nr,t0=nt===2?22:(nt===3?21:20),times=[];
+  for(var i=0;i<nt;i++)times.push(t0+i);
+  var loc=[],p,t;
+  for(p=0;p<ns;p++)loc[p]=[];
+  for(t=0;t<nt;t++){var act=shuf(range(nr)).slice(0,Math.max(2,Math.ceil(ns/1.7)));for(p=0;p<ns;p++)loc[p][t]=pick(act);}
+  var cul=ri(ns),T=nt===2?ri(2):1+ri(nt-2),CR=ri(nr);
+  loc[cul][T]=CR;
+  for(p=0;p<ns;p++)if(p!==cul&&loc[p][T]===CR){var o=shuf(range(nr).filter(function(r){return r!==CR;}));loc[p][T]=o[0];}
+  var evs=[];
+  if(d.ev2>=0){var te=T+(R()<.5?-1:1);if(te<0)te=T+1;if(te>=nt)te=T-1;evs.push({te:te,E:loc[cul][te],before:te<T});
+    var te2=T-(te-T);if(te2>=0&&te2<nt&&R()<d.ev2)evs.push({te:te2,E:loc[cul][te2],before:te2<T});
+    evs.sort(function(a,b){return a.te-b.te;});}
+  var S=[];
+  for(p=0;p<ns;p++)for(t=0;t<nt;t++){
+    var comp=[];for(var q=0;q<ns;q++)if(q!==p&&loc[q][t]===loc[p][t])comp.push(q);
+    var s={id:p*nt+t,p:p,t:t,r:loc[p][t],comp:comp,sight:null,lie:false,free:t===T};
+    if(R()<.32){var cand=[];for(q=0;q<ns;q++)if(q!==p&&loc[q][t]!==loc[p][t]&&!(t===T&&q===cul))cand.push(q);if(cand.length){var qq=pick(cand);s.sight={q:qq,r:loc[qq][t]};}}
+    S.push(s);
+  }
+  /* the culprit's lie about the crime time */
+  var sT=S[cul*nt+T],other=range(nr).filter(function(r){return r!==CR;});
+  var occ=function(r,tt){var a=[];for(var q=0;q<ns;q++)if(q!==cul&&loc[q][tt]===r)a.push(q);return a;};
+  var occupied=other.filter(function(r){return occ(r,T).length>0;});
+  var lr=(lv<=1||R()<.62)&&occupied.length?pick(occupied):pick(other);
+  if(lv<=1&&!occupied.length)return null;
+  var oc=occ(lr,T);
+  sT.r=lr;sT.comp=(oc.length&&(lv<=1||R()<.5))?oc:[];sT.sight=null;sT.lie=true;
+  if(lv>=3&&R()<.35){var inn=range(ns).filter(function(q){return q!==cul&&sT.comp.indexOf(q)<0;});if(inn.length)sT.sight={q:pick(inn),r:CR};}
+  evs.forEach(function(ev){if(R()<d.lie2){var s2=S[cul*nt+ev.te],r2=pick(range(nr).filter(function(r){return r!==ev.E;})),o2=occ(r2,ev.te);s2.r=r2;s2.comp=(o2.length&&R()<.5)?o2:[];s2.sight=null;s2.lie=true;}});
+  var C={lv:lv,set:set,rooms:rooms,ppl:ppl,times:times,T:T,CR:CR,cul:cul,evs:evs,S:S,ns:ns,nt:nt,nr:nr};
+  if(cons(C,S,cul)||nCons(C,S)!==1)return null;
+  var free=S.filter(function(s){return s.free;});
+  if(lv>=2&&nCons(C,free)<2)return null;
+  var cur=S.slice(),order=shuf(S.filter(function(s){return !s.free;}));
+  for(i=0;i<order.length;i++){var test=cur.filter(function(x){return x!==order[i];});if(nCons(C,test)===1)cur=test;}
+  C.need=cur.filter(function(s){return !s.free;});
+  if(lv>=3&&C.need.length<2)return null;
+  if(lv>=8&&C.need.length<3)return null;
+  C.budget=Math.min(S.length-free.length,C.need.length+d.slack);
+  return C;
+}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a;}
+function gen(lv,seed){
+  if(seed!==undefined)R=mk(seed);
+  for(var a=0;a<3000;a++){var c=try1(lv);if(c)return c;}
+  return gen(Math.max(1,lv-1));
+}
+
+/* ================= text ================= */
+function TL(t){return G.C.times[t]+'時';}
+function RN(r){return G.C.rooms[r][0];}
+function PN(p){return G.C.ppl[p].n;}
+function hon(st,q){return(st===0||st===3)?PN(q)+'さん':PN(q);}
+function stext(s,html){
+  var P=G.C.ppl[s.p],st=P.s,room=html?'<span class="rm" style="border-color:'+RCOL[s.r]+'">'+RN(s.r)+'</span>':RN(s.r),t=TL(s.t),out;
+  var list=s.comp.map(function(q){return hon(st,q);}).join('と');
+  if(st===0)out=t+'は'+room+'におりました。'+(s.comp.length?list+'とご一緒で、ほかにはどなたもいらっしゃいませんでした。':'わたくしひとりきりでした。');
+  else if(st===1)out=t+'は'+room+'にいたわ。'+(s.comp.length?list+'と一緒。ほかには誰もいなかった。':'私ひとりよ。');
+  else if(st===2)out=t+'は'+room+'にいた。'+(s.comp.length?list+'と一緒だ。ほかには誰もいねえ。':'俺ひとりだ。');
+  else out=t+'なら'+room+'にいましたよ。'+(s.comp.length?list+'と一緒で、ほかには誰もいませんでした。':'僕ひとりでした。');
+  if(s.sight){var sr=html?'<span class="rm" style="border-color:'+RCOL[s.sight.r]+'">'+RN(s.sight.r)+'</span>':RN(s.sight.r),sq=hon(st,s.sight.q);
+    out+=st===0?'そういえば、'+sq+'が'+sr+'にいらっしゃるのが見えました。':st===1?'そうそう、'+sq+'が'+sr+'にいるのを見たわ。':st===2?'ああ、'+sq+'が'+sr+'にいるのを見たぜ。':'そういえば'+sq+'が'+sr+'にいるのを見ました。';}
+  return out;
+}
+function fdesc(f){
+  if(f.src==='crime')return f.pos?'犯人なら、'+TL(G.C.T)+'には現場の'+RN(G.C.CR)+'にいたはず':'犯行時刻の'+RN(G.C.CR)+'には、犯人のほかに誰もいなかった';
+  if(f.src==='ev')return'証拠によれば、犯人は'+TL(f.ev.te)+'に'+RN(f.ev.E)+'にいたはず';
+  return PN(f.src.p)+'の証言<q>「'+stext(f.src)+'」</q>';
+}
+function explain(x,cf){
+  var a=cf[0],b=cf[1],n=PN(x);
+  if(a.src!=='crime'&&a.src!=='ev'&&b.src!=='crime'&&b.src!=='ev')
+    return'もし'+n+'が犯人でも、次の2つが食い違ったままになる。\n・'+fdesc(a)+'\n・'+fdesc(b)+'\n嘘つきはほかにいる。だから'+n+'はシロだ。';
+  return'もし'+n+'が犯人だとすると──\n・'+fdesc(a)+'\n・'+fdesc(b)+'\nこの2つは両立しない。だから'+n+'はシロだ。';
+}
+
+/* ================= portrait ================= */
+function mix(a,b,k){var pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);var r=Math.round((pa>>16)*(1-k)+(pb>>16)*k),g=Math.round((pa>>8&255)*(1-k)+(pb>>8&255)*k),bl=Math.round((pa&255)*(1-k)+(pb&255)*k);return'rgb('+r+','+g+','+bl+')';}
+function por(cv,P,o){
+  o=o||{};var c=cv.getContext('2d');c.save();c.setTransform(cv.width/120,0,0,cv.height/140,0,0);
+  var g=c.createRadialGradient(36,26,4,60,80,120);g.addColorStop(0,mix(P.col,'#000000',.5));g.addColorStop(1,'#060608');c.fillStyle=g;c.fillRect(0,0,120,140);
+  c.save();c.globalAlpha=.06;c.fillStyle='#ffe2a0';for(var i=-4;i<10;i++){c.beginPath();c.moveTo(i*17,0);c.lineTo(i*17+7,0);c.lineTo(i*17+67,140);c.lineTo(i*17+60,140);c.fill();}c.restore();
+  var f=P.f,hx=60,hy=62;
+  /* hair behind */
+  c.fillStyle='#120d0a';
+  if(P.hair==='long'){c.beginPath();c.moveTo(38,58);c.bezierCurveTo(34,90,36,108,30,118);c.lineTo(90,118);c.bezierCurveTo(84,108,86,90,82,58);c.closePath();c.fill();}
+  /* body */
+  var bg=c.createLinearGradient(10,0,110,0);bg.addColorStop(0,f?mix(P.col,'#000000',.45):'#2a2830');bg.addColorStop(.6,f?mix(P.col,'#000000',.7):'#15141a');bg.addColorStop(1,'#08080a');
+  c.fillStyle=bg;c.beginPath();
+  if(f){c.moveTo(14,140);c.bezierCurveTo(16,112,30,100,48,97);c.lineTo(72,97);c.bezierCurveTo(90,100,104,112,106,140);}
+  else{c.moveTo(2,140);c.bezierCurveTo(6,108,24,98,46,94);c.lineTo(74,94);c.bezierCurveTo(96,98,114,108,118,140);}
+  c.closePath();c.fill();
+  /* neck */
+  var sk=c.createLinearGradient(44,0,80,0);sk.addColorStop(0,'#dcae84');sk.addColorStop(.5,'#9a6c4c');sk.addColorStop(1,'#20150e');
+  c.fillStyle=sk;c.fillRect(53,78,14,22);
+  if(f){c.beginPath();c.moveTo(46,97);c.quadraticCurveTo(60,118,74,97);c.closePath();c.fill();}
+  else{c.fillStyle='#d8d0c0';c.beginPath();c.moveTo(50,94);c.lineTo(60,120);c.lineTo(70,94);c.closePath();c.fill();
+    c.fillStyle='#0c0b0e';c.beginPath();c.moveTo(46,95);c.lineTo(58,124);c.lineTo(52,140);c.lineTo(40,140);c.closePath();c.fill();c.beginPath();c.moveTo(74,95);c.lineTo(62,124);c.lineTo(68,140);c.lineTo(80,140);c.closePath();c.fill();
+    if(P.acc!=='bow'){c.fillStyle=mix(P.col,'#000000',.3);c.beginPath();c.moveTo(58,100);c.lineTo(62,100);c.lineTo(64,124);c.lineTo(60,130);c.lineTo(56,124);c.closePath();c.fill();}}
+  /* head */
+  var hg=c.createLinearGradient(40,0,82,0);hg.addColorStop(0,'#e6b98e');hg.addColorStop(.5,'#a07050');hg.addColorStop(1,'#1e140d');
+  c.fillStyle=hg;c.beginPath();c.ellipse(hx,hy,f?17:18.5,f?22:23.5,0,0,Math.PI*2);c.fill();
+  c.strokeStyle=P.col;c.globalAlpha=.85;c.lineWidth=1.6;c.beginPath();c.ellipse(hx,hy,f?17:18.5,f?22:23.5,0,-1.2,1.0);c.stroke();c.globalAlpha=1;
+  /* face */
+  c.fillStyle='#1a120c';c.beginPath();c.ellipse(53,60,2.6,1.4,0,0,7);c.fill();c.beginPath();c.ellipse(67,60,2.4,1.3,0,0,7);c.fill();
+  c.fillStyle='rgba(255,240,220,.7)';c.fillRect(52,59.3,1,1);
+  c.strokeStyle='#2a1a10';c.lineWidth=1.4;c.beginPath();c.moveTo(48,55);c.lineTo(57,54);c.moveTo(64,54);c.lineTo(72,55.5);c.stroke();
+  c.strokeStyle='rgba(40,24,14,.6)';c.lineWidth=1;c.beginPath();c.moveTo(60,62);c.lineTo(58,70);c.lineTo(61,71);c.stroke();
+  c.strokeStyle=P.lip?'#a8283a':'#3a2016';c.lineWidth=P.lip?2.2:1.3;c.beginPath();c.moveTo(55,76);c.quadraticCurveTo(60,78,65,76);c.stroke();
+  if(P.acc==='scar'){c.strokeStyle='#5a2a20';c.lineWidth=1;c.beginPath();c.moveTo(68,64);c.lineTo(73,72);c.stroke();}
+  if(P.acc==='mous'){c.fillStyle='#1a120c';c.beginPath();c.moveTo(53,74);c.quadraticCurveTo(60,70,67,74);c.quadraticCurveTo(60,73,53,74);c.fill();}
+  /* hair front */
+  c.fillStyle='#120d0a';
+  if(P.hair==='bob'||P.hair==='long'){c.beginPath();c.moveTo(42,70);c.bezierCurveTo(36,40,52,34,62,38);c.bezierCurveTo(78,36,86,48,79,74);c.bezierCurveTo(78,58,72,48,62,48);c.bezierCurveTo(50,50,46,58,42,70);c.fill();}
+  if(P.hair==='bob'){c.beginPath();c.moveTo(42,70);c.quadraticCurveTo(40,84,48,86);c.lineTo(46,64);c.fill();c.beginPath();c.moveTo(79,70);c.quadraticCurveTo(82,84,73,86);c.lineTo(76,62);c.fill();}
+  if(P.hair==='bun'){c.beginPath();c.ellipse(60,48,19,12,0,Math.PI,0);c.fill();c.beginPath();c.arc(60,36,8,0,7);c.fill();}
+  if(P.hair==='slick'){c.beginPath();c.moveTo(41,58);c.bezierCurveTo(40,36,80,32,79,58);c.bezierCurveTo(74,46,60,44,41,58);c.fill();c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.moveTo(48,44);c.quadraticCurveTo(60,40,72,45);c.stroke();}
+  if(P.hair==='buzz'){c.globalAlpha=.75;c.beginPath();c.ellipse(60,50,18,10,0,Math.PI,0);c.fill();c.globalAlpha=1;}
+  /* hats */
+  if(P.hat==='fedora'){
+    c.fillStyle='rgba(0,0,0,.55)';c.beginPath();c.ellipse(60,56,19,7,0,0,7);c.fill();
+    c.fillStyle='#16151a';c.beginPath();c.moveTo(43,47);c.lineTo(47,30);c.quadraticCurveTo(60,24,73,30);c.lineTo(77,47);c.closePath();c.fill();
+    c.fillStyle=mix(P.col,'#000000',.35);c.fillRect(44,41,32,5);
+    c.fillStyle='#1c1b21';c.beginPath();c.ellipse(60,47,33,6,-.05,0,7);c.fill();
+    c.strokeStyle='rgba(255,226,160,.25)';c.lineWidth=1;c.beginPath();c.ellipse(60,47,33,6,-.05,Math.PI*1.05,Math.PI*1.6);c.stroke();}
+  if(P.hat==='cloche'){
+    c.fillStyle='#17141a';c.beginPath();c.moveTo(39,58);c.bezierCurveTo(36,30,84,30,81,58);c.quadraticCurveTo(60,50,39,58);c.fill();
+    c.fillStyle=P.col;c.fillRect(40,49,40,3);c.beginPath();c.arc(44,49,4,0,7);c.fill();}
+  if(P.hat==='beret'){c.fillStyle=mix(P.col,'#000000',.4);c.beginPath();c.ellipse(56,40,21,8,-.25,0,7);c.fill();c.fillRect(56,30,2,4);}
+  if(P.hat==='cap'){c.fillStyle='#2a241c';c.beginPath();c.moveTo(41,52);c.bezierCurveTo(40,34,80,32,80,50);c.closePath();c.fill();c.beginPath();c.ellipse(52,51,15,4,-.1,0,7);c.fill();}
+  /* accessories */
+  if(P.acc==='glasses'){c.strokeStyle='#c9c0a8';c.lineWidth=1.1;c.beginPath();c.arc(53,60,5,0,7);c.moveTo(72,60);c.arc(67,60,5,0,7);c.moveTo(58,60);c.lineTo(62,60);c.stroke();c.fillStyle='rgba(255,255,255,.35)';c.fillRect(50,57,2,1);}
+  if(P.acc==='pearl'){c.fillStyle='#efe8da';for(var k=0;k<9;k++){var an=.35+k*.3;c.beginPath();c.arc(60+Math.cos(an)*13,88+Math.sin(an)*7,1.4,0,7);c.fill();}}
+  if(P.acc==='bow'){c.fillStyle='#0a0a0c';c.beginPath();c.moveTo(60,98);c.lineTo(51,94);c.lineTo(51,102);c.closePath();c.moveTo(60,98);c.lineTo(69,94);c.lineTo(69,102);c.closePath();c.fill();}
+  if(P.acc==='flower'){c.fillStyle='#c0283a';for(k=0;k<5;k++){c.beginPath();c.arc(78+Math.cos(k*1.26)*3.5,44+Math.sin(k*1.26)*3.5,3,0,7);c.fill();}c.fillStyle='#ffd070';c.beginPath();c.arc(78,44,1.6,0,7);c.fill();}
+  if(P.acc==='cig'){c.strokeStyle='#eee';c.lineWidth=1.8;c.beginPath();c.moveTo(64,76);c.lineTo(73,79);c.stroke();c.fillStyle='#ff7a30';c.fillRect(72.5,78,2,2);
+    c.strokeStyle='rgba(200,200,210,.28)';c.lineWidth=1.2;c.beginPath();c.moveTo(74,77);c.bezierCurveTo(80,68,70,62,78,52);c.bezierCurveTo(84,44,78,38,84,30);c.stroke();}
+  if(o.red){c.globalCompositeOperation='multiply';c.fillStyle='rgba(200,60,50,.55)';c.fillRect(0,0,120,140);c.globalCompositeOperation='source-over';}
+  /* vignette */
+  var v=c.createRadialGradient(60,64,30,60,70,95);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=v;c.fillRect(0,0,120,140);
+  c.restore();
+}
+
+/* ================= background ================= */
+var bg=$('bg'),bx=bg.getContext('2d'),BW=0,BH=0,DPR=1,drops=[];
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);BW=innerWidth;BH=innerHeight;bg.width=BW*DPR;bg.height=BH*DPR;drops=[];for(var i=0;i<90;i++)drops.push({x:Math.random(),y:Math.random(),v:.6+Math.random()*.8,l:8+Math.random()*16});}
+addEventListener('resize',resize);resize();
+var tt=0;
+function drawBg(dt){
+  tt+=dt;var c=bx;c.setTransform(DPR,0,0,DPR,0,0);
+  var g=c.createLinearGradient(0,0,0,BH);g.addColorStop(0,'#141118');g.addColorStop(1,'#08070a');c.fillStyle=g;c.fillRect(0,0,BW,BH);
+  /* window */
+  var wx=BW*.58,wy=-10,ww=BW*.5,wh=BH*.55;
+  c.fillStyle='#0d1420';c.fillRect(wx,wy,ww,wh);
+  var cg=c.createLinearGradient(wx,0,wx+ww,0);cg.addColorStop(0,'rgba(70,110,160,.25)');cg.addColorStop(1,'rgba(20,30,50,.1)');c.fillStyle=cg;c.fillRect(wx,wy,ww,wh);
+  /* neon outside */
+  c.fillStyle='rgba(220,60,90,'+(.18+.06*Math.sin(tt*2.3))+')';c.beginPath();c.arc(wx+ww*.7,wy+wh*.55,60,0,7);c.fill();
+  c.strokeStyle='rgba(170,190,220,.35)';c.lineWidth=1;c.beginPath();
+  for(var i=0;i<drops.length;i++){var d=drops[i];d.y+=d.v*dt*.9;if(d.y>1.05){d.y=-.05;d.x=Math.random();}var x=wx+d.x*ww,y=wy+d.y*wh;c.moveTo(x,y);c.lineTo(x-2,y+d.l);}
+  c.stroke();
+  c.strokeStyle='#1c1a20';c.lineWidth=8;c.strokeRect(wx,wy,ww,wh);c.lineWidth=5;c.beginPath();c.moveTo(wx+ww/2,wy);c.lineTo(wx+ww/2,wy+wh);c.moveTo(wx,wy+wh/2);c.lineTo(wx+ww,wy+wh/2);c.stroke();
+  /* blinds light */
+  c.save();c.globalAlpha=.07;c.fillStyle='#ffe2a0';c.translate(BW*.2,BH*.1);c.rotate(-.5);for(i=0;i<14;i++)c.fillRect(-BW,i*28,BW*3,12);c.restore();
+  /* lamp */
+  var lg=c.createRadialGradient(BW*.12,BH*.95,10,BW*.12,BH*.95,BH*.7);lg.addColorStop(0,'rgba(255,190,110,.22)');lg.addColorStop(1,'rgba(255,190,110,0)');c.fillStyle=lg;c.fillRect(0,0,BW,BH);
+  /* smoke */
+  c.strokeStyle='rgba(200,200,210,.05)';c.lineWidth=18;c.beginPath();for(i=0;i<3;i++){var sx=BW*(.2+i*.3)+Math.sin(tt*.3+i)*30;c.moveTo(sx,BH);c.bezierCurveTo(sx+60*Math.sin(tt*.4+i),BH*.7,sx-60,BH*.4,sx+40*Math.sin(tt*.2+i*2),BH*.1);}c.stroke();
+  var vg=c.createRadialGradient(BW/2,BH/2,BH*.2,BW/2,BH/2,BH*.9);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.7)');c.fillStyle=vg;c.fillRect(0,0,BW,BH);
+}
+var lastT=0;
+function loop(now){var dt=Math.min(.05,(now-lastT)/1000||0);lastT=now;if(!document.hidden){drawBg(dt);tick(dt);}requestAnimationFrame(loop);}
+
+/* title art: line-up */
+function drawArt(){
+  var cv=$('artCv'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a2620');g.addColorStop(1,'#0e0d10');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(233,228,216,.22)';c.fillStyle='rgba(233,228,216,.35)';c.font='16px Georgia';c.lineWidth=2;
+  for(var i=0;i<8;i++){var y=H-40-i*52;c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();c.fillText(String(150+i*10),10,y-6);}
+  var ids=[0,8,6,2,5],tmp=document.createElement('canvas');tmp.width=240;tmp.height=280;
+  for(i=0;i<5;i++){var P=PEOPLE[ids[i]];tmp.getContext('2d').clearRect(0,0,240,280);por(tmp,P,{red:i===2});
+    var w=246,h=287,x=-44+i*168,yy=H-h-14+(i%2?14:0);c.save();c.globalAlpha=i===2?1:.8;c.drawImage(tmp,x,yy,w,h);c.restore();
+    c.fillStyle='#0c0b0e';c.fillRect(x+60,H-40,70,26);c.fillStyle=i===2?'#e0604f':'rgba(233,228,216,.75)';c.font='bold 18px Georgia';c.textAlign='center';c.fillText('No.'+(i+1),x+95,H-21);c.textAlign='left';}
+  var sp=c.createRadialGradient(W/2,0,20,W/2,H*.5,H*.8);sp.addColorStop(0,'rgba(255,230,180,.18)');sp.addColorStop(1,'rgba(0,0,0,.3)');c.fillStyle=sp;c.fillRect(0,0,W,H);
+  c.save();c.globalAlpha=.05;c.fillStyle='#ffe2a0';c.translate(W*.1,0);c.rotate(-.45);for(i=0;i<12;i++)c.fillRect(-W,i*40,W*3,16);c.restore();
+}
+
+/* ================= audio ================= */
+var AC=null,master=null,rainN=null;
+function audio(){if(AC||!save.snd)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.6;master.connect(AC.destination);
+  var len=AC.sampleRate*2,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  rainN=AC.createBufferSource();rainN.buffer=b;rainN.loop=true;var f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.5;var gg=AC.createGain();gg.gain.value=.05;rainN.connect(f);f.connect(gg);gg.connect(master);rainN.start();}catch(e){AC=null;}}
+function tone(fr,dur,type,vol,when){if(!AC||!save.snd)return;var t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=fr;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.15,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);}
+function sClick(){tone(1400+Math.random()*400,.03,'square',.025);}
+function sAsk(){tone(220,.12,'triangle',.08);tone(330,.12,'triangle',.06,.06);}
+function sSolve(){[261.6,329.6,392,493.9,587.3].forEach(function(f,i){tone(f,1.6,'triangle',.08,i*.07);});}
+function sWrong(){tone(98,.7,'sawtooth',.08);tone(92.5,.7,'sawtooth',.06,.05);}
+function sHint(){tone(880,.3,'sine',.06);tone(1320,.4,'sine',.04,.08);}
+
+/* ================= state ================= */
+var G={mode:'run',caseNo:1,lives:3,score:0,solved:0,C:null,rev:{},Q:0,hints:0,wrong:0,sec:0,cl:{},mk:{},accusing:false,playing:false,newq:{},openP:-1};
+function show(id){['sTitle','sHow','sRes'].forEach(function(s){$(s).classList.toggle('on',s===id);});$('game').classList.toggle('on',!id);}
+function today(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
+function rank(n){return n>=16?'伝説の名探偵':n>=12?'警視':n>=9?'警部':n>=6?'警部補':n>=4?'巡査部長':n>=2?'刑事':'新米刑事';}
+function titleStat(){
+  $('tStat').innerHTML='最高得点 <b>'+save.best+'</b> ／ 最高 <b>CASE '+Math.max(1,save.bestCase)+'</b> ／ 階級 <b>'+rank(save.bestCase)+'</b>';
+  var dd=save.daily[today()];
+  $('dailyTxt').textContent=dd?('解決済み：'+dd.sc+'点（質問'+dd.q+'・ヒント'+dd.h+'）'):'全員同じ事件。1日1回の腕試し';
+  $('bDaily').textContent=dd?'もう一度':'挑む';
+  $('bSnd').textContent=save.snd?'音 ON':'音 OFF';
+}
+function startRun(mode){
+  audio();G.mode=mode;G.caseNo=1;G.lives=3;G.score=0;G.solved=0;
+  if(!save.how){howNext=function(){startCase();};save.how=1;persist();show('sHow');return;}
+  startCase();
+}
+function startCase(){
+  var lv=G.mode==='daily'?9:G.caseNo;
+  G.C=G.mode==='daily'?gen(lv,today()*7+13):gen(lv);
+  if(G.mode==='daily')R=mk(Date.now()&0xffffffff);
+  G.rev={};G.Q=G.C.budget;G.hints=0;G.wrong=0;G.sec=0;G.cl={};G.mk={};G.newq={};G.accusing=false;G.playing=true;
+  G.C.S.forEach(function(s){if(s.free)G.rev[s.id]=1;});
+  for(var p=0;p<G.C.ns;p++)G.newq[p]=1;
+  show(null);buildCards();renderFile();renderHud();
+  if(G.mode==='run'&&G.caseNo===1&&!save.tut)coachStep(0);else coach('');
+}
+function renderHud(){
+  $('hCase').textContent=G.mode==='daily'?'今日の事件':'CASE '+G.caseNo;
+  var h='';for(var i=0;i<3;i++)h+='<span class="badge'+(i<G.lives?'':' off')+'"></span>';$('hLives').innerHTML=h;
+  $('hQ').textContent=G.Q;
+  var s=Math.floor(G.sec);$('hClock').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);
+}
+function renderFile(){
+  var C=G.C,h='<div class="ttl">'+esc(C.set.name)+'</div>'+esc(C.set.vic)+'が<span class="crime">'+RN(C.CR)+'</span>で殺された。犯行は<span class="crime">'+TL(C.T)+'</span>。容疑者は'+C.ns+'人。';
+  C.evs.forEach(function(ev){var tr=C.rooms[ev.E][1];h+='<span class="ev">'+(ev.before?'現場に「'+tr+'」が残っていた。犯人は犯行の直前（'+TL(ev.te)+'）に'+RN(ev.E)+'にいたはずだ。':RN(ev.E)+'で被害者の懐中時計が見つかった。犯人は犯行の直後（'+TL(ev.te)+'）に'+RN(ev.E)+'にいたはずだ。')+'</span>';});
+  $('file').innerHTML=h;
+}
+function buildCards(){
+  var box=$('sus'),C=G.C;box.querySelectorAll('.card').forEach(function(e){e.remove();});
+  box.className='sus '+(C.ns===4?'c2':'c3');
+  for(var p=0;p<C.ns;p++){(function(p){
+    var b=document.createElement('button');b.className='card';b.dataset.p=p;
+    b.innerHTML='<canvas width="240" height="280"></canvas><div class="nm"><b>'+esc(C.ppl[p].n)+'</b><small><span>'+esc(C.ppl[p].j)+'</span><i></i></small></div><span class="stamp">シロ</span>';
+    por(b.querySelector('canvas'),C.ppl[p]);
+    b.onclick=function(){if(G.accusing)askAccuse(p);else openSheet(p);};
+    box.appendChild(b);})(p);}
+  updCards();
+}
+function updCards(){
+  var C=G.C;document.querySelectorAll('#sus .card').forEach(function(b){var p=+b.dataset.p,n=0;for(var t=0;t<C.nt;t++)if(G.rev[p*C.nt+t])n++;
+    b.querySelector('i').textContent='証言 '+n+'/'+C.nt;b.classList.toggle('white',!!G.mk[p]);b.classList.toggle('newq',!!G.newq[p]);});
+  $('game').classList.toggle('accusing',G.accusing);
+  $('bAcc').textContent=G.accusing?'やめる':'告発する';
+}
+/* sheet */
+function openSheet(p){
+  G.openP=p;G.newq[p]=0;sClick();var P=G.C.ppl[p];
+  por($('shPor'),P);$('shName').textContent=P.n;$('shJob').textContent=P.j;
+  renderSheet(-1);document.body.classList.add('sheeton');$('sheet').classList.add('on');$('veil').classList.add('on');updCards();
+  if(G.coach===0)coachStep(1);
+}
+function renderSheet(typing){
+  var p=G.openP,C=G.C,h='';
+  $('shMark').classList.toggle('on',!!G.mk[p]);$('shMark').textContent=G.mk[p]?'シロ印 ✓':'シロ印をつける';
+  for(var t=0;t<C.nt;t++){var s=C.S[p*C.nt+t];
+    h+='<div class="tm'+(t===C.T?' crime':'')+'"><div class="t">'+TL(t)+'</div>';
+    if(G.rev[s.id])h+='<div class="say" data-id="'+s.id+'">'+(typing===s.id?'':stext(s,true))+'</div>';
+    else h+='<button class="ask" data-t="'+t+'"'+(G.Q>0?'':' disabled')+'>「'+TL(t)+'は、どこで何を？」<small>質問 −1</small></button>';
+    h+='</div>';}
+  $('shBody').innerHTML=h;
+  $('shBody').querySelectorAll('.ask').forEach(function(b){b.onclick=function(){ask(p,+b.dataset.t);};});
+  if(typing>=0)typeOut($('shBody').querySelector('.say[data-id="'+typing+'"]'),C.S[typing]);
+}
+var typer=null;
+function typeOut(el,s){
+  var full=stext(s,true),plain=stext(s),i=0;el.classList.add('typing');
+  if(typer)clearInterval(typer);
+  typer=setInterval(function(){i+=2;if(i%4===0)sClick();el.textContent=plain.slice(0,i);if(i>=plain.length){clearInterval(typer);typer=null;el.classList.remove('typing');el.innerHTML=full;}},28);
+  el.onclick=function(){if(typer){clearInterval(typer);typer=null;}el.classList.remove('typing');el.innerHTML=full;};
+}
+function ask(p,t){
+  if(G.Q<=0){toast('質問はもう残っていない');return;}
+  var s=G.C.S[p*G.C.nt+t];if(G.rev[s.id])return;
+  G.Q--;G.rev[s.id]=1;sAsk();renderHud();renderSheet(s.id);updCards();
+  if(G.coach===1)coachStep(2);
+}
+function closeSheets(){
+  var was=$('sheet').classList.contains('on'),wasN=$('note').classList.contains('on');
+  $('sheet').classList.remove('on');$('note').classList.remove('on');$('veil').classList.remove('on');document.body.classList.remove('sheeton');
+  if(typer){clearInterval(typer);typer=null;}
+  if(was&&G.coach===2)coachStep(3);
+  if(was&&G.coach===1)coachStep(3);
+  if(wasN&&G.coach===4)coachStep(5);
+}
+$('shX').onclick=closeSheets;$('ntX').onclick=closeSheets;$('veil').onclick=closeSheets;
+$('shMark').onclick=function(){var p=G.openP;G.mk[p]=G.mk[p]?0:1;sClick();renderSheet(-1);updCards();};
+/* notebook */
+function openNote(){
+  var C=G.C,F=[];sClick();
+  C.S.forEach(function(s){if(G.rev[s.id])sfacts(C,s,F);});
+  var cell={};F.forEach(function(f){var k=f.p+'_'+f.t;(cell[k]=cell[k]||[]).push(f);});
+  var h='<div class="note-legend">各マスは「その時刻にどこにいたか」。<small>（ ）は誰の証言か。</small><br><b>赤枠</b>は証言が食い違っている所。嘘をつくのは犯人だけ。</div><table class="tbl"><tr><th style="width:72px"></th>';
+  for(var t=0;t<C.nt;t++)h+='<th'+(t===C.T?' class="cr"':'')+'>'+TL(t)+(t===C.T?'<small>'+RN(C.CR)+'で犯行</small>':'')+'</th>';
+  h+='</tr>';
+  for(var p=0;p<C.ns;p++){h+='<tr'+(G.mk[p]?' class="white"':'')+'><td class="pn">'+esc(PN(p))+'</td>';
+    for(t=0;t<C.nt;t++){var L=cell[p+'_'+t]||[],pos=L.filter(function(f){return f.pos;}),neg=L.filter(function(f){return !f.pos;}),seen={},bad=false,inner='';
+      var rooms={};pos.forEach(function(f){rooms[f.r]=1;});if(Object.keys(rooms).length>1)bad=true;
+      pos.forEach(function(f){var k=f.r+'_'+f.src.p;if(seen[k])return;seen[k]=1;inner+='<span class="chip" style="border-color:'+RCOL[f.r]+'">'+RN(f.r)+' <small>('+(f.src.p===p?'本人':esc(PN(f.src.p)))+')</small></span>';});
+      neg.forEach(function(f){if(rooms[f.r]){bad=true;var k='n'+f.r+'_'+f.src.p;if(seen[k])return;seen[k]=1;inner+='<span class="chip neg" style="border-color:'+RCOL[f.r]+'">✕'+RN(f.r)+' <small>('+esc(PN(f.src.p))+')</small></span>';}});
+      h+='<td'+(bad?' class="bad"':'')+'>'+(inner||'<span style="color:#3a3832">?</span>')+'</td>';}
+    h+='</tr>';}
+  h+='</table>';
+  C.evs.forEach(function(ev){h+='<div class="note-legend">証拠：犯人は'+TL(ev.te)+'に'+RN(ev.E)+'にいたはず。</div>';});
+  $('ntBody').innerHTML=h;document.body.classList.add('sheeton');$('note').classList.add('on');$('veil').classList.add('on');
+  if(G.coach===3)coachStep(4);
+}
+$('bNote').onclick=openNote;
+/* hint */
+$('bHint').onclick=function(){
+  if(G.accusing)return;var C=G.C,rev=C.S.filter(function(s){return G.rev[s.id];});
+  G.hints++;sHint();
+  var order=shuf(range(C.ns)).sort(function(a,b){return(G.mk[a]?1:0)-(G.mk[b]?1:0);});
+  for(var i=0;i<order.length;i++){var x=order[i];if(x===C.cul||G.cl[x])continue;var cf=cons(C,rev,x);
+    if(cf){G.cl[x]=1;G.mk[x]=1;updCards();modal('相棒のメモ',explain(x,cf),[['なるほど',null,'main']]);return;}}
+  var need=C.need.filter(function(s){return !G.rev[s.id];});
+  if(need.length&&G.Q>0){var s=pick(need);G.newq[s.p]=1;updCards();modal('相棒のメモ','いまの証言だけでは、まだシロと言い切れる人がいない。\n<b style="color:var(--gold)">'+esc(PN(s.p))+'に'+TL(s.t)+'のことを聞いてみよう。</b>何か出てきそうだ。',[['聞いてみる',function(){openSheet(s.p);},'main'],['あとで',null]]);return;}
+  if(need.length){modal('相棒のメモ','質問が尽きた。ここからは勘も必要だ。\n犯行時刻の証言で、誰の話が誰の話とぶつかっているかをもう一度見てみよう。',[['了解',null,'main']]);return;}
+  var left=range(C.ns).filter(function(q){return !G.cl[q];});
+  modal('相棒のメモ',left.length===1?'シロと証明できないのは、もう1人だけだ。告発しよう。':'手がかりはそろった。誰かを犯人だと仮定して、証言が全部つじつまが合うか確かめてみよう。合わない人はシロだ。\nもう一度ヒントを押せば、シロの人を1人ずつ教える。',[['了解',null,'main']]);
+};
+/* accuse */
+$('bAcc').onclick=function(){G.accusing=!G.accusing;sClick();updCards();if(G.accusing&&G.coach===5)coach('');};
+function askAccuse(p){
+  modal(PN(p)+'を告発する？','外れるとバッジを1つ失う。',[['告発する',function(){accuse(p);},'red'],['やめる',null]]);
+}
+function accuse(p){
+  var C=G.C;G.accusing=false;updCards();
+  if(p===C.cul){win();return;}
+  G.wrong++;G.lives--;sWrong();shake();
+  var cf=cons(C,C.S,p);if(cf){[cf[0],cf[1]].forEach(function(f){if(f.src&&f.src.id!==undefined)G.rev[f.src.id]=1;});}
+  G.cl[p]=1;G.mk[p]=1;updCards();renderHud();
+  if(G.lives<=0){G.playing=false;setTimeout(function(){lose(p,cf);},400);return;}
+  modal('外れだ……','バッジを1つ失った（残り'+G.lives+'）。\n\n'+(cf?explain(p,cf):PN(p)+'はシロだった。'),[['捜査を続ける',null,'main']]);
+}
+function shake(){var g=$('game');g.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:260});}
+function caseScore(){
+  var C=G.C,base=100+10*C.lv,qb=20*G.Q,tb=Math.max(0,90-Math.floor(G.sec/2)),hp=30*G.hints,wp=50*G.wrong;
+  return{base:base,qb:qb,tb:tb,hp:hp,wp:wp,tot:Math.max(10,base+qb+tb-hp-wp)};
+}
+function win(){
+  var C=G.C;G.playing=false;sSolve();
+  var sc=caseScore();G.score+=sc.tot;G.solved++;
+  var lie=C.S.filter(function(s){return s.p===C.cul&&s.lie;})[0];
+  por($('rPor'),C.ppl[C.cul],{red:1});
+  $('rSub').textContent='CASE CLOSED';$('rTitle').textContent='犯人は'+PN(C.cul);
+  $('rConf').textContent='「'+pick(CONF)+'」';
+  $('rLie').style.display='';$('rLie').textContent=PN(C.cul)+'「'+stext(lie)+'」';
+  var b='<div>基本点<b>'+sc.base+'</b></div><div>残りの質問 ×20<b>+'+sc.qb+'</b></div><div>早さ<b>+'+sc.tb+'</b></div>'+(sc.hp?'<div>ヒント<b>−'+sc.hp+'</b></div>':'')+(sc.wp?'<div>誤認逮捕<b>−'+sc.wp+'</b></div>':'');
+  if(G.mode==='daily'){
+    var prev=save.daily[today()];if(!prev||sc.tot>prev.sc){save.daily[today()]={sc:sc.tot,q:C.budget-G.Q,h:G.hints};}
+    var keys=Object.keys(save.daily).sort();while(keys.length>20){delete save.daily[keys.shift()];}
+    persist();$('rScore').textContent=sc.tot+' 点';$('rBrk').innerHTML=b;
+    $('bNext').style.display='none';$('bShare').style.display='';
+    G.share='NOIR ARCADE「アリバイ・ブレイカー」今日の事件を解決！ '+sc.tot+'点（質問'+(C.budget-G.Q)+'回・ヒント'+G.hints+'回）';
+  }else{
+    $('rScore').textContent='+'+sc.tot+'　計 '+G.score;$('rBrk').innerHTML=b+'<div>階級<b>'+rank(G.solved)+'</b></div>';
+    $('bNext').style.display='';$('bNext').textContent='次の事件へ';$('bShare').style.display='none';
+    if(G.solved>save.bestCase)save.bestCase=G.solved;if(G.score>save.best)save.best=G.score;save.solved++;
+    if(G.caseNo===1&&!save.tut){save.tut=1;}persist();
+  }
+  coach('');show('sRes');refreshAd();
+}
+function lose(p,cf){
+  var C=G.C;
+  por($('rPor'),C.ppl[C.cul],{red:1});
+  $('rSub').textContent='CASE ABANDONED';$('rTitle').textContent='捜査打ち切り';
+  $('rConf').textContent='真犯人は'+PN(C.cul)+'だった。';
+  var lie=C.S.filter(function(s){return s.p===C.cul&&s.lie;})[0];$('rLie').style.display='';$('rLie').textContent=PN(C.cul)+'「'+stext(lie)+'」';
+  if(G.mode==='daily'){$('rScore').textContent='今日の事件：未解決';$('rBrk').innerHTML='';G.share='NOIR ARCADE「アリバイ・ブレイカー」今日の事件……犯人に逃げられた。';$('bShare').style.display='';$('bNext').style.display='';$('bNext').textContent='もう一度';}
+  else{
+    if(G.score>save.best)save.best=G.score;if(G.solved>save.bestCase)save.bestCase=G.solved;persist();
+    $('rScore').textContent='計 '+G.score+' 点';
+    $('rBrk').innerHTML='<div>解決した事件<b>'+G.solved+'</b></div><div>階級<b>'+rank(G.solved)+'</b></div><div>最高得点<b>'+save.best+'</b></div>';
+    G.share='NOIR ARCADE「アリバイ・ブレイカー」で'+G.solved+'件の事件を解決、'+G.score+'点。階級：'+rank(G.solved);
+    $('bShare').style.display='';$('bNext').style.display='';$('bNext').textContent='もう一度';
+  }
+  G.over=true;coach('');show('sRes');refreshAd();
+}
+function refreshAd(){if(window.__adfit)window.__adfit.forEach(function(f){try{f();}catch(e){}});}
+$('bNext').onclick=function(){
+  if(G.over){G.over=false;startRun(G.mode);return;}
+  if(G.mode==='daily'){show('sTitle');titleStat();return;}
+  G.caseNo++;startCase();
+};
+$('bHome').onclick=function(){G.over=false;G.playing=false;show('sTitle');titleStat();};
+$('bShare').onclick=function(){
+  var url='https://noirarcade.com/games/alibi/',txt=G.share+' #ノワールアーケード';
+  if(navigator.share){navigator.share({text:txt,url:url}).catch(function(){});}
+  else window.open('https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(url),'_blank','noopener');
+};
+$('bQuit').onclick=function(){modal('タイトルに戻る？','いまの捜査は打ち切りになる。',[['戻る',function(){G.playing=false;closeSheets();show('sTitle');titleStat();},'main'],['続ける',null]]);};
+
+/* modal / toast / coach */
+function modal(t,body,btns){
+  $('mT').textContent=t;$('mB').innerHTML=body.indexOf('<')>=0?body:esc(body);
+  var r=$('mR');r.innerHTML='';
+  btns.forEach(function(b){var e=document.createElement('button');e.className='btn '+(b[2]||'ghost');e.textContent=b[0];e.onclick=function(){$('modal').classList.remove('on');if(b[1])b[1]();};r.appendChild(e);});
+  $('modal').classList.add('on');
+}
+var tT=0;function toast(s){var e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){e.classList.remove('on');},1600);}
+G.coach=-1;
+var COACH=['まずは容疑者のカードを<b>タップ</b>して、話を聞いてみよう。','犯行時刻の証言は最初から聞けている。ほかの時刻は<b>質問ボタン</b>で聞ける（タバコ1本＝1回）。聞き終えたら×で閉じよう。','ほかの容疑者にも話を聞こう。そのあと<b>「手帳」</b>を開くと、誰がどこにいたか一覧で見られる。','<b>「手帳」</b>を開いてみよう。','<b>赤枠</b>は証言が食い違っている所。嘘をつくのは犯人だけだ。2人の言い分のどちらが本当か、ほかの証言と照らし合わせよう。','犯人が分かったら<b>「告発する」</b>を押して、その人物をタップ。迷ったら<b>「ヒント」</b>。'];
+function coachStep(n){G.coach=n;coach(COACH[n]);}
+function coach(h){var e=$('coach');if(!h){e.classList.remove('on');if(h==='')G.coach=G.coach>=5?-1:G.coach;return;}e.innerHTML=h;e.classList.add('on');}
+$('coach').onclick=function(){$('coach').classList.remove('on');};
+
+/* loop */
+function tick(dt){if(G.playing&&!$('modal').classList.contains('on')){var before=Math.floor(G.sec);G.sec+=dt;if(Math.floor(G.sec)!==before)renderHud();}}
+
+/* buttons */
+var howNext=null;
+$('bStart').onclick=function(){startRun('run');};
+$('bDaily').onclick=function(){startRun('daily');};
+$('bHow').onclick=function(){howNext=null;show('sHow');};
+$('bHowOk').onclick=function(){var f=howNext;howNext=null;if(f)f();else{show('sTitle');titleStat();}};
+$('bSnd').onclick=function(){save.snd=save.snd?0:1;persist();if(!save.snd&&AC){AC.close();AC=null;}else audio();titleStat();};
+addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if($('modal').classList.contains('on'))$('modal').classList.remove('on');else closeSheets();}
+  if(e.key==='Enter'&&$('sTitle').classList.contains('on'))$('bStart').click();
+});
+document.addEventListener('visibilitychange',function(){if(AC){if(document.hidden)AC.suspend();else AC.resume();}});
+
+drawArt();titleStat();requestAnimationFrame(loop);
+window.__alibi={gen:gen,cons:cons,nCons:nCons,G:G};
+})();
+</script>
+</body>
+</html>

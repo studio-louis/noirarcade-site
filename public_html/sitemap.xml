@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://noirarcade.com/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/top.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/</loc><lastmod>2026-12-05</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/top.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/safecracker/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/safecracker.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/getaway/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/getaway.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/lastorder/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/lastorder.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/alibi/</loc><lastmod>2026-12-05</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/alibi.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/ricochet/</loc><lastmod>2026-12-05</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/ricochet.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/about.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://noirarcade.com/privacy.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://noirarcade.com/terms.html</loc><lastmod>2026-12-04</lastmod></url>
