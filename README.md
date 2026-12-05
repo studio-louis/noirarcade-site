@@ -18,6 +18,9 @@
 | `public_html/games/ricochet/` | リコシェ・ノワール（15+、跳弾で悪党だけを撃ち抜くパズル。全18ステージ） |
 | `public_html/adult/` | 大人エリア（年齢確認） |
 | `public_html/adult/velvet/` | ベルベット・トラップ（18+、色仕掛けのスパイゲーム。ページ単体でも年齢確認） |
+| `public_html/adult/liar/` | ライアーズ・ナイト（18+、ブラフ・ダイスの心理戦） |
+| `public_html/adult/masquerade/` | マスカレード・ハイスト（18+、ターン制ステルス・パズル全8幕） |
+| `public_html/adult/tango/` | ミッドナイト・タンゴ（18+、タンゴのリズムゲーム3曲） |
 | `public_html/assets/og/` | SNSや検索で使う共有画像（1200x630）。ゲームを足したら1枚作る |
 | `public_html/sitemap.xml` | 検索エンジン向けのページ一覧。ゲームを足したら追記する |
 | `public_html/about.html` ほか | このサイトについて・プライバシーポリシー・利用規約 |

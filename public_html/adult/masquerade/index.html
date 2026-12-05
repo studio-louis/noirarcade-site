@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>マスカレード・ハイスト（18+） | NOIR ARCADE</title>
+<meta name="description" content="仮面舞踏会の夜、黒いドレスの怪盗になって宝石を盗み出す。衛兵の視線を読み、人の輪に紛れ、ウインクで見とれさせて抜けるターン制ステルス・パズル。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:title" content="マスカレード・ハイスト（18+）">
+<meta property="og:image" content="https://noirarcade.com/assets/og/top.jpg">
+<style>
+:root{--bg:#0b0a0d;--ink:#ede6d6;--dim:#8f897b;--gold:#d4ae62;--rose:#e0708a;--red:#c0392b;--line:#2a2830}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{position:fixed;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;background:none;border:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#game{position:absolute;inset:0;display:none}
+#game.on{display:block}
+.hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 12px 6px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:3;text-shadow:0 1px 6px #000;background:linear-gradient(rgba(8,6,9,.85),rgba(8,6,9,0))}
+.hud b{display:block;font-size:15px;letter-spacing:.08em;font-weight:600;color:var(--gold)}
+.hud small{font-size:12px;color:var(--dim);letter-spacing:.06em}
+.hud small em{font-style:normal;color:var(--ink)}
+.chip{border:1px solid var(--line);color:var(--dim);font-size:12px;padding:6px 9px;letter-spacing:.08em;background:rgba(0,0,0,.45);border-radius:2px}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:8px 10px calc(env(safe-area-inset-bottom) + 10px);z-index:3;background:linear-gradient(rgba(8,6,9,0),rgba(8,6,9,.92) 30%);display:flex;flex-direction:column;align-items:center;gap:7px}
+.tip{font-size:13px;line-height:1.6;color:var(--ink);text-align:center;width:min(94vw,520px);text-shadow:0 1px 6px #000;min-height:21px}
+.tip em{font-style:normal;color:#ff8f9f}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(94vw,520px)}
+.btn{white-space:nowrap;border:1px solid var(--gold);background:rgba(212,174,98,.08);padding:11px 8px;border-radius:2px;letter-spacing:.1em;font-size:14px}
+.btn.main{background:var(--gold);color:#111;font-weight:700;padding:12px 22px;font-size:16px;letter-spacing:.2em}
+.btn.wink{border-color:var(--rose);color:#ffc0cc;background:rgba(224,112,138,.12)}
+.btn.wink.on{background:var(--rose);color:#1a0a10;font-weight:700}
+.btn.ghost{border-color:var(--line);color:var(--dim)}
+.btn:disabled{opacity:.3;cursor:default}
+.toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 62px);transform:translate(-50%,-10px);z-index:5;background:rgba(14,8,12,.9);border:1px solid #5a2a3a;border-left:2px solid var(--rose);padding:9px 14px;font-size:14px;line-height:1.7;letter-spacing:.04em;opacity:0;transition:all .25s;pointer-events:none;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fail{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(60,6,12,.55);text-align:center;padding:20px}
+.fail.on{display:flex}
+.fail h2{font-size:30px;letter-spacing:.2em;color:#ff8f8f;text-shadow:0 0 20px rgba(255,60,60,.6)}
+.fail p{font-size:14px;color:#f0d6d6;line-height:1.8}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:24px 20px calc(env(safe-area-inset-bottom) + 24px);background:radial-gradient(ellipse at 50% 30%,rgba(44,18,26,.94),rgba(8,8,10,.98));text-align:center;z-index:10;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+.screen:before,.screen:after{content:"";margin:auto}
+.screen.on{display:flex}
+.screen.dim{background:linear-gradient(rgba(8,6,9,.6),rgba(8,6,9,.94) 50%)}
+.screen h1{font-size:clamp(28px,7.5vw,50px);letter-spacing:.1em;color:var(--gold);font-weight:600;line-height:1.25}
+.screen h2{font-size:23px;letter-spacing:.12em;color:var(--gold);font-weight:600}
+.screen p{color:var(--dim);font-size:14px;line-height:1.9;max-width:480px}
+.screen p b{color:var(--ink);font-weight:600}
+.sub{font-size:12px;letter-spacing:.4em;color:var(--dim)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.keyart{width:min(480px,88vw);aspect-ratio:16/9;border:1px solid #4a2234;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 60px rgba(224,112,138,.15);overflow:hidden;flex-shrink:0}
+.keyart img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-height:700px){.keyart{width:min(320px,62vw)}}
+.back{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 10px);font-size:12px;color:var(--dim);text-decoration:none;letter-spacing:.1em;z-index:11}
+.snd{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:11}
+.rate{display:inline-block;border:1px solid var(--red);color:#e46b5d;font-size:11px;padding:2px 6px;letter-spacing:.1em;font-family:Georgia,serif}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:min(480px,100%)}
+.acts button{border:1px solid #3a2a30;background:rgba(0,0,0,.35);padding:9px 2px 7px;font-size:12px;line-height:1.4;color:var(--ink)}
+.acts button small{display:block;color:var(--gold);font-size:12px;letter-spacing:.05em;font-family:Georgia,serif}
+.acts button.lock{opacity:.3}
+.acts button.cur{border-color:var(--gold)}
+.how{display:grid;gap:9px;width:min(520px,100%);text-align:left}
+.how .st{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;border:1px solid #3a2a30;background:rgba(0,0,0,.35);padding:8px}
+.how .st svg{width:96px;height:64px;display:block}
+.how .st b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+.how .st span{font-size:13px;color:var(--dim);line-height:1.7}
+.how .st em{font-style:normal;color:var(--gold)}
+.card{width:min(440px,100%);border:1px solid #4a2a34;background:rgba(18,10,14,.9);padding:16px 18px;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.card .q{font-size:16px;line-height:1.9;color:var(--ink);letter-spacing:.04em}
+.card .h{margin-top:10px;font-size:13px;line-height:1.8;color:#ffb8c4;border-top:1px solid #3a2a30;padding-top:8px}
+.card .m{margin-top:6px;font-size:12px;color:var(--dim)}
+.stars{font-size:34px;letter-spacing:.2em;color:#4a443a}
+.stars i{font-style:normal;color:var(--gold);text-shadow:0 0 14px rgba(212,174,98,.7)}
+.list{font-size:13px;color:var(--dim);line-height:1.9}
+.list b{color:var(--ink);font-weight:600}
+</style>
+<script>(function(){var o={passive:false},d=document;function stop(e){if(e.cancelable)e.preventDefault();}
+['gesturestart','gesturechange','gestureend'].forEach(function(t){d.addEventListener(t,stop,o);});
+d.addEventListener('touchstart',function(e){if(e.touches.length>1)stop(e);},o);
+d.addEventListener('touchmove',function(e){if(e.touches.length>1||(e.scale!==undefined&&e.scale!==1))stop(e);},o);
+var last=0;d.addEventListener('touchend',function(e){var n=Date.now();if(n-last<320&&e.touches.length===0)stop(e);last=n;},o);
+d.addEventListener('dblclick',stop,o);})();</script>
+</head>
+<body>
+<div id="game">
+  <canvas id="cv"></canvas>
+  <div class="hud">
+    <div><b id="hName">—</b><small>手数 <em id="hTurn">0</em> ／ 目標 <span id="hPar">0</span>　宝石 <em id="hJ">0/1</em></small></div>
+    <div class="row" style="gap:6px"><button class="chip" id="bMenu">幕一覧</button><button class="chip" id="bSnd2">音</button></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="bar">
+    <div class="tip" id="tip"></div>
+    <div class="btns">
+      <button class="btn ghost" id="bWait">待つ</button>
+      <button class="btn wink" id="bWink">ウインク</button>
+      <button class="btn ghost" id="bUndo">1手戻す</button>
+      <button class="btn ghost" id="bReset">最初から</button>
+    </div>
+  </div>
+  <div class="fail" id="fail">
+    <h2>見つかった</h2>
+    <p id="failTxt">衛兵の視線に入ってしまった。</p>
+    <div class="row"><button class="btn main" id="fUndo">1手戻す</button><button class="btn" id="fReset">最初から</button></div>
+  </div>
+</div>
+
+<!-- 年齢確認（大人エリアを通らずに直接来た人向け） -->
+<div class="screen" id="sGate">
+  <div class="sub" style="color:#e46b5d">ADULT AREA ／ 18+</div>
+  <h2>年齢の確認</h2>
+  <p>このゲームは色気のある演出を含みます。露骨な性的表現はありませんが、18歳未満の方は遊べません。<br>あなたは18歳以上ですか？</p>
+  <div class="row"><button class="btn main" id="gYes">はい、18歳以上です</button><button class="btn ghost" id="gNo">いいえ</button></div>
+</div>
+
+<div class="screen" id="sTitle">
+  <a class="back" href="/adult/">← 大人エリア</a>
+  <button class="chip snd" id="bSnd">音 ON</button>
+  <div class="keyart"><img src="img/keyart.jpg" alt="仮面舞踏会で、黒いドレスと仮面の女性がガラスケースの宝石に手を伸ばす" width="1280" height="720"></div>
+  <div class="sub">NOIR ARCADE ORIGINAL</div>
+  <h1>マスカレード<br>・ハイスト</h1>
+  <p>仮面舞踏会の夜。あなたは黒いドレスの怪盗<b>ミラ</b>。<br>衛兵の視線を読み、踊る人の輪に紛れ、ときには<b>ウインクひとつ</b>で見とれさせて、宝石を盗み出せ。</p>
+  <div class="row"><button class="btn main" id="bStart">続きから</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <div class="acts" id="acts"></div>
+  <p style="font-size:12px"><span id="tStars"></span> ／ <span class="rate">対象年齢 18+</span></p>
+</div>
+
+<div class="screen dim" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+    <div class="st"><svg viewBox="0 0 96 64"><rect width="96" height="64" fill="#1a1216"/><g fill="#d9cfbd"><rect x="8" y="8" width="24" height="24"/><rect x="56" y="8" width="24" height="24"/><rect x="32" y="32" width="24" height="24"/></g><g fill="#221c1e"><rect x="32" y="8" width="24" height="24"/><rect x="8" y="32" width="24" height="24"/><rect x="56" y="32" width="24" height="24"/></g><circle cx="44" cy="44" r="9" fill="#c0392b"/><path d="M44 30l-5 -8h10z" fill="#d4ae62"/><path d="M58 44l8-5v10z" fill="#d4ae62"/></svg><div><b>1. 1マスずつ動く（ターン制）</b><span>隣のマスを<em>タップ</em>か<em>スワイプ</em>（PCは矢印キー）。あなたが1手動くと、衛兵も1手動く。</span></div></div>
+    <div class="st"><svg viewBox="0 0 96 64"><rect width="96" height="64" fill="#1a1216"/><circle cx="16" cy="32" r="10" fill="#333"/><path d="M26 32l6-4v8z" fill="#d4ae62"/><rect x="32" y="22" width="20" height="20" fill="rgba(255,200,90,.45)"/><rect x="52" y="22" width="20" height="20" fill="rgba(255,200,90,.3)"/><rect x="72" y="22" width="20" height="20" fill="rgba(220,50,60,.45)"/><path d="M72 22l20 20M72 32l10 10M82 22l10 10" stroke="#ff6070" stroke-width="1.5"/></svg><div><b>2. 光と赤いマスで止まらない</b><span>衛兵の前3マスが<em>視線</em>（金色の光）。<em>赤いマス</em>は「次の手番で見つかる場所」。そこで手番を終えるとアウト。</span></div></div>
+    <div class="st"><svg viewBox="0 0 96 64"><rect width="96" height="64" fill="#1a1216"/><circle cx="48" cy="32" r="22" fill="none" stroke="#e0708a" stroke-width="2" stroke-dasharray="4 3"/><circle cx="40" cy="30" r="8" fill="#7a2040"/><circle cx="56" cy="34" r="8" fill="#3a2a60"/></svg><div><b>3. 人の輪に紛れる</b><span>ピンクの輪（踊る客）の上にいる間は、<em>視線に入っても見つからない</em>。</span></div></div>
+    <div class="st"><svg viewBox="0 0 96 64"><rect width="96" height="64" fill="#1a1216"/><circle cx="30" cy="32" r="12" fill="#333" stroke="#e0708a" stroke-width="2"/><text x="52" y="28" font-size="14" fill="#e0708a">♡ ♡</text><text x="50" y="48" font-size="10" fill="#ede6d6">3手</text></svg><div><b>4. ウインクで見とれさせる</b><span>「ウインク」を押して、2マス以内の衛兵をタップ。<em>3手のあいだ止まり、何も見えず、すり抜けられる</em>。回数は幕ごとに決まっている。</span></div></div>
+    <div class="st"><svg viewBox="0 0 96 64"><rect width="96" height="64" fill="#1a1216"/><path d="M48 12l10 14-10 22-10-22z" fill="#d0304a"/><path d="M72 50v-30a8 8 0 0 1 16 0v30z" fill="#9fc3dd" opacity=".7"/></svg><div><b>5. 宝石を全部取って、月明かりの扉へ</b><span>少ない手数（目標以内）で★、ウインクを使いすぎなければ★。<em>1手戻す</em>は何度でも使える。</span></div></div>
+  </div>
+  <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
+</div>
+
+<div class="screen dim" id="sIntro">
+  <div class="sub" id="iNo">ACT 1</div>
+  <h2 id="iName">—</h2>
+  <div class="card"><div class="q" id="iQ"></div><div class="h" id="iH"></div><div class="m" id="iM"></div></div>
+  <div class="row"><button class="btn main" id="iGo">忍び込む</button><button class="btn ghost" id="iBack">戻る</button></div>
+</div>
+
+<div class="screen" id="sOver">
+  <div class="sub" id="oSub">ACT CLEAR</div>
+  <h2 id="oTitle">宝石を手に入れた</h2>
+  <div class="stars" id="oStars"></div>
+  <div class="list" id="oList"></div>
+  <p id="oText"></p>
+  <div class="row"><button class="btn main" id="oNext">次の幕へ</button><button class="btn" id="oRetry">もう一度</button><button class="btn ghost" id="oHome">幕一覧</button></div>
+  <!-- 広告枠（忍者AdMax・アダルト属性 NOIR成人300x250）: 大人エリアにはアダルト属性の枠だけを置く -->
+  <div class="ad" data-admax="adult-game" style="min-height:250px;width:300px;max-width:100%;flex-shrink:0;margin-top:6px;display:flex;flex-direction:column;align-items:center;overflow:hidden"><span style="display:block;font-size:10px;color:#6b6458;letter-spacing:.2em">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/d28c4b7d5ecea2b5342a32fca6b4c72a"></script><!-- admax --></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/*ENGINE*/
+var DIRS={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]};
+function expandPath(wp){var out=[wp[0].slice()];for(var k=1;k<wp.length;k++){var a=out[out.length-1],b=wp[k];while(a[0]!==b[0]||a[1]!==b[1]){a=[a[0]+Math.sign(b[0]-a[0]),a[1]+Math.sign(b[1]-a[1])];out.push(a);}}return out;}
+function mkLevel(L){
+  var lv={name:L.name,map:L.map,W:L.map[0].length,H:L.map.length,winks:L.winks||0,guards:[],jewels:[],intro:L.intro,hint:L.hint,par:L.par,minW:L.minW};
+  for(var y=0;y<lv.H;y++)for(var x=0;x<lv.W;x++){var c=L.map[y][x];if(c==='S'){lv.sx=x;lv.sy=y;}if(c==='E'){lv.ex=x;lv.ey=y;}if(c==='J')lv.jewels.push([x,y]);}
+  L.guards.forEach(function(g){
+    if(g.t==='p'){var p=expandPath(g.path);if(g.mode==='loop'){var l=p[p.length-1];if(l[0]===p[0][0]&&l[1]===p[0][1])p.pop();}lv.guards.push({t:'p',path:p,mode:g.mode||'pp'});}
+    else lv.guards.push({t:'s',x:g.x,y:g.y,dirs:g.dirs});
+  });
+  return lv;
+}
+function tile(lv,x,y){if(x<0||y<0||x>=lv.W||y>=lv.H)return '#';return lv.map[y][x];}
+function solid(lv,x,y){var c=tile(lv,x,y);return c==='#'||c==='T';}
+function init(lv){return {px:lv.sx,py:lv.sy,jm:0,w:lv.winks,t:0,g:lv.guards.map(function(){return {i:0,d:1,ch:0};}),over:0};}
+function clone(s){return {px:s.px,py:s.py,jm:s.jm,w:s.w,t:s.t,over:s.over,g:s.g.map(function(q){return {i:q.i,d:q.d,ch:q.ch};})};}
+function nextIdx(G,q){if(G.t==='s')return {i:(q.i+1)%G.dirs.length,d:1};var n=G.path.length;if(n===1)return {i:0,d:1};if(G.mode==='loop')return {i:(q.i+1)%n,d:1};var d=q.d;if(q.i+d<0||q.i+d>=n)d=-d;return {i:q.i+d,d:d};}
+function gpos(G,q){return G.t==='s'?[G.x,G.y]:G.path[q.i];}
+function gface(G,q){if(G.t==='s')return DIRS[G.dirs[q.i]];var a=gpos(G,q),nx=nextIdx(G,q),b=G.path[nx.i];if(a[0]===b[0]&&a[1]===b[1])return [0,1];return [b[0]-a[0],b[1]-a[1]];}
+var RANGE=3;
+function vision(lv,G,q){if(q.ch>0)return [];var p=gpos(G,q),f=gface(G,q),out=[];for(var r=1;r<=RANGE;r++){var x=p[0]+f[0]*r,y=p[1]+f[1]*r;if(solid(lv,x,y))break;out.push([x,y]);}return out;}
+function seen(lv,s,x,y){if(tile(lv,x,y)==='C')return false;for(var k=0;k<lv.guards.length;k++){var v=vision(lv,lv.guards[k],s.g[k]);for(var j=0;j<v.length;j++)if(v[j][0]===x&&v[j][1]===y)return k+1;}return 0;}
+function guardAt(lv,s,x,y){for(var k=0;k<lv.guards.length;k++){if(s.g[k].ch>0)continue;var p=gpos(lv.guards[k],s.g[k]);if(p[0]===x&&p[1]===y)return k+1;}return 0;}
+function stepGuards(lv,s){s.g.forEach(function(q,k){if(q.ch>0){q.ch--;return;}var n=nextIdx(lv.guards[k],q);q.i=n.i;q.d=n.d;});}
+var ALLJ=function(lv){return (1<<lv.jewels.length)-1;};
+// act: 'U','D','L','R','W'(wait), or {wink:k}
+function canAct(lv,s,a){
+  if(typeof a==='object'){if(s.w<1)return false;var q=s.g[a.wink];if(q.ch>0)return false;var p=gpos(lv.guards[a.wink],q);return Math.abs(p[0]-s.px)+Math.abs(p[1]-s.py)<=2;}
+  if(a==='W')return true;var d=DIRS[a],x=s.px+d[0],y=s.py+d[1];if(solid(lv,x,y))return false;if(guardAt(lv,s,x,y))return false;return true;
+}
+function act(lv,s0,a){
+  var s=clone(s0);s.t++;s.ev=null;
+  if(typeof a==='object'){s.w--;s.g[a.wink].ch=4;s.ev='wink';}
+  else if(a!=='W'){var d=DIRS[a];s.px+=d[0];s.py+=d[1];}
+  for(var j=0;j<lv.jewels.length;j++){var J=lv.jewels[j];if(J[0]===s.px&&J[1]===s.py&&!(s.jm&(1<<j))){s.jm|=1<<j;s.ev='jewel';}}
+  if(s.jm===ALLJ(lv)&&s.px===lv.ex&&s.py===lv.ey){s.over=2;return s;}
+  var k=seen(lv,s,s.px,s.py);if(k){s.over=1;s.by=k-1;return s;}
+  stepGuards(lv,s);
+  k=guardAt(lv,s,s.px,s.py);if(k){s.over=1;s.by=k-1;return s;}
+  k=seen(lv,s,s.px,s.py);if(k){s.over=1;s.by=k-1;return s;}
+  return s;
+}
+function dangerMap(lv,s){ // 「ここで手番を終えると見つかる」マス
+  var m={};lv.guards.forEach(function(G,k){vision(lv,G,s.g[k]).forEach(function(v){m[v[0]+','+v[1]]=1;});});
+  var n=clone(s);stepGuards(lv,n);
+  lv.guards.forEach(function(G,k){vision(lv,G,n.g[k]).forEach(function(v){m[v[0]+','+v[1]]=m[v[0]+','+v[1]]||2;});var p=gpos(G,n.g[k]);m[p[0]+','+p[1]]=m[p[0]+','+p[1]]||2;});
+  for(var key in m){var xy=key.split(',');if(tile(lv,+xy[0],+xy[1])==='C')delete m[key];}
+  return m;
+}
+
+var LEVELS=[{"name": "第一幕　大広間の回廊", "winks": 0, "map": ["#######", "###E###", "#.....#", "#..J..#", "#.....#", "#.....#", "#.....#", "###S###", "#######"], "guards": [{"t": "p", "path": [[1, 4], [5, 4]]}], "par": 11, "minW": 0, "intro": "今夜の獲物は、侯爵家の宝石。仮面をつければ、誰も私の名前を知らない。", "hint": "赤いマスは「次に見つかる場所」。そこで止まらずに、宝石を取って扉へ。"}, {"name": "第二幕　ワルツの人波", "winks": 0, "map": ["#######", "#E....#", "#.##..#", "#.C.C.#", "#..J..#", "#.C.C.#", "#..##.#", "#S....#", "#######"], "guards": [{"t": "p", "path": [[1, 1], [1, 7], [5, 7], [5, 1], [1, 1]], "mode": "loop"}], "par": 10, "minW": 0, "intro": "踊る人の輪に紛れれば、視線は私を素通りする。", "hint": "ピンクの人の輪の上にいる間は、誰にも見つからない。"}, {"name": "第三幕　見張りの間", "winks": 0, "map": ["#######", "#J...E#", "#.#.#.#", "#.....#", "#.#.#.#", "#.....#", "#.#.#.#", "#S...J#", "#######"], "guards": [{"t": "s", "x": 3, "y": 3, "dirs": "URDL"}, {"t": "s", "x": 3, "y": 5, "dirs": "DLUR"}], "par": 20, "minW": 0, "intro": "首を振る見張りが二人。視線が逸れた一瞬だけが、私の時間。", "hint": "見張りはその場で向きを変える。向きの順番を読もう。"}, {"name": "第四幕　ウインクひとつ", "winks": 1, "map": ["#######", "###E###", "###.###", "###.###", "#..J..#", "#.###.#", "#.....#", "###S###", "#######"], "guards": [{"t": "p", "path": [[3, 1], [3, 4]]}], "par": 13, "minW": 1, "intro": "通路をふさぐ衛兵。……少しだけ、目を合わせてあげる。", "hint": "衛兵の2マス以内で「ウインク」。見とれている間（3手）は、すり抜けられる。"}, {"name": "第五幕　シャンパンタワー", "winks": 1, "map": ["#######", "#J.#.E#", "#..#..#", "#.....#", "##C.C##", "#.....#", "#..#..#", "#S.#.J#", "#######"], "guards": [{"t": "p", "path": [[1, 3], [5, 3]]}, {"t": "p", "path": [[1, 5], [5, 5]]}], "par": 33, "minW": 0, "intro": "二人の給仕が行き交う。グラスの音に、足音を隠して。", "hint": "ウインクを使わずに抜けられれば★3。"}, {"name": "第六幕　鏡の回廊", "winks": 2, "map": ["#########", "#E.....J#", "#.#####.#", "#.#C.C#.#", "#...J...#", "#.#C.C#.#", "#.#####.#", "#S.....J#", "#########"], "guards": [{"t": "p", "path": [[1, 1], [7, 1], [7, 7], [1, 7], [1, 1]], "mode": "loop"}, {"t": "s", "x": 4, "y": 3, "dirs": "LDRD"}, {"t": "s", "x": 4, "y": 5, "dirs": "RULU"}], "par": 32, "minW": 2, "intro": "鏡の回廊。映った私に見とれる暇があるなら、どうぞ。", "hint": "ウインクは2回。どこで使うかが鍵。"}, {"name": "第七幕　衛兵長の巡回", "winks": 1, "map": ["#######", "#..E..#", "#.#.#.#", "#.C.C.#", "#.#J#.#", "#.C.C.#", "#.#.#.#", "#J...J#", "#.#S#.#", "#######"], "guards": [{"t": "p", "path": [[1, 1], [5, 1], [5, 8], [5, 7], [1, 7], [1, 8], [1, 1]], "mode": "loop"}, {"t": "p", "path": [[3, 1], [3, 3]]}], "par": 28, "minW": 1, "intro": "衛兵長は仕事熱心。だからこそ、口説き甲斐がある。", "hint": "一周する衛兵長と、往復する衛兵。人の輪で時間を稼ごう。"}, {"name": "終幕　月のバルコニー", "winks": 2, "map": ["#########", "#J..E..J#", "#.##.##.#", "#..C.C..#", "##.....##", "#..C.C..#", "#.##.##.#", "#J.....S#", "#########"], "guards": [{"t": "p", "path": [[1, 3], [7, 3]]}, {"t": "p", "path": [[7, 5], [1, 5]]}, {"t": "s", "x": 4, "y": 1, "dirs": "DD"}], "par": 29, "minW": 1, "intro": "最後の三つ。バルコニーの外で、迎えの車が待っている。", "hint": "宝石は3つ。扉の前に立つ見張りは、最後にウインクで見とれさせて、すり抜けよう。"}];
+function $(id){return document.getElementById(id);}
+var KEY='noir_masq_v1';
+var save=(function(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.stars)return s;}catch(e){}return {stars:[],open:0,snd:1,how:0};})();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+
+/* ===== 音 ===== */
+var AC=null,master=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=save.snd?0.5:0;master.connect(AC.destination);}catch(e){AC=null;}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,g,t0){var a=ac();if(!a)return;var o=a.createOscillator(),gg=a.createGain(),t=a.currentTime+(t0||0);o.type=type||'sine';o.frequency.value=f;gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(g||.2,t+.01);gg.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(gg);gg.connect(master);o.start(t);o.stop(t+d+.05);}
+function sStep(){tone(180+Math.random()*30,.08,'triangle',.12);}
+function sJewel(){[1318,1568,2093].forEach(function(f,i){tone(f,.6,'sine',.1,i*.07);});}
+function sWink(){tone(880,.2,'sine',.12);tone(1320,.4,'sine',.08,.1);}
+function sCaught(){tone(220,.5,'sawtooth',.12);tone(207,.6,'sawtooth',.1,.05);}
+function sWin(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.7,'triangle',.12,i*.08);});}
+// 遠くのワルツ（3拍子）
+var waltzOn=false,waltzT=0;
+function waltz(){var a=ac();if(!a||waltzOn)return;waltzOn=true;waltzT=a.currentTime+.1;schedW();}
+var CH=[[196,247,294],[220,277,330],[175,220,262],[196,247,294],[165,208,247],[220,262,330],[147,185,220],[196,247,294]],wi=0;
+function schedW(){if(!waltzOn||!AC)return;while(waltzT<AC.currentTime+1.2){var c=CH[(wi>>0)%CH.length],bt=.42;
+  for(var b=0;b<3;b++){var t=waltzT+b*bt-AC.currentTime;if(b===0)tone(c[0]/2,.5,'triangle',.05,t);else{tone(c[1],.25,'sine',.025,t);tone(c[2],.25,'sine',.02,t);}}
+  waltzT+=bt*3;wi++;}
+  setTimeout(schedW,400);}
+function stopWaltz(){waltzOn=false;}
+
+/* ===== 画像 ===== */
+var IMG={};['mira','guard'].forEach(function(n){var im=new Image();im.src='img/'+n+'.png';IMG[n]=im;});
+
+/* ===== 状態 ===== */
+var cv=$('cv'),cx=cv.getContext('2d'),DPR=1,VW=0,VH=0;
+var li=0,lv=null,st=null,hist=[],wmode=false,anim={},tLast=0,fx=[],dm={};
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',resize);resize();
+function layout(){var top=70,bot=128,aw=VW-16,ah=VH-top-bot;var T=Math.floor(Math.min(aw/lv.W,ah/(lv.H+.35),72));var ox=Math.round((VW-T*lv.W)/2),oy=Math.round(top+(ah-T*(lv.H+.35))/2+T*.35);return {T:T,ox:ox,oy:oy};}
+function start(i){
+  li=i;lv=mkLevel(LEVELS[i]);st=init(lv);hist=[];wmode=false;fx=[];
+  anim={p:[st.px,st.py],g:lv.guards.map(function(G,k){return gpos(G,st.g[k]).slice();})};
+  dm=dangerMap(lv,st);
+  $('hName').textContent=LEVELS[i].name;$('hPar').textContent=LEVELS[i].par;
+  $('fail').classList.remove('on');show(null);$('game').classList.add('on');ui();
+  tip(LEVELS[i].hint);waltz();
+}
+function ui(){
+  $('hTurn').textContent=st.t;var n=0;for(var j=0;j<lv.jewels.length;j++)if(st.jm&(1<<j))n++;$('hJ').textContent=n+'/'+lv.jewels.length;
+  $('bWink').textContent='ウインク '+st.w;$('bWink').disabled=st.w<1||!!st.over;$('bWink').classList.toggle('on',wmode);
+  $('bUndo').disabled=!hist.length;$('bWait').disabled=!!st.over;
+}
+var tipBase='';function tip(t){tipBase=t;$('tip').innerHTML=t;}
+var toT=0;function toast(t,ms){var e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(toT);toT=setTimeout(function(){e.classList.remove('on');},ms||1800);}
+function doAct(a){
+  if(!st||st.over)return;ac();
+  if(!canAct(lv,st,a)){if(typeof a==='string'&&a!=='W'){var d=DIRS[a];var gx=st.px+d[0],gy=st.py+d[1];if(guardAt(lv,st,gx,gy))toast('衛兵がいて通れない。<br>ウインクで見とれさせれば、すり抜けられる。');}return;}
+  hist.push(st);var prev=st;st=act(lv,st,a);
+  if(typeof a==='object'){sWink();toast(['「……っ」<br>衛兵はミラに見とれている。','「……今の、俺に？」','「（仕事を、忘れた）」'][Math.floor(Math.random()*3)],1600);fx.push({t:0,k:'hearts',g:a.wink});}
+  else if(a!=='W')sStep();
+  if(st.ev==='jewel'){sJewel();fx.push({t:0,k:'spark',x:st.px,y:st.py});var all=st.jm===ALLJ(lv);toast(all?'宝石はすべて手に入れた。<br>月明かりの扉へ。':'ひとつ、いただき。',1500);if(all)tip('宝石はすべて手に入れた。<em>青く光る扉</em>へ向かおう。');}
+  wmode=false;
+  if(st.over===1){sCaught();fx.push({t:0,k:'alert',g:st.by});setTimeout(function(){$('failTxt').textContent=st.by!=null?'衛兵の視線に入ってしまった。赤いマスで手番を終えないように。':'見つかった。';$('fail').classList.add('on');},450);}
+  if(st.over===2){sWin();setTimeout(win,700);}
+  dm=st.over?{}:dangerMap(lv,st);ui();
+  if(!st.over&&st.t===1&&li===0)tip('いいね。<em>赤いマス</em>を避けながら進もう。宝石を取ったら上の扉へ。');
+}
+function undo(){if(!hist.length)return;st=hist.pop();$('fail').classList.remove('on');wmode=false;dm=dangerMap(lv,st);ui();tip(tipBase);}
+function reset(){if(!lv)return;hist=[];st=init(lv);$('fail').classList.remove('on');wmode=false;dm=dangerMap(lv,st);ui();}
+function win(){
+  var L=LEVELS[li],used=lv.winks-st.w,s=1+(st.t<=L.par+4?1:0)+(used<=L.minW?1:0);
+  save.stars[li]=Math.max(save.stars[li]||0,s);if(save.open<li+1)save.open=Math.min(LEVELS.length-1,li+1);if(li===LEVELS.length-1)save.done=1;persist();
+  $('oStars').innerHTML=[0,1,2].map(function(i){return i<s?'<i>★</i>':'★';}).join('');
+  $('oList').innerHTML='手数 <b>'+st.t+'</b>（目標 '+(L.par+4)+' 以内で★）<br>ウインク <b>'+used+'回</b>（'+L.minW+'回以内で★）';
+  var last=li===LEVELS.length-1;
+  $('oTitle').textContent=last?'すべての宝石を盗み出した':'宝石を手に入れた';
+  $('oText').innerHTML=last?'バルコニーの下で、黒い車がライトを一度だけ点けた。<br>仮面を外すのは、車の中で。……あなたにだけ。':['「仮面の下の顔？　教えてあげない」','「ダンスの誘いは、また今度ね」','「視線を集めるのは得意なの。外すのも」','「見とれた彼、きっと朝まで夢の中」','「グラスの泡みたいに、消えてみせる」','「鏡の中の私に、恋をしたでしょう？」','「衛兵長さん、制服似合ってたわ」'][li]||'';
+  $('oNext').style.display=last?'none':'';
+  stopWaltz();$('game').classList.remove('on');show('sOver');
+}
+/* ===== 入力 ===== */
+var pd=null;
+cv.addEventListener('pointerdown',function(e){pd={x:e.clientX,y:e.clientY};});
+cv.addEventListener('pointerup',function(e){if(!pd||!lv)return;var dx=e.clientX-pd.x,dy=e.clientY-pd.y;var P=pd;pd=null;
+  if(Math.abs(dx)>26||Math.abs(dy)>26){if(wmode)return;doAct(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'));return;}
+  var Lo=layout(),tx=Math.floor((P.x-Lo.ox)/Lo.T),ty=Math.floor((P.y-Lo.oy)/Lo.T);
+  if(wmode){for(var k=0;k<lv.guards.length;k++){var p=gpos(lv.guards[k],st.g[k]);if(p[0]===tx&&p[1]===ty){if(canAct(lv,st,{wink:k}))doAct({wink:k});else toast('その衛兵は遠すぎる（2マス以内）');return;}}wmode=false;ui();tip(tipBase);return;}
+  var ddx=tx-st.px,ddy=ty-st.py;
+  if(ddx===0&&ddy===0)return doAct('W');
+  if(Math.abs(ddx)+Math.abs(ddy)===1)return doAct(ddx===1?'R':ddx===-1?'L':ddy===1?'D':'U');
+  if(Math.abs(ddx)+Math.abs(ddy)>1){doAct(Math.abs(ddx)>Math.abs(ddy)?(ddx>0?'R':'L'):(ddy>0?'D':'U'));}
+});
+addEventListener('keydown',function(e){if(!$('game').classList.contains('on'))return;var k=e.key;
+  var m={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R',w:'U',s:'D',a:'L',d:'R',W:'U',S:'D',A:'L',D:'R'};
+  if(m[k]){e.preventDefault();if(!wmode)doAct(m[k]);}else if(k===' '||k==='.'){e.preventDefault();doAct('W');}else if(k==='z'||k==='Z'||k==='Backspace')undo();else if(k==='r'||k==='R')reset();else if(k==='e'||k==='E')$('bWink').click();
+  else if(wmode&&/^[1-9]$/.test(k)){var g=+k-1;if(g<lv.guards.length&&canAct(lv,st,{wink:g}))doAct({wink:g});}});
+$('bWait').onclick=function(){doAct('W');};
+$('bWink').onclick=function(){if(st.w<1||st.over)return;ac();var any=false;for(var k=0;k<lv.guards.length;k++)if(canAct(lv,st,{wink:k}))any=true;
+  if(!any){toast('2マス以内に衛兵がいない。<br>近づいてから使おう。');return;}wmode=!wmode;ui();tip(wmode?'<em>ピンクに光る衛兵</em>をタップしてウインク。':tipBase);};
+$('bUndo').onclick=undo;$('bReset').onclick=reset;$('fUndo').onclick=undo;$('fReset').onclick=reset;
+
+/* ===== 描画 ===== */
+function lerp(a,b,t){return a+(b-a)*t;}
+function frame(ts){
+  requestAnimationFrame(frame);
+  var dt=Math.min(.05,(ts-tLast)/1000||0);tLast=ts;
+  if(!$('game').classList.contains('on')||!lv)return;
+  var k=1-Math.pow(.0005,dt);
+  anim.p[0]=lerp(anim.p[0],st.px,k);anim.p[1]=lerp(anim.p[1],st.py,k);
+  lv.guards.forEach(function(G,i){var p=gpos(G,st.g[i]);anim.g[i][0]=lerp(anim.g[i][0],p[0],k);anim.g[i][1]=lerp(anim.g[i][1],p[1],k);});
+  draw(ts/1000);
+}
+function draw(T0){
+  var L=layout(),T=L.T,ox=L.ox,oy=L.oy,c=cx;
+  c.fillStyle='#0b0a0d';c.fillRect(0,0,VW,VH);
+  var bg=c.createRadialGradient(VW/2,VH*.45,10,VW/2,VH*.45,Math.max(VW,VH)*.7);bg.addColorStop(0,'#2a1a1a');bg.addColorStop(1,'#08070a');c.fillStyle=bg;c.fillRect(0,0,VW,VH);
+  // 床
+  for(var y=0;y<lv.H;y++)for(var x=0;x<lv.W;x++){
+    var ch=tile(lv,x,y),X=ox+x*T,Y=oy+y*T;if(ch==='#')continue;
+    var lt=(x+y)%2===0;var g=c.createLinearGradient(X,Y,X+T,Y+T);
+    if(lt){g.addColorStop(0,'#e6dcc8');g.addColorStop(1,'#bfb29a');}else{g.addColorStop(0,'#2c2427');g.addColorStop(1,'#141012');}
+    c.fillStyle=g;c.fillRect(X,Y,T,T);
+    c.strokeStyle='rgba(212,174,98,.25)';c.lineWidth=1;c.strokeRect(X+.5,Y+.5,T-1,T-1);
+    c.fillStyle=lt?'rgba(255,255,255,.18)':'rgba(255,255,255,.05)';c.beginPath();c.moveTo(X+T*.1,Y+T*.1);c.lineTo(X+T*.5,Y+T*.1);c.lineTo(X+T*.1,Y+T*.5);c.fill();
+  }
+  // 照明
+  var lg=c.createRadialGradient(ox+T*lv.W/2,oy+T*lv.H*.45,T,ox+T*lv.W/2,oy+T*lv.H*.45,T*lv.W*.9);lg.addColorStop(0,'rgba(255,200,120,.12)');lg.addColorStop(1,'rgba(0,0,0,.45)');c.fillStyle=lg;c.fillRect(ox,oy,T*lv.W,T*lv.H);
+  // 出口・宝石・人の輪
+  for(y=0;y<lv.H;y++)for(x=0;x<lv.W;x++){ch=tile(lv,x,y);X=ox+x*T;Y=oy+y*T;
+    if(ch==='E')drawExit(X,Y,T,st.jm===ALLJ(lv),T0);
+    if(ch==='C')drawCrowd(X,Y,T,T0,x+y);
+  }
+  lv.jewels.forEach(function(J,j){if(st.jm&(1<<j))return;drawJewel(ox+J[0]*T,oy+J[1]*T,T,T0);});
+  // 危険マス
+  for(var key in dm){var xy=key.split(','),X2=ox+xy[0]*T,Y2=oy+xy[1]*T;
+    c.fillStyle=dm[key]===1?'rgba(255,196,90,.30)':'rgba(220,40,60,.30)';c.fillRect(X2,Y2,T,T);
+    c.save();c.beginPath();c.rect(X2,Y2,T,T);c.clip();c.strokeStyle=dm[key]===1?'rgba(255,220,140,.35)':'rgba(255,90,110,.55)';c.lineWidth=2;
+    for(var s=-T;s<T;s+=T/4){c.beginPath();c.moveTo(X2+s,Y2+T);c.lineTo(X2+s+T,Y2);c.stroke();}c.restore();
+    c.strokeStyle=dm[key]===1?'rgba(255,210,120,.7)':'rgba(255,80,100,.8)';c.lineWidth=1.5;c.strokeRect(X2+1.5,Y2+1.5,T-3,T-3);}
+  // 壁（立体）
+  for(y=0;y<lv.H;y++)for(x=0;x<lv.W;x++){if(tile(lv,x,y)!=='#')continue;X=ox+x*T;Y=oy+y*T;var hgt=T*.32;
+    c.fillStyle='#1a0d0a';c.fillRect(X,Y,T,T);
+    if(tile(lv,x,y+1)!=='#'&&y+1<lv.H){var fg=c.createLinearGradient(X,Y+T-hgt,X,Y+T);fg.addColorStop(0,'#3a1c14');fg.addColorStop(1,'#140806');c.fillStyle=fg;c.fillRect(X,Y+T-hgt,T,hgt);}
+    var tg=c.createLinearGradient(X,Y-hgt,X,Y+T-hgt);tg.addColorStop(0,'#5a2e22');tg.addColorStop(1,'#3a1c14');c.fillStyle=tg;c.fillRect(X,Y-hgt,T,T);
+    c.strokeStyle='rgba(212,174,98,.55)';c.lineWidth=1;c.strokeRect(X+2.5,Y-hgt+2.5,T-5,T-5);}
+  // 衛兵
+  lv.guards.forEach(function(G,i){var q=st.g[i],a=anim.g[i],X=ox+a[0]*T+T/2,Y=oy+a[1]*T+T/2,f=gface(G,q),inR=wmode&&canAct(lv,st,{wink:i});
+    // 向き
+    if(q.ch<=0){c.save();c.translate(X,Y);c.rotate(Math.atan2(f[1],f[0]));c.fillStyle='rgba(255,210,120,.9)';c.beginPath();c.moveTo(T*.5,0);c.lineTo(T*.34,-T*.12);c.lineTo(T*.34,T*.12);c.fill();c.restore();}
+    token(IMG.guard,X,Y,T*.4,q.ch>0?'#e0708a':(inR?'#ff9fb3':'#d4ae62'),inR?(1+Math.sin(T0*8)*.08):1);
+    if(q.ch>0){c.fillStyle='#ff9fb3';c.font='bold '+Math.round(T*.26)+'px Georgia,serif';c.textAlign='center';c.fillText('♡'+Math.max(0,q.ch-1),X,Y-T*.46);}
+    if(G.t==='s'){c.fillStyle='rgba(0,0,0,.6)';c.font=Math.round(T*.2)+'px sans-serif';c.textAlign='center';}
+  });
+  // ミラ
+  var PX=ox+anim.p[0]*T+T/2,PY=oy+anim.p[1]*T+T/2;
+  c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(PX,PY+T*.36,T*.34,T*.1,0,0,7);c.fill();
+  var hid=tile(lv,st.px,st.py)==='C';c.globalAlpha=hid?.6:1;token(IMG.mira,PX,PY,T*.42,'#d0304a',1);c.globalAlpha=1;
+  // 効果
+  fx=fx.filter(function(e){e.t+=1/60;return e.t<1.2;});
+  fx.forEach(function(e){
+    if(e.k==='hearts'){var a=anim.g[e.g];for(var h=0;h<4;h++){c.globalAlpha=1-e.t/1.2;c.fillStyle='#ff8fa6';c.font=Math.round(T*.3)+'px serif';c.fillText('♥',ox+a[0]*T+T/2+Math.sin(h*2+e.t*5)*T*.3,oy+a[1]*T+T*.3-e.t*T*.8-h*T*.12);}c.globalAlpha=1;}
+    if(e.k==='spark'){for(var h2=0;h2<10;h2++){var an=h2/10*6.28,r=e.t*T*.9;c.globalAlpha=1-e.t/1.2;c.fillStyle='#ffd6dc';c.fillRect(ox+e.x*T+T/2+Math.cos(an)*r,oy+e.y*T+T/2+Math.sin(an)*r,3,3);}c.globalAlpha=1;}
+    if(e.k==='alert'&&e.g!=null){var a2=anim.g[e.g];c.fillStyle='#ff4040';c.font='bold '+Math.round(T*.6)+'px Georgia,serif';c.textAlign='center';c.fillText('！',ox+a2[0]*T+T/2,oy+a2[1]*T-T*.1);}
+  });
+}
+function token(im,X,Y,r,ring,sc){var c=cx;r*=sc||1;c.save();c.beginPath();c.arc(X,Y,r,0,7);c.closePath();c.fillStyle='#111';c.fill();c.clip();if(im.complete&&im.naturalWidth)c.drawImage(im,X-r,Y-r,r*2,r*2);c.restore();c.strokeStyle=ring;c.lineWidth=Math.max(2,r*.14);c.beginPath();c.arc(X,Y,r,0,7);c.stroke();}
+function drawExit(X,Y,T,open,t){var c=cx;var g=c.createRadialGradient(X+T/2,Y+T/2,2,X+T/2,Y+T/2,T*(open?.9:.6));g.addColorStop(0,open?'rgba(170,210,255,.9)':'rgba(120,150,190,.35)');g.addColorStop(1,'rgba(120,150,190,0)');c.fillStyle=g;c.fillRect(X-T/2,Y-T/2,T*2,T*2);
+  c.fillStyle=open?'#bfe0ff':'#4a5a70';c.beginPath();c.moveTo(X+T*.25,Y+T*.88);c.lineTo(X+T*.25,Y+T*.4);c.arc(X+T*.5,Y+T*.4,T*.25,Math.PI,0);c.lineTo(X+T*.75,Y+T*.88);c.fill();
+  c.strokeStyle=open?'#fff':'#7a8aa0';c.lineWidth=1.5;c.beginPath();c.moveTo(X+T*.5,Y+T*.2);c.lineTo(X+T*.5,Y+T*.88);c.stroke();
+  if(open){c.globalAlpha=.5+Math.sin(t*5)*.4;c.strokeStyle='#cfe6ff';c.lineWidth=2;c.strokeRect(X+3,Y+3,T-6,T-6);c.globalAlpha=1;}}
+function drawJewel(X,Y,T,t){var c=cx,cxp=X+T/2,cyp=Y+T/2+Math.sin(t*2.5)*T*.04;var g=c.createRadialGradient(cxp,cyp,1,cxp,cyp,T*.55);g.addColorStop(0,'rgba(255,80,110,.65)');g.addColorStop(1,'rgba(255,80,110,0)');c.fillStyle=g;c.fillRect(X-T*.2,Y-T*.2,T*1.4,T*1.4);
+  c.fillStyle='#b01834';c.beginPath();c.moveTo(cxp,cyp-T*.26);c.lineTo(cxp+T*.2,cyp-T*.06);c.lineTo(cxp,cyp+T*.26);c.lineTo(cxp-T*.2,cyp-T*.06);c.fill();
+  c.fillStyle='#ff6a86';c.beginPath();c.moveTo(cxp,cyp-T*.26);c.lineTo(cxp+T*.2,cyp-T*.06);c.lineTo(cxp,cyp-T*.02);c.lineTo(cxp-T*.2,cyp-T*.06);c.fill();
+  c.fillStyle='#fff';c.globalAlpha=.6+Math.sin(t*6)*.4;c.fillRect(cxp-T*.08,cyp-T*.16,2,2);c.globalAlpha=1;}
+function drawCrowd(X,Y,T,t,s){var c=cx,cxp=X+T/2,cyp=Y+T/2;c.strokeStyle='rgba(224,112,138,.85)';c.setLineDash([4,3]);c.lineWidth=1.5;c.beginPath();c.arc(cxp,cyp,T*.44,0,7);c.stroke();c.setLineDash([]);
+  c.fillStyle='rgba(224,112,138,.14)';c.beginPath();c.arc(cxp,cyp,T*.44,0,7);c.fill();
+  var a=t*1.2+s;var cols=['#8a1f3c','#2f2a62'];for(var i=0;i<2;i++){var ang=a+i*Math.PI;var px=cxp+Math.cos(ang)*T*.14,py=cyp+Math.sin(ang)*T*.14;c.fillStyle=cols[i];c.beginPath();c.arc(px,py,T*.16,0,7);c.fill();c.fillStyle='#e8c9a8';c.beginPath();c.arc(px,py,T*.07,0,7);c.fill();c.fillStyle='#d4ae62';c.fillRect(px-T*.07,py-T*.03,T*.14,T*.03);}}
+requestAnimationFrame(frame);
+
+/* ===== 画面 ===== */
+var screens=['sGate','sTitle','sHow','sIntro','sOver'];
+function show(id){screens.forEach(function(s){$(s).classList.toggle('on',s===id);});if(id){$('game').classList.remove('on');}}
+function renderTitle(){
+  var h='',tot=0;LEVELS.forEach(function(L,i){var s=save.stars[i]||0;tot+=s;var lk=i>save.open;h+='<button data-i="'+i+'" class="'+(lk?'lock':'')+(i===save.open?' cur':'')+'">'+(lk?'🔒':L.name.split('　')[0])+'<small>'+(lk?'':'★★★'.slice(0,s)+'☆☆☆'.slice(0,3-s))+'</small></button>';});
+  $('acts').innerHTML=h;$('tStars').textContent='★ '+tot+' / '+(LEVELS.length*3);$('bSnd').textContent=save.snd?'音 ON':'音 OFF';
+  $('bStart').textContent=save.open>0?'続きから':'はじめる';
+}
+$('acts').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.getAttribute('data-i');if(i>save.open)return;intro(i);});
+function intro(i){var L=LEVELS[i];$('iNo').textContent='ACT '+(i+1)+' / '+LEVELS.length;$('iName').textContent=L.name.split('　')[1]||L.name;$('iQ').textContent='「'+L.intro+'」';$('iH').textContent='ヒント：'+L.hint;$('iM').textContent='宝石 '+mkLevel(L).jewels.length+'個 ／ ウインク '+(L.winks||0)+'回 ／ 目標 '+(L.par+4)+'手';li=i;show('sIntro');}
+var howNext=null;
+$('bStart').onclick=function(){ac();if(!save.how){save.how=1;persist();howNext=function(){intro(save.open);};return show('sHow');}intro(save.open);};
+$('bHow').onclick=function(){howNext=null;show('sHow');};
+$('bHowOk').onclick=function(){if(howNext){var f=howNext;howNext=null;f();}else show('sTitle');};
+$('iGo').onclick=function(){ac();start(li);};
+$('iBack').onclick=function(){renderTitle();show('sTitle');};
+$('oNext').onclick=function(){intro(Math.min(li+1,LEVELS.length-1));};
+$('oRetry').onclick=function(){start(li);};
+$('oHome').onclick=function(){renderTitle();show('sTitle');};
+$('bMenu').onclick=function(){stopWaltz();$('game').classList.remove('on');renderTitle();show('sTitle');};
+function toggleSnd(){save.snd=save.snd?0:1;persist();if(master)master.gain.value=save.snd?.5:0;$('bSnd').textContent=save.snd?'音 ON':'音 OFF';$('bSnd2').textContent=save.snd?'音':'消音';}
+$('bSnd').onclick=toggleSnd;$('bSnd2').onclick=toggleSnd;
+$('gYes').onclick=function(){try{sessionStorage.setItem('noir_age_ok','1');}catch(e){}renderTitle();show('sTitle');};
+$('gNo').onclick=function(){location.href='/';};
+var ok=false;try{ok=sessionStorage.getItem('noir_age_ok')==='1';}catch(e){}
+renderTitle();show(ok?'sTitle':'sGate');
+window.__heist={get st(){return st;},doAct:function(a){doAct(a);},LEVELS:LEVELS,start:start};
+})();
+</script>
+</body>
+</html>
