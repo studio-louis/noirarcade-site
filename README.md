@@ -14,6 +14,8 @@
 | `public_html/games/safecracker/` | ミッドナイト・セーフクラッカー（12+） |
 | `public_html/games/getaway/` | ネオン・ゲッタウェイ（12+、夜の街のカーチェイス） |
 | `public_html/games/lastorder/` | ラストオーダー（15+、バーで注ぐ精度ゲーム） |
+| `public_html/games/alibi/` | アリバイ・ブレイカー（15+、証言の矛盾から犯人を当てる推理パズル。事件は自動生成） |
+| `public_html/games/ricochet/` | リコシェ・ノワール（15+、跳弾で悪党だけを撃ち抜くパズル。全18ステージ） |
 | `public_html/adult/` | 大人エリア（年齢確認） |
 | `public_html/adult/velvet/` | ベルベット・トラップ（18+、色仕掛けのスパイゲーム。ページ単体でも年齢確認） |
 | `public_html/assets/og/` | SNSや検索で使う共有画像（1200x630）。ゲームを足したら1枚作る |
