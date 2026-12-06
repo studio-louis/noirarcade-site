@@ -21,6 +21,9 @@
 | `public_html/adult/liar/` | ライアーズ・ナイト（18+、ブラフ・ダイスの心理戦） |
 | `public_html/adult/masquerade/` | マスカレード・ハイスト（18+、ターン制ステルス・パズル全8幕） |
 | `public_html/adult/tango/` | ミッドナイト・タンゴ（18+、タンゴのリズムゲーム3曲） |
+| `public_html/column/` | 読みもの（大人の出会いの記事。検索対象、冒頭に18+注意書き） |
+| `public_html/column/*/game/` | 記事ごとの連動ゲーム（18+）：how-adults-meet＝コンシェルジュ・ノワール、matching-app-safety＝レッドフラッグ、first-message＝ファースト・メッセージ、bar-date＝ワン・モア・グラス |
+| `public_html/assets/cg/` | 連動ゲームの共通部品（kit.js：人物イラスト・音・画面、kit.css） |
 | `public_html/assets/og/` | SNSや検索で使う共有画像（1200x630）。ゲームを足したら1枚作る |
 | `public_html/sitemap.xml` | 検索エンジン向けのページ一覧。ゲームを足したら追記する |
 | `public_html/about.html` ほか | このサイトについて・プライバシーポリシー・利用規約 |

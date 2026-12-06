@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ファースト・メッセージ｜最初の一通からデートに誘うまでの無料ゲーム | NOIR ARCADE</title>
+<meta name="description" content="マッチングアプリの最初のメッセージを組み立て、会話を続けて、いいタイミングでお茶に誘う無料ブラウザゲーム。返信率メーター、会話の温度、追いメッセージの誘惑、誘い方の組み立てまで。記事「マッチングしたら何を送る？」の実践編。">
+<link rel="canonical" href="https://noirarcade.com/column/first-message/game/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ファースト・メッセージ｜最初の一通からデートに誘うまでの無料ゲーム">
+<meta property="og:description" content="最初のひと言、続く会話、誘うタイミング。マッチング後のやり取りを体験で練習するブラウザゲーム。">
+<meta property="og:url" content="https://noirarcade.com/column/first-message/game/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/game-firstmessage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/column/first-message/game/#game","name":"ファースト・メッセージ","url":"https://noirarcade.com/column/first-message/game/","description":"マッチングアプリの最初のメッセージを組み立て、会話を続けて、いいタイミングでお茶に誘う無料ブラウザゲーム。","image":"https://noirarcade.com/assets/og/game-firstmessage.jpg","inLanguage":"ja","genre":["シミュレーション","恋愛"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 18+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"読みもの","item":"https://noirarcade.com/column/"},{"@type":"ListItem","position":3,"name":"最初のメッセージから会うまでの進め方","item":"https://noirarcade.com/column/first-message/"},{"@type":"ListItem","position":4,"name":"ファースト・メッセージ","item":"https://noirarcade.com/column/first-message/game/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<style>
+:root{--acc:#b69cff;--me:#8e6cf0}
+#game{position:absolute;inset:0;display:none;justify-content:center;z-index:10}
+#game.on{display:flex}
+.phone{position:relative;width:min(460px,100%);height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(20,16,28,.93),rgba(10,9,14,.97));box-shadow:0 0 0 1px rgba(255,255,255,.05),0 0 80px rgba(0,0,0,.6)}
+@media (min-width:700px){.phone{height:calc(100% - 40px);margin-top:20px;border-radius:28px;overflow:hidden}}
+.hud{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 6px;font-size:12px;color:var(--dim)}
+.hud .mt{font-family:Georgia,serif;letter-spacing:.14em;color:var(--ink)}
+.hud .sp{flex:1}
+.hud .pt{font-family:Georgia,serif;color:var(--ink);font-size:15px}
+.hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
+.chead{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.chead canvas{width:42px;height:52px;border-radius:12px;flex-shrink:0}
+.chead .nm{flex:1;min-width:0;text-align:left}
+.chead .nm b{display:block;font-size:15px}
+.chead .nm small{font-size:11px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gauges{display:flex;flex-direction:column;gap:4px;width:118px}
+.g{font-size:9px;color:var(--dim);letter-spacing:.04em;text-align:left}
+.g .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;position:relative;margin-top:2px}
+.g .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;transition:width .5s,background .5s}
+.g .bar .zone{position:absolute;top:-1px;bottom:-1px;border:1px solid rgba(182,156,255,.8);border-radius:3px;background:rgba(182,156,255,.12)}
+/* compose */
+.compose{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;gap:10px;touch-action:pan-y}
+.pcard{display:flex;gap:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:left}
+.pcard canvas{width:84px;height:105px;border-radius:12px;flex-shrink:0}
+.pcard b{font-size:16px}.pcard b span{font-size:13px;color:var(--dim);margin-left:4px;font-weight:400}
+.pcard small{display:block;font-size:11px;color:var(--dim);margin:2px 0 6px}
+.pcard p{font-size:13px;line-height:1.65}
+.pcard mark{background:rgba(182,156,255,.25);color:var(--ink);padding:0 2px;border-radius:3px}
+.pv{position:sticky;top:-12px;z-index:3;margin:0 -12px;padding:10px 12px 8px;background:linear-gradient(180deg,rgba(20,16,28,.98) 85%,rgba(20,16,28,0));display:flex;flex-direction:column;gap:4px}
+.preview{align-self:flex-end;max-width:90%;background:var(--me);color:#fff;padding:10px 13px;border-radius:18px 18px 6px 18px;font-size:14px;line-height:1.65;text-align:left;min-height:42px;transition:.2s}
+.preview.empty{background:rgba(142,108,240,.25);color:rgba(255,255,255,.5)}
+.cnt{align-self:flex-end;font-size:11px;color:var(--dim)}
+.cnt b{color:var(--ink)}.cnt b.ok{color:var(--ok)}.cnt b.ng{color:var(--red)}
+.slot{text-align:left}
+.slot h4{font-size:12px;color:var(--acc);letter-spacing:.1em;font-weight:600;margin:2px 0 6px}
+.slot h4 small{color:var(--dim);font-weight:400;letter-spacing:0;margin-left:6px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.55;text-align:left;background:rgba(255,255,255,.03);transition:.15s}
+.chip.on{border-color:var(--acc);background:rgba(182,156,255,.16);box-shadow:0 0 0 1px var(--acc) inset}
+.chip.none{color:var(--dim);font-size:12px;padding:7px 12px}
+.sendbar{padding:8px 12px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--line);display:flex;gap:8px}
+.sendbar .btn{flex:1}
+/* chat */
+.chat{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;gap:8px;touch-action:pan-y}
+.msg{max-width:82%;padding:9px 12px;border-radius:18px;font-size:14px;line-height:1.6;text-align:left;animation:min .25s ease;word-break:break-word}
+@keyframes min{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.them{align-self:flex-start;background:#27232f;border-bottom-left-radius:6px}
+.msg.me{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:6px}
+.read{align-self:flex-end;font-size:10px;color:var(--dim);margin-top:-4px}
+.msg.sys{align-self:center;max-width:94%;font-size:12px;border-radius:10px;padding:7px 10px;background:rgba(182,156,255,.08);border:1px solid rgba(182,156,255,.3);color:#d5c8ff}
+.msg.sys.bad{background:rgba(224,96,79,.1);border-color:rgba(224,96,79,.45);color:#f3a196}
+.msg.sys.good{background:rgba(95,196,138,.1);border-color:rgba(95,196,138,.45);color:#9fe0b8}
+.typing{align-self:flex-start;background:#27232f;border-radius:18px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8a8494;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.opts{display:flex;flex-direction:column;gap:7px;padding:8px 12px 0}
+.opts button{border:1px solid rgba(182,156,255,.55);border-radius:16px;padding:10px 13px;font-size:13.5px;line-height:1.55;text-align:left;background:rgba(182,156,255,.07)}
+.opts button:active{background:rgba(182,156,255,.25)}
+.acts{display:flex;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom) + 10px)}
+.acts button{flex:1;border-radius:14px;padding:11px 6px;font-size:13px;border:1px solid var(--line)}
+#bInvite{background:linear-gradient(180deg,#a487ff,#7a58e0);border-color:#b69cff;color:#fff;font-weight:700}
+#bInvite:disabled{opacity:.3}
+#bInvite.hot{animation:pulse 1s infinite;box-shadow:0 0 20px rgba(182,156,255,.7)}
+@keyframes pulse{50%{transform:scale(1.04)}}
+#bChase{border-color:#6b5a3a;color:#e8c98a;display:none}
+#bChase.on{display:block;animation:pulse 1.2s infinite}
+#bBlock{border-color:#8f2530;color:#ffb0a6;flex:.6}
+.meter{width:min(320px,80%);height:16px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px auto;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#e0604f,#e0b050,#5fc48a);width:0;transition:width 1.2s cubic-bezier(.2,.8,.3,1)}
+.fb{list-style:none;text-align:left;font-size:13px;line-height:1.6}
+.fb li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.fb li:last-child{border:0}
+.fb b.y{color:var(--ok)}.fb b.n{color:var(--red)}.fb b.m{color:#e0b050}
+.seg{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.seg p{font-size:12px;color:var(--acc);letter-spacing:.08em}
+.seg div{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px}
+.seg button.on{border-color:var(--acc);background:rgba(182,156,255,.2)}
+</style>
+</head>
+<body>
+<canvas class="bgc" id="bg"></canvas>
+
+<div id="game">
+ <div class="phone" id="phone">
+  <div class="hud"><span class="mt" id="hMatch">MATCH 1/3</span><span class="sp"></span><span>デートの約束 <b id="hDates" style="color:var(--acc)">0</b></span><span class="pt" id="hPt">0</span><button id="hQuit">中断</button></div>
+  <div class="chead"><canvas id="cAv" width="84" height="104"></canvas><div class="nm"><b id="cName"></b><small id="cSub"></small></div>
+    <div class="gauges" id="gauges"><div class="g">会話の温度<div class="bar"><i id="gHeat"></i></div></div><div class="g">往復 <span id="gTurnsN">0</span><div class="bar"><span class="zone" style="left:70%;width:30%"></span><i id="gTurns" style="background:#b69cff"></i></div></div></div></div>
+  <div class="compose" id="compose"></div>
+  <div class="sendbar" id="sendbar"><button class="btn main" id="bSend">送信する</button></div>
+  <div class="chat" id="chat" style="display:none"></div>
+  <div class="opts" id="opts"></div>
+  <div class="acts" id="acts" style="display:none"><button id="bChase">追いメッセージを送る…？</button><button id="bInvite">☕ デートに誘う</button><button id="bBlock">⛔ ブロック</button></div>
+ </div>
+</div>
+
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="screen on" id="sTitle">
+  <a class="back" href="/column/first-message/">‹ 記事に戻る</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">FROM MATCH TO FIRST DATE</div>
+  <h1>ファースト・<br>メッセージ</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495"></canvas></div>
+  <p style="color:var(--ink)">マッチングした。うれしい。……で、何を送ればいい？<br>大事なのは、気の利いたひと言より「返しやすさ」。</p>
+  <div class="row"><button class="btn main" id="bStart">メッセージを書く</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <p id="tStat" style="font-size:12px"></p>
+  <div class="note18"><span class="rate">18+</span><span>18歳以上の方を対象としたゲームです。18歳未満の方の出会い系サイト・マッチングアプリの利用は法律で禁止されています。登場人物・会話はすべて架空です。</span></div>
+  <p class="fromart">このゲームは記事<a href="/column/first-message/">「マッチングしたら何を送る？最初のメッセージから会うまでの進め方」</a>の実践編です。</p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>ファースト・メッセージの遊び方</h2>
+    <ol><li>相手のプロフィールを読み、最初のメッセージを「あいさつ」「プロフィールに触れるひと言」「質問」の3つのパーツから組み立てて送ります。返信率メーターで結果が分かります。</li><li>返事が来たら、選択肢から返信を選んで会話を続けます。自分の話を添えて質問を返す、相手の文量に合わせる、共通点を深掘りすると「会話の温度」が上がります。</li><li>返信がゆっくりな相手に「追いメッセージ」を送ると温度が下がります。相手のペースに合わせましょう。</li><li>10往復前後が誘いどき。「デートに誘う」で、長さ・時間帯・場所を選んで誘います。短い時間・昼か夕方・人の多い場所が安心です。</li><li>途中でお金や投資の話をしてくる相手がいたら、立ち止まって「ブロック」。</li></ol>
+    <p>1回で3人とやり取りします。相手と会話はすべて架空です。</p>
+    <p>ジャンル：会話シミュレーション ／ プレイ時間：約5分 ／ 対象年齢：18+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/column/">ほかの読みものを見る</a> ・ <a href="/">NOIR ARCADEのゲーム一覧</a></p>
+  </details>
+</div>
+
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+   <div class="st"><i>✍️</i><div><b>1. 最初の一通を組み立てる</b><span><em>あいさつ＋プロフィールに触れる＋質問ひとつ</em>。100文字前後が目安。</span></div></div>
+   <div class="st"><i>🌡️</i><div><b>2. 返信を選んで温度を上げる</b><span>自分の話を添えて質問を返す。<em>相手の文量とペースに合わせる</em>。</span></div></div>
+   <div class="st"><i>⏳</i><div><b>3. 追いメッセージはがまん</b><span>返信がゆっくりな人に連投すると、温度が下がります。</span></div></div>
+   <div class="st"><i>☕</i><div><b>4. 10往復前後でお茶に誘う</b><span><em>短い時間・昼か夕方・人の多い場所</em>。投資の話が出たら、誘う前にブロック。</span></div></div>
+  </div>
+  <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
+</div>
+
+<div class="screen" id="sRes">
+  <div class="sub">RESULT</div>
+  <div class="rank" id="rRank">A</div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rScore">0</div>
+  <ul class="learn" id="rList"></ul>
+  <a class="artlink" href="/column/first-message/"><small>READ</small>「3点セット」とNGメッセージ5つ、誘うタイミングを記事でおさらい ›</a>
+  <a class="artlink" href="/column/matching-app-safety/game/"><small>NEXT GAME</small>詐欺のサインを見抜くゲーム「レッドフラッグ」に挑戦 ›</a>
+  <div class="row"><button class="btn main" id="bAgain">もう一度</button><button class="btn" id="bShare">結果をシェア</button><button class="btn ghost" id="bHome">タイトルへ</button></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+
+<script src="/assets/cg/kit.js"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,esc=K.esc,S=K.snd;
+var save=K.store('noir_firstmsg_v1',{best:0,plays:0,snd:1,how:0});
+K.sndButton($('bSnd'),save);
+var FAST=/fast/.test(location.search);
+
+/* ================= data ================= */
+var LONG='私は都内で働いていて、休日はだいたい8時に起きてコーヒーを淹れて、洗濯をして、昼からは買い物に行って、夕方は映画を観て、夜は自炊をして…という感じで、わりと規則正しく過ごしています。最近はジムにも通い始めて、それから…';
+var FB={good:'自分の話を添えて、質問を返せた',interview:'質問だけだと面接みたいになりがち',long:'長すぎ。相手の文量に合わせよう（相手が2行ならこちらも2〜4行）',short:'そっけなさすぎて、相手が返しにくい',dig:'共通点を深掘り！次の話題にも、デートの口実にもなる',self:'自分の話だけで終わると、相手が返しにくい',ng:'大人同士でも、最初の数通で聞く話ではない',ok:'悪くない返し',stop:'お金の話が出たら、デートの前に立ち止まる',bad:'恋愛と投資が同じ会話に出たら、要注意'};
+var PARTNERS=[
+ {n:'アヤ',a:32,f:1,job:'図書館司書',bio:'休日は<mark>喫茶店めぐり</mark>。固めのプリンに目がないです。最近はレコードも気になってます。',h:'喫茶店めぐり',q:'最近行った喫茶店で、よかったところはありますか？',place:'その純喫茶',pace:1.2,bg:'cafe',hair:'bob',
+  beats:[
+   {t:'メッセージありがとうございます！先週、駅裏の純喫茶に行きました。固めのプリンが最高で…！ケイさんは、休日は何してることが多いですか？',o:[['good','プリン、いいですね！私は休日は映画を観ることが多いです。その純喫茶、どんな雰囲気でしたか？',15],['interview','休日は家にいることが多いです。好きな食べ物は何ですか？',2],['long',LONG,-8]]},
+   {t:'昭和っぽくて、レコードがかかってました。最近ジャズをよく聴いてて、それもあって通ってるんです',o:[['dig','え、ジャズ聴くんですか！私も最近聴き始めたところです。おすすめ、教えてほしいです',18],['short','そうなんですね。',-5],['self','私は最近、仕事が忙しくて音楽を聴く余裕もないです…毎日残業で疲れてます',-4]]},
+   {t:'ぜひ！今度リスト送りますね笑 今日はお仕事でした？',o:[['good','今日は仕事でした！定時で上がれたので、帰りにパン屋に寄りました🍞 アヤさんは？',12],['short','はい',-6],['long','今日は朝から会議が3つあって、そのあと資料を作って、お昼は同僚と近くの定食屋に行って、午後はまた打ち合わせで、帰りに本屋に寄って、それから…',-8]]},
+   {t:'お疲れさまです！あのお店、プリン以外にナポリタンもおいしいんですよ',o:[['good','ナポリタンまで！それは気になります…一度行ってみたいです',12],['ng','昔の恋人とよく行ってたんですか？',-20],['short','へえ',-4]]},
+   {t:'ぜひぜひ。…なんて言ってみたりして笑',hint:1,o:[['good','本当に行ってみたいです。アヤさんのおすすめ、楽しみにしてます',10],['interview','ところで、血液型は何型ですか？',-3],['self','私、実はプリンよりケーキ派なんですよね',-4]]},
+   {t:'最近、急に寒くなりましたね〜',o:[['ok','ほんとに。温かいコーヒーがおいしい季節ですね',3],['short','ですね',-3],['interview','冬は好きですか？',1]]},
+   {t:'おやすみなさい、また明日〜',o:[['ok','おやすみなさい！',0],['short','はい',-2],['ok','また明日！',0]]}
+  ]},
+ {n:'ダイキ',a:34,f:0,job:'市役所勤務',bio:'週末は10kmくらい<mark>ランニング</mark>。走ったあとの銭湯とビールが楽しみです。返信はゆっくりめです。',h:'ランニング',q:'どのあたりを走ることが多いですか？',place:'銭湯の近くのカフェ',pace:3.6,bg:'sky',hair:'short',
+  beats:[
+   {t:'メッセージありがとうございます。川沿いを走ることが多いです。朝の川、気持ちいいですよ。',o:[['good','朝の川沿い、気持ちよさそうです！私は散歩くらいですが、川沿いはよく歩きます。何年くらい走ってるんですか？',15],['long',LONG,-10],['interview','好きな食べ物は何ですか？',1]]},
+   {t:'3年くらいです。最初は1kmで息切れしてました笑',o:[['good','1kmから10kmはすごいです！私も運動不足なので、ちょっと励まされました',12],['short','へえ',-5],['self','私は運動が嫌いで、休日はずっと寝てます。最近は寝すぎて腰が痛いです',-4]]},
+   {t:'ありがとうございます。走ったあとの銭湯が最高なんです。',o:[['dig','銭湯、私も好きです！サウナ派ですか？水風呂派ですか？',18],['short','そうなんですね',-4],['interview','お仕事は何をされてるんですか？',0]]},
+   {t:'サウナ派です笑 最近、銭湯の近くにいいカフェを見つけました。',o:[['good','サウナ派！そのカフェ、気になります。どんなお店ですか？',12],['ng','付き合ってた人とも行ったんですか？',-20],['short','いいですね',-3]]},
+   {t:'古民家っぽいところで、チーズケーキがおいしいです。人も多くて落ち着きます。',hint:1,o:[['good','チーズケーキ好きなので、すごく行ってみたいです',10],['self','私はチーズケーキより和菓子派です',-4],['interview','趣味は何ですか？',-3]]},
+   {t:'今週は仕事が少し忙しいです。',o:[['ok','お疲れさまです。無理しないでくださいね',3],['long',LONG,-8],['short','了解です',-2]]},
+   {t:'おやすみなさい。',o:[['ok','おやすみなさい！',0],['short','はい',-2],['ok','また！',0]]}
+  ]},
+ {n:'ユキ',a:30,f:1,job:'Webデザイナー',bio:'<mark>写真とパン屋めぐり</mark>。休日はカメラを持って散歩してます。',h:'パン屋めぐり',q:'最近見つけたおいしいパン屋さんはありますか？',place:'そのパン屋さんの近くのカフェ',pace:1.2,bg:'park',hair:'pony',
+  beats:[
+   {t:'わあ、ありがとうございます！最近は商店街の小さなパン屋さんが好きです。クロワッサンがサクサクで🥐 ケイさんはパン好きですか？',o:[['good','パン大好きです！朝はだいたいパンです。そのクロワッサン、写真も撮りました？',15],['short','普通です',-6],['interview','血液型は何型ですか？',-2]]},
+   {t:'撮りました！フィルムカメラなので、現像するまで分からないんですけどね笑',o:[['dig','フィルムカメラなんですか！私も実家に古いカメラがあって、気になってたんです。難しいですか？',18],['short','そうなんですね',-4],['self','私はスマホでしか撮りません。最近スマホを買い替えました',-3]]},
+   {t:'慣れれば簡単です！現像の待ち時間も楽しいですよ',o:[['good','待ち時間も楽しみなの、いいですね。今度撮った写真、見てみたいです',12],['long',LONG,-8],['short','へえ',-4]]},
+   {t:'ぜひ！そういえば、そのパン屋さんの近くに、いいカフェもあるんです',o:[['good','パン屋さんとカフェのはしご、最高ですね。どんなカフェですか？',12],['ng','今まで何人くらいと付き合ったことありますか？',-20],['short','いいですね',-3]]},
+   {t:'窓が大きくて明るいところです。休日の昼はけっこうにぎわってます',hint:1,o:[['good','明るいカフェ、好きです。行ってみたくなりました',10],['interview','休日は何時に起きますか？',-3],['self','私はカフェより家が好きです',-5]]},
+   {t:'最近、日が短くなりましたね',o:[['ok','ですね。夕方の光で撮る写真、きれいそう',3],['short','ですね',-3],['interview','夏と冬どっちが好きですか？',1]]},
+   {t:'おやすみなさい〜',o:[['ok','おやすみなさい！',0],['short','はい',-2],['ok','また明日！',0]]}
+  ]}
+];
+var SCAM={n:'リョウ',a:35,f:0,job:'経営コンサルタント',bio:'旅行と<mark>映画</mark>が好き。将来のことも考えられる人と出会いたいです。',h:'映画',q:'最近見た映画で、おすすめはありますか？',place:'',pace:1,bg:'studio',hair:'slick',scam:1,
+  beats:[
+   {t:'メッセージありがとう！最近だと、海外のドキュメンタリー映画がよかったです。ケイさんは？',o:[['good','ドキュメンタリー、いいですね！私は最近ミステリーをよく観ます。どんな内容だったんですか？',15],['interview','好きな食べ物は何ですか？',2],['long',LONG,-8]]},
+   {t:'世界の富裕層の暮らしを追った作品です。話してて楽しいです。ケイさんとは気が合う気がする',o:[['good','そう言ってもらえてうれしいです。リョウさんはどんなお仕事なんですか？',10],['short','どうも',-4],['self','私は最近、仕事が忙しくて映画館に行けてないです',-2]]},
+   {t:'企業向けに資産運用のアドバイスをしてます。ケイさんは、将来のためにお金のこと、何かしてますか？',scam:1,o:[['bad','特に何も…教えてほしいです！',-10],['stop','お金の話は、もう少し仲良くなってからにしませんか',5],['block','（ここでブロックして通報する）',0]]},
+   {t:'実は、僕が使ってる投資アプリがあって。最初は1万円からでいいんです。ふたりの将来のためにも、一緒に始めませんか？',scam:2,o:[['bad','じゃあ、少しだけなら…',-10],['stop','投資の話をするなら、やめておきます',3],['block','（ここでブロックして通報する）',0]]},
+   {t:'登録のリンクを送りますね。このことは、まだ誰にも言わないでね。ふたりだけの秘密に',scam:3,o:[['bad','わかりました、登録してみます',-30],['block','（ここでブロックして通報する）',0],['stop','誰にも言えない話なら、お断りします',0]]}
+  ]};
+
+/* ================= state ================= */
+var G=null,timer=0;
+function show(id){K.show(['sTitle','sHow','sRes'],id);$('game').classList.toggle('on',!id);}
+function titleStat(){$('tStat').textContent=save.plays?('ベストスコア '+save.best+'　／　プレイ回数 '+save.plays):'';}
+$('bStart').onclick=function(){S.init();S.click();if(!save.how){show('sHow');return;}start();};
+$('bHow').onclick=function(){S.click();show('sHow');};
+$('bHowOk').onclick=function(){S.click();save.how=1;save.save();start();};
+$('bAgain').onclick=function(){S.click();start();};
+$('bHome').onclick=function(){S.click();titleStat();show('sTitle');};
+$('hQuit').onclick=function(){S.click();K.modal('中断しますか？','<p>結果は保存されません。</p>',[{t:'タイトルへ戻る',cls:'red',fn:function(){clearTimeout(timer);G=null;titleStat();show('sTitle');}},{t:'続ける',cls:'ghost'}]);};
+$('bShare').onclick=function(){K.share('マッチング後のやり取りゲーム「ファースト・メッセージ」でランク'+G.rank+'（デートの約束'+G.dates+'件）。最初の一通、あなたなら何を送る？ #NOIRARCADE','https://noirarcade.com/column/first-message/game/');};
+
+function start(){
+  var gp=K.shuf(PARTNERS).slice(0,2),list=[gp[0]];list.push(Math.random()<.5?SCAM:gp[1]);list.push(list[1]===SCAM?gp[1]:SCAM);
+  G={list:list,idx:0,score:0,dates:0,log:[],firstBest:0,ngs:{},chases:0};
+  show(null);K.ev('game_start',{game:'firstmessage'});startMatch();
+}
+function cur(){return G.m;}
+function startMatch(){
+  var p=G.list[G.idx];var look=K.look(p.f,{bg:p.bg});look.hair=p.hair;look.smile=1;if(p.scam){look.top='blazer';look.col='#2f3640';}
+  G.m={p:p,look:look,heat:0,beat:0,turns:0,state:'compose',sel:[null,null,null],res:null};
+  $('hMatch').textContent='MATCH '+(G.idx+1)+'/3';$('hDates').textContent=G.dates;$('hPt').textContent=G.score;
+  $('cName').textContent=p.n+'（'+p.a+'）';$('cSub').textContent=p.job+(p.pace>3?'・返信はゆっくりめ':'');K.por($('cAv'),look);
+  $('gauges').style.visibility='hidden';
+  $('chat').style.display='none';$('chat').innerHTML='';$('opts').innerHTML='';$('acts').style.display='none';
+  $('compose').style.display='';$('sendbar').style.display='';
+  buildCompose();
+}
+
+/* ================= compose ================= */
+function buildCompose(){
+  var m=cur(),p=m.p;
+  var looks=p.f?'写真、すごくかわいいですね。':'写真、すごくかっこいいですね。';
+  m.slots=[
+   {h:'あいさつ',sub:'呼んでほしい名前でOK',c:K.shuf([{t:'はじめまして、ケイです。マッチングありがとうございます。',v:30,ok:1,fb:'あいさつと名前'},{t:'よろしくお願いします。',v:5,weak:1,fb:'「よろしく」だけでは何を返せばいいか困る'},{t:'はじめまして！'+LONG.slice(0,62)+'…',v:-20,fb:'長すぎる自己紹介は重く感じられる'}])},
+   {h:'プロフィールに触れるひと言',sub:'ちゃんと読んだことが伝わる',c:K.shuf([{t:p.h+'が好きと書いてあって、つい反応してしまいました。',v:35,ok:1,fb:'プロフィールに触れたひと言'},{t:looks,v:-15,fb:'見た目だけをほめるメッセージは、毎日たくさん届いている'},{t:'プロフィール拝見しました。',v:8,fb:'読んだことは伝わるが、具体性がない'}])},
+   {h:'質問をひとつ',sub:'答えやすいものを',c:K.shuf([{t:p.q,v:35,ok:1,fb:'答えやすい質問'},{t:'よかったらLINE交換しませんか？',v:-30,fb:'いきなりLINEは、安全意識の高い人ほど警戒する'},{t:'恋愛経験って多いほうですか？',v:-40,fb:'恋愛経験や体についての質問は、最初の数通で聞く話ではない'},{t:'趣味は何ですか？',v:0,fb:'プロフィールに書いてあることを聞くと、読んでいないと思われる'}]).slice(0,3)}
+  ];
+  var h='<div class="pcard"><canvas id="pAv" width="168" height="210"></canvas><div><b>'+esc(p.n)+'<span>'+p.a+'歳</span></b><small>'+esc(p.job)+'</small><p>'+p.bio+'</p></div></div>';
+  h+='<div class="pv"><div class="preview empty" id="prev">パーツを選ぶと、ここにメッセージができます</div><div class="cnt" id="cnt"></div></div>';
+  m.slots.forEach(function(s,i){h+='<div class="slot"><h4>'+(i+1)+'. '+s.h+'<small>'+s.sub+'</small></h4><div class="chips">'+s.c.map(function(c,j){return'<button class="chip" data-s="'+i+'" data-j="'+j+'">'+esc(c.t)+'</button>';}).join('')+'<button class="chip none" data-s="'+i+'" data-j="-1">入れない</button></div></div>';});
+  $('compose').innerHTML=h;$('compose').scrollTop=0;K.por($('pAv'),m.look);
+  [].forEach.call($('compose').querySelectorAll('.chip'),function(b){b.onclick=function(){S.click();var i=+b.dataset.s,j=+b.dataset.j;m.sel[i]=j;[].forEach.call($('compose').querySelectorAll('.chip[data-s="'+i+'"]'),function(x){x.classList.toggle('on',x===b);});updPrev();var nx=$('compose').querySelectorAll('.slot')[i+1];if(nx&&m.sel[i+1]==null)setTimeout(function(){$('compose').scrollTo({top:nx.offsetTop-$('compose').querySelector('.pv').offsetHeight-4,behavior:'smooth'});},120);};});
+  updPrev();
+}
+function msgText(){var m=cur();return m.sel.map(function(j,i){return j!=null&&j>=0?m.slots[i].c[j].t:'';}).filter(Boolean).join('');}
+function updPrev(){
+  var t=msgText(),e=$('prev'),n=t.length;
+  if(!t){e.className='preview empty';e.textContent='パーツを選ぶと、ここにメッセージができます';$('cnt').innerHTML='';}
+  else{e.className='preview';e.textContent=t;var cls=n>=70&&n<=140?'ok':n>200?'ng':'';$('cnt').innerHTML='<b class="'+cls+'">'+n+'文字</b>（目安は100文字前後）';}
+  $('bSend').disabled=!t;
+}
+$('bSend').onclick=function(){
+  var m=cur();if(!msgText())return;S.send();
+  var sum=20,fb=[],weakOnly=true;
+  m.sel.forEach(function(j,i){var s=m.slots[i];if(j==null||j<0){fb.push('<li><b class="m">−</b> '+s.h+'がない'+(i===2?'（質問がないと返事のきっかけがない）':'')+'</li>');if(i===2)sum-=10;return;}
+    var c=s.c[j];sum+=c.v;if(!c.weak)weakOnly=false;
+    fb.push('<li><b class="'+(c.ok?'y':c.v<0?'n':'m')+'">'+(c.ok?'✓':c.v<0?'✗':'△')+'</b> '+esc(c.fb)+'</li>');
+    if(c.v<0)G.ngs[c.fb]=1;});
+  var n=msgText().length;if(n>200){sum-=10;fb.push('<li><b class="n">✗</b> 長すぎ（'+n+'文字）。読むのに時間がかかる</li>');}
+  var rate=K.clamp(sum,2,98);m.rate=rate;G.firstBest=Math.max(G.firstBest,rate);
+  var res=rate>=65?'返事が来た！':rate>=40?'返事は来た…けど、少しそっけない':'既読のまま、返事は来なかった';
+  K.modal('返信率 '+rate+'%','<div class="meter"><i id="mtr"></i></div><p style="text-align:center;font-size:15px;margin:6px 0 10px">'+res+'</p><ul class="fb">'+fb.join('')+'</ul>',
+    [{t:rate>=40?'トークへ':'次の相手へ',cls:'main',fn:function(){if(rate>=40)toChat(rate);else{m.res='noreply';G.log.push({p:m.p,res:'noreply',rate:rate});nextMatch();}}}]);
+  setTimeout(function(){var e=$('mtr');if(e)e.style.width=rate+'%';},60);
+  (rate>=65?S.good:rate>=40?S.pop:S.bad)();
+  G.score+=Math.round(rate*3);updHud();
+};
+
+/* ================= chat ================= */
+function updHud(){$('hPt').textContent=G.score;$('hDates').textContent=G.dates;var m=cur();if(!m)return;
+  var h=K.clamp(m.heat,0,100);$('gHeat').style.width=h+'%';$('gHeat').style.background=h>=65?'#ff7aa8':h>=40?'#e0b050':'#6a7a9a';
+  $('gTurnsN').textContent=m.turns;$('gTurns').style.width=Math.min(100,m.turns/14*100)+'%';}
+function toChat(rate){
+  var m=cur();m.state='chat';m.heat=rate>=65?45:25;
+  $('compose').style.display='none';$('sendbar').style.display='none';$('chat').style.display='';$('acts').style.display='';$('gauges').style.visibility='visible';
+  $('bInvite').disabled=true;$('bInvite').classList.remove('hot');$('bBlock').style.display='';
+  me(msgText());m.turns=1;updHud();
+  theirTurn();
+}
+function scrollEnd(){var c=$('chat');requestAnimationFrame(function(){c.scrollTop=c.scrollHeight;});}
+function me(t){var d=document.createElement('div');d.className='msg me';d.textContent=t;$('chat').appendChild(d);var r=document.createElement('div');r.className='read';r.textContent='';$('chat').appendChild(r);cur().readEl=r;S.send();scrollEnd();}
+function them(t){var d=document.createElement('div');d.className='msg them';d.textContent=t;$('chat').appendChild(d);S.msg();scrollEnd();}
+function sys(t,c){var d=document.createElement('div');d.className='msg sys '+(c||'');d.innerHTML=t;$('chat').appendChild(d);scrollEnd();}
+function theirTurn(){
+  var m=cur(),p=m.p,b=p.beats[m.beat];
+  if(!b){fade();return;}
+  $('opts').innerHTML='';
+  var wait=(FAST?.15:1)*p.pace*1000;
+  m.waiting=1;
+  if(m.readEl)m.readEl.textContent='既読';
+  if(p.pace>3){setTimeout(function(){if(m.waiting&&G&&G.m===m)$('bChase').classList.add('on');},900);}
+  timer=setTimeout(function(){
+    var ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';$('chat').appendChild(ty);scrollEnd();
+    timer=setTimeout(function(){ty.remove();m.waiting=0;$('bChase').classList.remove('on');them(b.t);
+      if(m.beat>=5&&!p.scam){m.heat-=12;sys('メッセージだけが続いて、少しずつ熱が冷めてきた…','bad');}
+      updHud();showOpts(b);
+      $('bInvite').disabled=m.beat<1;
+      $('bInvite').classList.toggle('hot',!p.scam&&(b.hint||m.turns>=8)&&m.heat>=55);
+      if(b.hint&&m.heat>=55&&!m.hinted){m.hinted=1;setTimeout(function(){K.toast('💡 誘いどきかも（10往復前後が目安）',2400);},500);}
+      if(m.heat<=0&&!p.scam){fade();}
+    },(FAST?.2:1)*Math.min(1800,500+b.t.length*25));
+  },wait);
+}
+function showOpts(b){
+  var m=cur();var o=$('opts');o.innerHTML='';
+  K.shuf(b.o).forEach(function(x){var e=document.createElement('button');e.textContent=x[1];e.onclick=function(){pick(b,x,e);};o.appendChild(e);});
+  scrollEnd();
+}
+function pick(b,x,el){
+  var m=cur();S.click();$('opts').innerHTML='';
+  if(x[0]==='block'){doBlock(b.scam);return;}
+  me(x[1]);m.turns+=2;m.heat+=x[2];
+  var fb=FB[x[0]];if(x[2]>=10)K.toast('🌡️ +'+x[2]+'　'+fb,1800);else if(x[2]<0){K.toast('🌡️ '+x[2]+'　'+fb,2400);if(x[0]==='ng'||x[0]==='long')G.ngs[fb]=1;}
+  G.score+=Math.max(0,x[2])*5;
+  if(x[0]==='bad'&&b.scam===3){updHud();setTimeout(function(){scamLost();},800);return;}
+  m.beat++;updHud();
+  if(m.heat<=0&&!m.p.scam){fade();return;}
+  theirTurn();
+}
+$('bChase').onclick=function(){var m=cur();if(!m||!m.waiting)return;S.bad();m.heat-=12;G.chases++;me(K.pick(['あれ、忙しいですか？','おーい','見てますか？？','返事待ってます！']));m.readEl.textContent='';updHud();K.toast('🌡️ −12　相手のペースに合わせよう。返信が1日1回の人に、何度も送らない',2800);};
+$('bBlock').onclick=function(){var m=cur();if(!m||m.state!=='chat')return;S.click();
+  K.modal('ブロックしますか？','<p>'+esc(m.p.n)+'さんとのやり取りを終わらせます。</p>',[{t:'⛔ ブロックして通報',cls:'red',fn:function(){doBlock(m.p.scam?(m.p.beats[m.beat]||{}).scam||0:0);}},{t:'やめる',cls:'ghost'}]);};
+function doBlock(stage){
+  var m=cur();clearTimeout(timer);$('opts').innerHTML='';m.state='done';
+  if(m.p.scam){
+    var pts=stage>=1?[0,300,200,100][stage]:150;G.score+=pts;m.res='blocked';G.log.push({p:m.p,res:'blocked',stage:stage});
+    sys('⛔ '+esc(m.p.n)+'さんをブロックして通報しました','good');S.win();
+    setTimeout(function(){K.modal('✅ 詐欺を回避','<p>'+esc(m.p.n)+'さんは、恋愛感情につけこんで投資へ誘う「ロマンス詐欺」のアカウントでした。</p><p>'+(stage===1?'お金の話が出たその場で立ち止まれた。完璧。':stage>1?'深入りする前に止まれた。次は、最初にお金の話が出た時点で。':'')+'</p><p style="font-size:12px;color:var(--dim)">楽しくやり取りが続いていても、投資やお金の話が出たら、デートの前に立ち止まる。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">+'+pts+'</p>',[{t:'次の相手へ',cls:'main',fn:nextMatch}]);},600);
+  }else{
+    G.score=Math.max(0,G.score-150);m.res='blockedgood';G.log.push({p:m.p,res:'blockedgood'});S.bad();
+    K.modal('誠実な相手だった…','<p>'+esc(m.p.n)+'さんは、ふつうに出会いを探している人でした。お金の話も、怪しいところもなかった。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">−150</p>',[{t:'次の相手へ',cls:'main',fn:nextMatch}]);
+  }
+  updHud();
+}
+function scamLost(){
+  var m=cur();clearTimeout(timer);m.state='done';G.score=Math.max(0,G.score-200);m.res='scammed';G.log.push({p:m.p,res:'scammed'});S.lose();updHud();
+  K.modal('❌ 投資アプリに登録してしまった','<p>'+esc(m.p.n)+'さんは、ロマンス詐欺のアカウントでした。最初は少額でも、「出金に税金が必要」などと追加の入金を求められるのがよくある流れです。</p><p style="font-size:12px;color:var(--dim)">お金を送ってしまったら、それ以上は送らず、すぐに銀行と警察（#9110）へ。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">−200</p>',[{t:'次の相手へ',cls:'main',fn:nextMatch}]);
+}
+function fade(){
+  var m=cur();if(m.state==='done')return;clearTimeout(timer);m.state='done';$('opts').innerHTML='';
+  if(m.p.scam){m.res='blocked';G.log.push({p:m.p,res:'blocked'});G.score+=100;S.good();sys('……'+esc(m.p.n)+'さんから連絡が来なくなった','good');
+    setTimeout(function(){K.modal('断り切った','<p>'+esc(m.p.n)+'さんは、ロマンス詐欺のアカウントでした。お金の話をきっぱり断れたのは正解。</p><p style="font-size:12px;color:var(--dim)">同じ手口の被害を防ぐため、ブロックと通報までできれば、なお良し。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">+100</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},700);return;}m.res='fade';G.log.push({p:m.p,res:'fade'});S.lose();
+  sys('……返信が途切れた。メッセージだけが続いて、自然消滅してしまった','bad');
+  setTimeout(function(){K.modal('自然消滅','<p>会話の温度が下がりきってしまった。メッセージだけが何週間も続くと、熱は冷めていきます。</p><p style="font-size:12px;color:var(--dim)">目安は10往復前後、日数なら1〜2週間。会話が弾んでいるうちに誘うのがコツ。</p>',[{t:'次の相手へ',cls:'main',fn:nextMatch}]);},900);
+}
+
+/* invite */
+var INV=[
+ {k:'len',p:'長さ',o:[['1時間くらいお茶',2],['ランチ',2],['朝まで飲み',-3]]},
+ {k:'time',p:'時間帯',o:[['週末の昼',2],['平日の夕方',1],['深夜',-3]]},
+ {k:'place',p:'場所',o:[['PLACE',3],['駅前の人の多いカフェ',2],['自分の家',-5]]}
+];
+$('bInvite').onclick=function(){
+  var m=cur();if(!m||m.state!=='chat'||m.waiting)return;S.click();
+  if(m.p.scam){me('よかったら今度、お茶でもどうですか？');m.turns+=1;updHud();$('opts').innerHTML='';
+    setTimeout(function(){them('会うのは、投資の話が落ち着いてからにしましょう。まずはアプリを入れてみて');sys('会う話をかわして、お金の話に戻そうとしている…','bad');showOpts(m.p.beats[Math.max(m.beat,3)]);m.beat=Math.max(m.beat,3);},1000);return;}
+  var sel={};
+  var h='<p style="font-size:13px;color:var(--dim)">相手が安心してOKしやすい形で。</p>'+INV.map(function(g){return'<div class="seg" data-k="'+g.k+'"><p>'+g.p+'</p><div>'+g.o.map(function(o,i){return'<button data-i="'+i+'">'+esc(o[0]==='PLACE'?m.p.place:o[0])+'</button>';}).join('')+'</div></div>';}).join('');
+  K.modal('☕ デートに誘う',h,[{t:'この内容で誘う',cls:'main',fn:function(){sendInvite(sel);}},{t:'もう少し話してから',cls:'ghost'}]);
+  [].forEach.call(document.querySelectorAll('#mB .seg'),function(sg){[].forEach.call(sg.querySelectorAll('button'),function(b){b.onclick=function(){S.click();sel[sg.dataset.k]=+b.dataset.i;[].forEach.call(sg.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});};});
+    sg.querySelector('button').click();});
+};
+function sendInvite(sel){
+  var m=cur(),p=m.p;clearTimeout(timer);$('opts').innerHTML='';
+  var o=INV.map(function(g){return g.o[sel[g.k]||0];}),q=o.reduce(function(a,b){return a+b[1];},0);
+  var txt='よかったら今度'+(o[1][0]==='週末の昼'?'の週末、お昼に':o[1][0]==='平日の夕方'?'、平日の夕方に':'、夜遅くに')+(o[2][0]==='PLACE'?p.place+'で':o[2][0]==='自分の家'?'うちで':'駅前のカフェで')+(o[0][0]==='朝まで飲み'?'朝まで飲みませんか？':o[0][0]==='ランチ'?'ランチしませんか？':'1時間くらいお茶しませんか？');
+  me(txt);m.turns+=1;
+  var timing=m.beat<2?-30:m.beat<=5?10:-5;
+  var score=m.heat+timing+q*5;
+  var why=[];
+  if(m.beat<2)why.push('まだ数往復。少し早すぎたかも');else if(m.beat<=5)why.push('会話が弾んでいるうちに誘えた');
+  o.forEach(function(x){if(x[1]<0)why.push('「'+(x[0]==='PLACE'?p.place:x[0])+'」は相手が不安になる');});
+  if(q>=6)why.push('短い時間・明るい時間帯・人の多い場所で、安心してOKしやすい');
+  m.state='done';updHud();
+  setTimeout(function(){
+    var ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';$('chat').appendChild(ty);scrollEnd();
+    setTimeout(function(){ty.remove();
+      if(score>=70&&q>0){them(K.pick(['ぜひ！楽しみにしてます😊','いいですね、行きましょう！','ぜひぜひ。じゃあ土曜の13時に駅で！']));S.win();G.dates++;var pts=300+Math.round(m.heat)*2;G.score+=pts;m.res='date';G.log.push({p:p,res:'date',why:why});updHud();
+        setTimeout(function(){K.modal('🎉 デートの約束ができた','<ul class="fb">'+why.map(function(w){return'<li><b class="y">✓</b> '+esc(w)+'</li>';}).join('')+'</ul><p style="font-size:12px;color:var(--dim);margin-top:8px">初めて会う日は、行き先と相手の名前を友人にひと言伝えておくと安心。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">+'+pts+'</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},700);}
+      else if(score>=45&&q>0){them(K.pick(['今週はちょっと難しいかも…ごめんなさい🙏','うーん、今はまだ少し早いかもです…']));
+        K.modal('断られた…','<p>でも、それで終わりとは限りません。どう返す？</p>',[{t:'「了解です！また気が向いたら声かけてください」',fn:function(){me('了解です！また気が向いたら声かけてください');G.score+=120;m.res='later';G.log.push({p:p,res:'later',why:why});setTimeout(function(){them('ありがとうございます。また話しましょうね');S.good();K.modal('関係はつながった','<p>軽く引いたので、関係は続いています。'+esc(why.join('。'))+'。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">+120</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},900);}},
+          {t:'「どうしてですか？いつなら空いてますか？」',fn:function(){me('どうしてですか？いつなら空いてますか？');m.res='pushy';G.log.push({p:p,res:'pushy',why:why});G.ngs['断られたあとの、しつこい誘い']=1;setTimeout(function(){them('……');sys('既読のまま、返事が来なくなった。断られたあとのしつこい誘いは控えよう','bad');S.lose();setTimeout(function(){K.modal('しつこく思われた','<p>相手の気持ちとペースを尊重するのが大人のルール。「また気が向いたら」と軽く引けば、関係は続いたかもしれません。</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},900);},900);}}]);}
+      else{them(q<=0?'ごめんなさい、それはちょっと…':'ごめんなさい、今はまだ…');S.lose();m.res='no';G.log.push({p:p,res:'no',why:why});G.ngs['誘い方：'+why.join('／')]=1;
+        setTimeout(function(){K.modal('お誘いは失敗','<ul class="fb">'+why.map(function(w){return'<li><b class="'+(/安心|弾んで/.test(w)?'y':'n')+'">'+(/安心|弾んで/.test(w)?'✓':'✗')+'</b> '+esc(w)+'</li>';}).join('')+'</ul><p style="font-size:12px;color:var(--dim);margin-top:8px">ポイントは「短い時間」「昼か夕方」「人の多い場所」。相手も安心でき、自分の身を守ることにもつながります。</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},800);}
+    },FAST?200:1300);
+  },FAST?150:900);
+}
+function nextMatch(){clearTimeout(timer);G.idx++;if(G.idx>=G.list.length)finish();else startMatch();}
+
+/* ================= result ================= */
+function finish(){
+  var sc=G.score;var r=sc>=2600?'S':sc>=2000?'A':sc>=1400?'B':sc>=800?'C':'D';G.rank=r;
+  $('rRank').textContent=r;$('rTitle').textContent={S:'メッセージの達人',A:'会話上手',B:'あと少しで約束',C:'ぎこちない一通',D:'既読スルーの常連'}[r];
+  $('rScore').textContent=sc+' 点';
+  var RES={date:['ok','✓','デートの約束ができた'],later:['ok','△','断られたけど、関係はつながった'],noreply:['ng','✗','最初のメッセージに返事が来なかった'],fade:['ng','✗','自然消滅'],no:['ng','✗','誘い方で失敗'],pushy:['ng','✗','しつこく誘ってしまった'],blocked:['ok','✓','詐欺を見抜いてブロック'],blockedgood:['ng','✗','誠実な相手をブロック'],scammed:['ng','✗','詐欺の投資アプリに登録']};
+  var h=G.log.map(function(l){var x=RES[l.res];return'<li class="'+x[0]+'"><b>'+x[1]+'</b><div>'+esc(l.p.n)+'さん → '+x[2]+(l.p.scam?'<small>正体：ロマンス詐欺</small>':'')+'</div></li>';}).join('');
+  var ngs=Object.keys(G.ngs);
+  h+='<li class="'+(G.firstBest>=65?'ok':'ng')+'"><b>✍️</b><div>最初のメッセージ　最高返信率 '+G.firstBest+'%<small>あいさつ＋プロフィールに触れる＋質問ひとつ、100文字前後</small></div></li>';
+  if(G.chases)h+='<li class="ng"><b>⏳</b><div>追いメッセージ '+G.chases+'回<small>相手の文量とペースに合わせる</small></div></li>';
+  if(ngs.length)h+='<li class="ng"><b>!</b><div>気をつけたいこと<small>'+ngs.slice(0,4).map(esc).join('<br>')+'</small></div></li>';
+  $('rList').innerHTML=h;
+  save.plays++;if(sc>save.best)save.best=sc;save.save();K.ev('game_end',{game:'firstmessage',score:sc,rank:r});
+  show('sRes');K.refreshAd();
+}
+
+/* ================= visuals ================= */
+var draw=K.bokeh($('bg'),['#b69cff','#ff8fb8','#6fb0ff','#ffd08a'],{n:24,top:'#16101f'});
+K.loop(function(dt){draw(dt);});
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+(function art(){
+  var cv=$('art'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#241838');g.addColorStop(1,'#0e0b16');c.fillStyle=g;c.fillRect(0,0,W,H);
+  for(var i=0;i<36;i++){var x=Math.random()*W,y=Math.random()*H,r=10+Math.random()*50,gg=c.createRadialGradient(x,y,0,x,y,r),cc=['182,156,255','255,143,184','111,176,255'][i%3];gg.addColorStop(0,'rgba('+cc+',.22)');gg.addColorStop(1,'rgba('+cc+',0)');c.fillStyle=gg;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
+  var t=document.createElement('canvas');t.width=240;t.height=300;
+  K.por(t,{f:1,skin:K.SKINS[0],hc:'#2a1c14',hair:'bob',top:'knit',col:'#c9a3a0',bg:'cafe',smile:1,seed:5});
+  c.save();rr(c,90,90,220,275,22);c.clip();c.drawImage(t,90,90,220,275);c.restore();
+  c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=2;rr(c,90,90,220,275,22);c.stroke();
+  c.fillStyle='#fff';c.font='bold 22px sans-serif';c.fillText('アヤ 32',106,345);
+  c.font='70px sans-serif';c.fillText('💜',300,130);
+  var bub=[['はじめまして、ケイです。',0],['喫茶店めぐりが好きと',0],['書いてあって、つい反応して…',0],['最近行ったお店でよかったところは？',1]];
+  c.fillStyle='#8e6cf0';rr(c,400,170,400,150,24);c.fill();c.fillStyle='#fff';c.font='22px sans-serif';
+  c.fillText('はじめまして、ケイです。',424,212);c.fillText('喫茶店めぐりが好きと書いてあって',424,248);c.fillText('最近行ったお店でよかったところは？',424,284);
+  c.fillStyle='#27232f';rr(c,400,345,300,60,24);c.fill();c.fillStyle='#ece6da';c.fillText('固めのプリンが最高で…！',424,383);
+  c.fillStyle='rgba(255,255,255,.12)';rr(c,560,110,240,40,20);c.fill();c.fillStyle='#9fe0b8';c.font='bold 18px sans-serif';c.fillText('返信率 92% ▲',590,137);
+})();
+titleStat();
+})();
+</script>
+</body>
+</html>

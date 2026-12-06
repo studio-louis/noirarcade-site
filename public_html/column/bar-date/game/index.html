@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ワン・モア・グラス｜大人のバーデートを体験する無料ゲーム | NOIR ARCADE</title>
+<meta name="description" content="誘い方、店選び、席、注文、声の大きさ、帰り際まで。大人のバーデートをひと晩まるごと体験する無料ブラウザゲーム。スワイプで店を選び、ダイヤルで注文し、声を落として会話を楽しもう。記事「初デートにバーを選ぶ大人へ」の実践編。">
+<link rel="canonical" href="https://noirarcade.com/column/bar-date/game/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ワン・モア・グラス｜大人のバーデートを体験する無料ゲーム">
+<meta property="og:description" content="店選び・注文・会話・帰り際。大人のバーデートの作法を、ひと晩で体験するブラウザゲーム。">
+<meta property="og:url" content="https://noirarcade.com/column/bar-date/game/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/game-onemoreglass.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/column/bar-date/game/#game","name":"ワン・モア・グラス","url":"https://noirarcade.com/column/bar-date/game/","description":"誘い方、店選び、席、注文、声の大きさ、帰り際まで。大人のバーデートをひと晩まるごと体験する無料ブラウザゲーム。","image":"https://noirarcade.com/assets/og/game-onemoreglass.jpg","inLanguage":"ja","genre":["シミュレーション","リズム"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 18+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"読みもの","item":"https://noirarcade.com/column/"},{"@type":"ListItem","position":3,"name":"初デートのバーの選び方と作法","item":"https://noirarcade.com/column/bar-date/"},{"@type":"ListItem","position":4,"name":"ワン・モア・グラス","item":"https://noirarcade.com/column/bar-date/game/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<style>
+:root{--acc:#e8a354}
+.toast{top:58%}
+#game{position:absolute;inset:0;display:none;z-index:10}
+#game.on{display:block}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent)}
+.steps{display:flex;gap:4px;flex:1;max-width:330px}
+.steps i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12);font-style:normal;position:relative}
+.steps i.on{background:var(--acc)}.steps i.cur{background:linear-gradient(90deg,var(--acc),rgba(232,163,84,.3))}
+.heart{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim)}
+.heart b{font-family:Georgia,serif;color:#ff9fb0;font-size:17px}
+.hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
+.cap{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 44px);text-align:center;z-index:4;pointer-events:none}
+.cap .k{font-size:11px;letter-spacing:.4em;color:var(--acc);font-family:Georgia,serif}
+.cap h2{font-family:var(--serif);font-size:20px;letter-spacing:.1em;margin-top:2px;text-shadow:0 2px 10px #000}
+.cap p{font-size:12px;color:#d8cfc0;margin-top:4px;text-shadow:0 2px 8px #000;padding:0 20px}
+.panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);z-index:6;padding:14px 14px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(180deg,rgba(14,11,9,0),rgba(14,11,9,.92) 22%,rgba(10,8,7,.98));display:none}
+.panel.on{display:block;animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:translate(-50%,30px)}to{opacity:1;transform:translate(-50%,0)}}
+.say{background:#f3e9d6;color:#2a2018;border-radius:16px;padding:10px 13px;font-size:14.5px;line-height:1.6;margin:0 0 10px;position:relative;text-align:left}
+.say small{display:block;font-size:11px;color:#7a6a58;margin-bottom:2px}
+.choice{display:flex;flex-direction:column;gap:8px}
+.choice button{border:1px solid rgba(232,163,84,.55);border-radius:14px;padding:12px 14px;text-align:left;font-size:14px;line-height:1.55;background:rgba(232,163,84,.07)}
+.choice button:active{background:rgba(232,163,84,.25)}
+/* swipe cards */
+.deck{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(320px,82vw);height:min(400px,56vh);z-index:6}
+.bcard{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#1a1410;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);touch-action:none;cursor:grab;will-change:transform}
+.bcard canvas{width:100%;height:46%;display:block}
+.bcard .bi{padding:12px 14px;text-align:left}
+.bcard .bi b{font-size:19px;font-family:var(--serif);letter-spacing:.06em}
+.bcard .bi .ty{font-size:11px;color:var(--acc);letter-spacing:.1em;display:block;margin:2px 0 8px}
+.bcard ul{list-style:none;font-size:13px;line-height:1.5}
+.bcard li{display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.bcard li span{color:var(--dim);width:64px;flex-shrink:0}
+.bcard .stamp{position:absolute;top:18px;padding:4px 12px;border:3px solid;border-radius:8px;font-weight:800;font-size:20px;letter-spacing:.1em;opacity:0;transform:rotate(-12deg)}
+.bcard .stamp.y{left:16px;color:#5fc48a;border-color:#5fc48a}
+.bcard .stamp.n{right:16px;color:#e0604f;border-color:#e0604f;transform:rotate(12deg)}
+.swbtns{display:flex;justify-content:center;gap:26px}
+.swbtns button{width:62px;height:62px;border-radius:50%;font-size:24px;border:2px solid}
+.swbtns .n{border-color:#e0604f;color:#e0604f}.swbtns .y{border-color:#5fc48a;color:#5fc48a}
+.swhelp{text-align:center;font-size:11px;color:var(--dim);margin-top:8px}
+/* order */
+.ord{display:flex;flex-direction:column;gap:12px}
+.ord p{font-size:12px;color:var(--acc);letter-spacing:.1em;text-align:left}
+.tastes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tastes button{border:1px solid var(--line);border-radius:14px;padding:12px 4px;font-size:14px}
+.tastes button.on{border-color:var(--acc);background:rgba(232,163,84,.2)}
+.tastes button i{display:block;font-style:normal;font-size:22px}
+.str{position:relative;height:44px;touch-action:none}
+.str .track{position:absolute;left:14px;right:14px;top:18px;height:8px;border-radius:4px;background:linear-gradient(90deg,#7ec8b4,#e8c25a,#e8854a,#c43b45)}
+.str .knob{position:absolute;top:8px;width:28px;height:28px;border-radius:50%;background:#f3e9d6;box-shadow:0 2px 10px rgba(0,0,0,.6);transform:translateX(-50%)}
+.strl{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);padding:0 4px}
+/* talk */
+.talkui{display:flex;gap:12px;align-items:center}
+.vol{flex:1;position:relative;height:26px;border-radius:13px;background:rgba(255,255,255,.07);overflow:hidden}
+.vol .z{position:absolute;top:0;bottom:0;left:30%;width:35%;background:rgba(95,196,138,.22);border-left:1px solid rgba(95,196,138,.6);border-right:1px solid rgba(95,196,138,.6)}
+.vol .r{position:absolute;top:0;bottom:0;left:78%;right:0;background:rgba(224,96,79,.22)}
+.vol .nd{position:absolute;top:2px;bottom:2px;width:6px;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff;transform:translateX(-50%)}
+.vol span{position:absolute;top:5px;font-size:10px;color:rgba(255,255,255,.6);pointer-events:none}
+#bTalk{width:96px;height:96px;border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 40% 35%,#f4c27e,#b8742e);color:#1a120a;font-weight:800;font-size:15px;box-shadow:0 8px 30px rgba(232,163,84,.35);touch-action:none;user-select:none;-webkit-user-select:none}
+#bTalk.hold{transform:scale(.94);box-shadow:0 0 0 6px rgba(232,163,84,.25),0 0 40px rgba(232,163,84,.6)}
+.tbars{display:flex;gap:10px;font-size:11px;color:var(--dim);margin-bottom:8px}
+.tbars div{flex:1}
+.tbars .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:3px}
+.tbars .bar i{display:block;height:100%;border-radius:3px}
+.topic{position:absolute;z-index:7;transform:translate(-50%,-50%);background:rgba(243,233,214,.95);color:#2a2018;border-radius:16px;padding:7px 11px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.5);animation:tin .3s cubic-bezier(.2,.9,.3,1.3);white-space:nowrap;cursor:pointer}
+.topic.bad{background:rgba(70,40,40,.95);color:#ffd2c8}
+@keyframes tin{from{transform:translate(-50%,-30%) scale(.5);opacity:0}}
+.topic.out{transition:.3s;opacity:0;transform:translate(-50%,-80%) scale(.8)}
+.pbub{position:absolute;z-index:7;right:8%;top:30%;background:#f3e9d6;color:#2a2018;border-radius:16px;padding:8px 12px;font-size:13px;max-width:60%;box-shadow:0 6px 20px rgba(0,0,0,.5);display:none}
+.pbub.on{display:block;animation:tin .25s}
+.pbub b{color:#b8742e}
+/* timing */
+.arc{position:relative;width:min(300px,80vw);height:150px;margin:0 auto 10px}
+.arc canvas{width:100%;height:100%}
+</style>
+</head>
+<body>
+<canvas class="bgc" id="bg"></canvas>
+
+<div id="game">
+  <canvas id="scene"></canvas>
+  <div class="hud"><div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="heart">また会いたい度 <b id="hHeart">50%</b></div><button id="hQuit">中断</button></div>
+  <div class="cap" id="cap"></div>
+  <div class="deck" id="deck" style="display:none"></div>
+  <div class="pbub" id="pbub"></div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="screen on" id="sTitle">
+  <a class="back" href="/column/bar-date/">‹ 記事に戻る</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">A NIGHT AT THE COUNTER</div>
+  <h1>ワン・モア・<br>グラス</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495"></canvas></div>
+  <p style="color:var(--ink)">照明を落とした店内、グラスの氷が鳴る音、隣に座るふたり。<br>必要なのはお酒の知識じゃない。店選びと、小さな作法だけ。</p>
+  <div class="row"><button class="btn main" id="bStart">今夜をはじめる</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <p id="tStat" style="font-size:12px"></p>
+  <div class="note18"><span class="rate">18+</span><span>18歳以上の方を対象としたゲームです。お酒の場面があります。お酒は20歳になってから。登場人物はすべて架空です。</span></div>
+  <p class="fromart">このゲームは記事<a href="/column/bar-date/">「初デートにバーを選ぶ大人へ。店選び・注文・会話の作法」</a>の実践編です。</p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>ワン・モア・グラスの遊び方</h2>
+    <ol><li><b>誘い方</b>：食事のあと、相手が断りやすい誘い方を選びます。</li><li><b>店選び</b>：お店のカードを右（候補）か左（見送り）にスワイプ。ホテルバーかオーセンティックバー、価格が分かる、駅から近い店が◎。</li><li><b>席</b>：カウンターかテーブルかをタップで選びます。</li><li><b>注文</b>：相手の好みを聞いて、味（甘い・さっぱり・苦め）と強さをバーテンダーに伝えます。</li><li><b>会話</b>：ボタンを押している間だけ話せます。声のメーターを緑のゾーン（隣にだけ届く声）に保ち、相手が話しているときは聞く。浮かぶ話題は、目の前のもの（グラス・音楽・ボトル）を選びましょう。</li><li><b>帰り際</b>：「もう少し話したかった」と思えるタイミングで切り上げ、会計・見送り・お礼のひと言まで。</li></ol>
+    <p>最後に「また会いたい度」が出ます。</p>
+    <p>ジャンル：デート体験シミュレーション ／ プレイ時間：約4分 ／ 対象年齢：18+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/column/">ほかの読みものを見る</a> ・ <a href="/">NOIR ARCADEのゲーム一覧</a></p>
+  </details>
+</div>
+
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+   <div class="st"><i>👉</i><div><b>店をスワイプで選ぶ</b><span><em>ホテルバー/オーセンティック・価格が分かる・駅近</em>を右へ。</span></div></div>
+   <div class="st"><i>🍸</i><div><b>味と強さを伝える</b><span>相手の好みを聞いて、<em>味の方向と強さの2つだけ</em>を伝える。</span></div></div>
+   <div class="st"><i>🎙️</i><div><b>押している間だけ話す</b><span>声は<em>緑のゾーン</em>に。相手が話していたら離して聞く。話題は目の前のものから。</span></div></div>
+   <div class="st"><i>🌙</i><div><b>いいところで切り上げる</b><span><em>「もう少し話したかった」</em>で帰るのが次につながる。</span></div></div>
+  </div>
+  <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
+</div>
+
+<div class="screen" id="sRes">
+  <div class="sub">AFTER THE NIGHT</div>
+  <div class="rank" id="rRank">A</div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rScore">0%</div>
+  <p id="rLine" style="margin-top:-6px"></p>
+  <ul class="learn" id="rList"></ul>
+  <a class="artlink" href="/column/bar-date/"><small>READ</small>店選び4つのポイントと、帰り際の作法を記事で確認 ›</a>
+  <a class="artlink" href="/games/lastorder/"><small>NEXT GAME</small>カウンターの向こう側へ。バーテンダーになって注ぐ「ラストオーダー」 ›</a>
+  <div class="row"><button class="btn main" id="bAgain">もう一晩</button><button class="btn" id="bShare">結果をシェア</button><button class="btn ghost" id="bHome">タイトルへ</button></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+
+<script src="/assets/cg/kit.js"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,esc=K.esc,S=K.snd;
+var save=K.store('noir_onemore_v1',{best:0,plays:0,snd:1,how:0});
+K.sndButton($('bSnd'),save);
+var FAST=/fast/.test(location.search);
+
+/* ================= state ================= */
+var G=null;
+var STEP_N=['誘い方','店選び','席','注文','会話','帰り際'];
+function show(id){K.show(['sTitle','sHow','sRes'],id);$('game').classList.toggle('on',!id);}
+function titleStat(){$('tStat').textContent=save.plays?('ベスト「また会いたい度」 '+save.best+'%　／　プレイ回数 '+save.plays):'';}
+$('bStart').onclick=function(){S.init();S.click();if(!save.how){show('sHow');return;}start();};
+$('bHow').onclick=function(){S.click();show('sHow');};
+$('bHowOk').onclick=function(){S.click();save.how=1;save.save();start();};
+$('bAgain').onclick=function(){S.click();start();};
+$('bHome').onclick=function(){S.click();titleStat();show('sTitle');};
+$('hQuit').onclick=function(){S.click();var was=G.pause;G.pause=1;K.modal('中断しますか？','<p>今夜の結果は保存されません。</p>',[{t:'タイトルへ戻る',cls:'red',fn:function(){endTalk();G=null;titleStat();show('sTitle');}},{t:'続ける',cls:'ghost',fn:function(){G.pause=was;}}]);};
+$('bShare').onclick=function(){K.share('大人のバーデートゲーム「ワン・モア・グラス」で、また会いたい度'+G.heart+'%（ランク'+G.rank+'）。あなたのバーデートの作法は？ #NOIRARCADE','https://noirarcade.com/column/bar-date/game/');};
+
+var PARTNERS=[{n:'ミナ',f:1,hair:'lwave',col:'#7a1430'},{n:'サキ',f:1,hair:'bob',col:'#2f3640'},{n:'リョウ',f:0,hair:'side',col:'#2f3640'},{n:'ユウ',f:0,hair:'mwave',col:'#4f3a2a'},{n:'アオイ',f:1,hair:'bun',col:'#3d5a80'}];
+function start(){
+  var p=K.pick(PARTNERS),look=Object.assign(K.look(p.f,{bg:'bar'}),{hair:p.hair,col:p.col,top:p.f?'dress':'blazer',smile:1});
+  G={p:p,look:look,heart:50,step:0,log:[],seat:null,drink:null,pause:0,glass:0,glassCol:'#e8c25a',showP:1};
+  partnerImg();show(null);K.ev('game_start',{game:'onemoreglass'});stepInvite();
+}
+function hearts(v,why,good){G.heart=K.clamp(G.heart+v,0,100);$('hHeart').textContent=Math.round(G.heart)+'%';if(why)G.log.push({s:STEP_N[G.step],t:why,g:good==null?v>=0:good});
+  if(v){var e=$('hHeart');K.popAt(e,(v>0?'+':'')+Math.round(v),v>0?'#ff9fb0':'#9a9488');}}
+function setStep(i,k,h,p){G.step=i;var s=$('steps').children;for(var j=0;j<6;j++){s[j].className=j<i?'on':j===i?'cur':'';}
+  $('cap').innerHTML='<div class="k">'+esc(k)+'</div><h2>'+esc(h)+'</h2>'+(p?'<p>'+p+'</p>':'');}
+function panel(html){var e=$('panel');e.innerHTML=html;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');return e;}
+function hidePanel(){$('panel').classList.remove('on');}
+function choice(say,opts,cb){
+  var h=(say?'<div class="say">'+say+'</div>':'')+'<div class="choice">'+opts.map(function(o,i){return'<button data-i="'+i+'">'+esc(o.t)+'</button>';}).join('')+'</div>';
+  var e=panel(h);[].forEach.call(e.querySelectorAll('.choice button'),function(b){b.onclick=function(){S.click();var o=opts[+b.dataset.i];hidePanel();cb(o);};});
+}
+function feedback(o,next){
+  (o.v>0?S.good:o.v<0?S.bad:S.pop)();hearts(o.v,o.fb,o.v>=0);
+  K.toast((o.v>0?'◎ ':o.v<0?'✗ ':'△ ')+esc(o.fb),2600);setTimeout(next,FAST?200:1300);
+}
+
+/* ===== 0. invite ===== */
+function stepInvite(){
+  G.scene='street';setStep(0,'STEP 1','誘い方','初デートの食事が終わった。駅へ向かう途中、雰囲気のいいバーの看板が見える。');
+  choice('<small>あなたのひと言</small>どう切り出す？',K.shuf([
+    {t:'「もう一杯だけ、どうですか？ 軽く」',v:10,fb:'食事のあとに軽く提案。断りやすさを残すのが大人の誘い方'},
+    {t:'「いい店知ってるから、行こう」と先に歩き出す',v:-8,fb:'相手が断りにくい誘い方。夜・お酒・薄暗い店は警戒の理由にもなる'},
+    {t:'「終電まで付き合ってよ」',v:-12,fb:'時間を縛る誘い方は重い。帰りやすさは相手への思いやり'}
+  ]),function(o){feedback(o,stepShop);});
+}
+/* ===== 1. shop swipe ===== */
+var SHOPS_GOOD=[
+ {n:'Bar Lantern',ty:'ホテルのメインバー',price:'カクテル 1,800円〜（メニューに明記）',walk:'駅直結・徒歩2分',charge:'チャージなし',theme:['#3a2a1a','#ffcf8a'],good:1,pre:1},
+ {n:'Bar 月白',ty:'オーセンティックバー',price:'1杯 1,200円〜・チャージ 500円（口コミで確認済み）',walk:'駅から徒歩4分',charge:'席料 500円（表記あり）',theme:['#1f2a2a','#a8e0d0'],good:1},
+ {n:'Bar Velours',ty:'オーセンティックバー',price:'1杯 1,400円〜（メニューに明記）',walk:'駅から徒歩3分',charge:'チャージなし',theme:['#2a1420','#ffb0c8'],good:1}
+];
+var SHOPS_BAD=[
+ {n:'CLUB NEON',ty:'クラブ（大音量DJ）',price:'ボトル制・価格表なし',walk:'駅から徒歩5分',charge:'エントランス料あり',theme:['#1a1430','#c870ff'],why:'大音量で会話にならず、価格も分からない'},
+ {n:'Lounge 時価',ty:'会員制ラウンジ',price:'時価（メニューに価格なし）',walk:'駅から徒歩3分',charge:'不明',theme:['#2a2010','#ffd070'],why:'価格が分からない店は、会計で慌てる原因に'},
+ {n:'Bar 星屑',ty:'オーセンティックバー',price:'1杯 1,300円〜（明記）',walk:'駅からタクシーで20分',charge:'チャージなし',theme:['#101a2a','#8ab8ff'],why:'駅から遠いと、相手が安心して帰れない'},
+ {n:'酒場 いつもの',ty:'大衆居酒屋チェーン',price:'安い（明記）',walk:'駅前',charge:'お通し代',theme:['#2a1a10','#ff9a50'],why:'にぎやかすぎて、バーデートの雰囲気ではない'}
+];
+function stepShop(){
+  G.scene='street';setStep(1,'STEP 2','店選び','右にスワイプ＝候補に入れる、左＝見送る。');
+  var cards=K.shuf(K.shuf(SHOPS_GOOD).slice(0,2).concat(K.shuf(SHOPS_BAD).slice(0,3)));G.kept=[];G.shopScore=0;G.shopMiss=[];
+  var d=$('deck');d.style.display='';d.innerHTML='';
+  cards.slice().reverse().forEach(function(c,i){var e=document.createElement('div');e.className='bcard';e.innerHTML='<canvas width="640" height="368"></canvas><div class="bi"><b>'+esc(c.n)+'</b><span class="ty">'+esc(c.ty)+(c.pre?'　★下見済み':'')+'</span><ul><li><span>価格</span>'+esc(c.price)+'</li><li><span>アクセス</span>'+esc(c.walk)+'</li><li><span>席料</span>'+esc(c.charge)+'</li></ul></div><div class="stamp y">候補</div><div class="stamp n">見送り</div>';
+    d.appendChild(e);drawShop(e.querySelector('canvas'),c);e._c=c;});
+  panel('<div class="swbtns"><button class="n" id="swN">✕</button><button class="y" id="swY">♥</button></div><div class="swhelp">カードを左右にスワイプ（ボタンでもOK）</div>');
+  $('swN').onclick=function(){swipeTop(-1);};$('swY').onclick=function(){swipeTop(1);};
+  bindSwipe();
+}
+function topCard(){var d=$('deck');return d.lastElementChild;}
+function bindSwipe(){
+  var e=topCard();if(!e){shopDone();return;}
+  var sx=0,dx=0,id=null;
+  e.onpointerdown=function(ev){id=ev.pointerId;sx=ev.clientX;dx=0;e.setPointerCapture(id);e.style.transition='none';};
+  e.onpointermove=function(ev){if(ev.pointerId!==id)return;dx=ev.clientX-sx;e.style.transform='translateX('+dx+'px) rotate('+dx*.06+'deg)';e.querySelector('.stamp.y').style.opacity=K.clamp(dx/90,0,1);e.querySelector('.stamp.n').style.opacity=K.clamp(-dx/90,0,1);};
+  e.onpointerup=e.onpointercancel=function(ev){if(ev.pointerId!==id)return;id=null;if(Math.abs(dx)>90)swipeTop(dx>0?1:-1);else{e.style.transition='transform .25s';e.style.transform='';e.querySelectorAll('.stamp').forEach(function(s){s.style.opacity=0;});}};
+}
+function swipeTop(dir){
+  var e=topCard();if(!e||e._gone)return;e._gone=1;var c=e._c;
+  e.style.transition='transform .35s ease-in,opacity .35s';e.style.transform='translateX('+dir*480+'px) rotate('+dir*25+'deg)';e.style.opacity='0';
+  var ok=(dir>0)===!!c.good;if(dir>0)G.kept.push(c);
+  if(ok){S.good();G.shopScore++;K.toast(c.good?'◎ '+esc(c.ty)+'・価格が分かる・駅近。初めてでも安心':'◎ 見送って正解：'+esc(c.why),1800);}
+  else{S.bad();G.shopMiss.push(c.good?'良い店（'+c.n+'）を見送った':c.why);K.toast(c.good?'✗ 実は条件のそろった良い店だった':'✗ '+esc(c.why),2200);}
+  setTimeout(function(){e.remove();bindSwipe();},350);
+}
+function shopDone(){
+  $('deck').style.display='none';hidePanel();
+  var goodKept=G.kept.filter(function(c){return c.good;}),pick=goodKept.filter(function(c){return c.pre;})[0]||goodKept[0]||G.kept[0];
+  var v=(G.shopScore-3)*4;
+  if(!pick){pick={n:'酒場 いつもの',ty:'大衆居酒屋チェーン',theme:['#2a1a10','#ff9a50']};v-=8;}
+  else if(!pick.good)v-=8;
+  G.shop=pick;
+  hearts(v,pick.good?'店選び：'+pick.n+'（'+pick.ty+'）'+(G.shopMiss.length?'。'+G.shopMiss[0]:''):'店選びで失敗：'+(pick.why||'候補が残らなかった'),!!pick.good);
+  K.modal('今夜の店','<p style="text-align:center;font-size:20px;font-family:var(--serif);color:var(--acc)">'+esc(pick.n)+'</p><p style="text-align:center;color:var(--dim);font-size:13px">'+esc(pick.ty)+'</p><p>見極め '+G.shopScore+'/5 枚'+(pick.pre?'<br>★下見済みの店なので、店の雰囲気もトイレの場所も分かっている。':'')+'</p>',[{t:'店に入る',cls:'main',fn:stepSeat}]);
+}
+/* ===== 2. seat ===== */
+function stepSeat(){
+  G.scene='bar';G.showP=0;setStep(2,'STEP 3','席を選ぶ','初めてのバーデート。どちらに座る？');
+  G.seatPick=1;panel('<div class="say"><small>バーテンダー</small>いらっしゃいませ。カウンターとテーブル、どちらになさいますか？</div><div class="choice"><button id="sC">🪑 カウンター（横並び）</button><button id="sT">🛋️ テーブル（向かい合わせ）</button></div>');
+  $('sC').onclick=function(){seat('counter');};$('sT').onclick=function(){seat('table');};
+}
+function seat(k){
+  if(!G.seatPick)return;G.seatPick=0;S.click();hidePanel();G.seat=k;G.showP=1;
+  feedback(k==='counter'?{v:8,fb:'横並びは視線がぶつからず緊張しにくい。バーテンダーの手元も会話のきっかけに'}:{v:2,fb:'テーブルも悪くない。ただ初めてなら、横並びのカウンターの方が緊張しにくい'},stepOrder);
+}
+/* ===== 3. order ===== */
+var REQ=[
+ {t:'さっぱりした柑橘系で、あまり強くないのがいいな',taste:1,str:1,drink:'ジントニック（軽め）',col:'#d8f0d0'},
+ {t:'ジンジャーの香りで、甘めのが好き。強さはふつうで',taste:0,str:2,drink:'モスコミュール',col:'#f0d890'},
+ {t:'ごめん、今日はお酒は控えたくて…',taste:-1,str:0,drink:'ノンアルコールカクテル（モクテル）',col:'#ffb0a0'},
+ {t:'食後だから、甘すぎない軽いのがいいかな。少し苦めでも平気',taste:2,str:1,drink:'ハイボール（薄め）',col:'#e8c25a'}
+];
+function stepOrder(){
+  var r=K.pick(REQ);G.req=r;G.scene='bar';setStep(3,'STEP 4','注文','お酒に詳しくなくても大丈夫。伝えるのは「味の方向」と「強さ」だけ。');
+  var e=panel('<div class="say"><small>'+esc(G.p.n)+'</small>'+esc(r.t)+'</div><div class="ord"><p>味の方向</p><div class="tastes" id="tastes"><button data-t="0"><i>🍯</i>甘い</button><button data-t="1"><i>🍋</i>さっぱり</button><button data-t="2"><i>🌿</i>苦め</button></div><p>強さ　<span id="strN" style="color:var(--ink)"></span></p><div class="str" id="str"><div class="track"></div><div class="knob" id="knob"></div></div><div class="strl"><span>ノンアル</span><span>弱め</span><span>ふつう</span><span>強め</span></div><button class="btn main" id="bOrder">バーテンダーに伝える</button></div>');
+  G.oT=null;G.oS=2;
+  [].forEach.call(e.querySelectorAll('#tastes button'),function(b){b.onclick=function(){S.click();G.oT=+b.dataset.t;[].forEach.call(e.querySelectorAll('#tastes button'),function(x){x.classList.toggle('on',x===b);});};});
+  var str=$('str');function setS(v){G.oS=v;$('knob').style.left=(14+(str.clientWidth-28)*v/3)+'px';$('strN').textContent=['ノンアル','弱め','ふつう','強め'][v];}
+  function fromX(x){var r=str.getBoundingClientRect();return Math.round(K.clamp((x-r.left-14)/(r.width-28),0,1)*3);}
+  var drag=false;str.onpointerdown=function(ev){drag=true;str.setPointerCapture(ev.pointerId);var v=fromX(ev.clientX);if(v!==G.oS)S.click();setS(v);};
+  str.onpointermove=function(ev){if(!drag)return;var v=fromX(ev.clientX);if(v!==G.oS){S.click();setS(v);}};str.onpointerup=function(){drag=false;};
+  setTimeout(function(){setS(2);},30);
+  $('bOrder').onclick=function(){
+    if(G.oT==null&&G.oS>0){K.toast('味の方向を選んでね');return;}
+    hidePanel();var r=G.req,v=0,fb;
+    var tOk=r.taste<0||G.oT===r.taste,sOk=G.oS===r.str;
+    if(r.str===0){if(G.oS===0){v=12;fb='お酒を控えたい相手にモクテルを。最近は多くのバーで用意している';}else{v=-14;fb='お酒を控えたい相手に、お酒をすすめてしまった。飲めない人に無理をさせない';}}
+    else if(tOk&&sOk){v=12;fb='好みにぴったり。「'+r.drink+'」が出てきた';}
+    else if(tOk||sOk){v=3;fb='おしい。'+(tOk?'強さ':'味の方向')+'が少し違った';}
+    else{v=-6;fb='好みと違う一杯になってしまった';}
+    if(G.oS===3&&r.str!==3){v-=4;fb+='。強いお酒をすすめすぎない';}
+    G.drink=r;G.glassCol=r.col;pour(function(){feedback({v:v,fb:fb},stepTalk);});
+  };
+}
+function pour(cb){S.pour();G.glass=0;var t0=performance.now();(function f(now){G.glass=Math.min(1,(now-t0)/900);if(G.glass<1)requestAnimationFrame(f);else{S.clink();cb();}})(t0);}
+/* ===== 4. talk ===== */
+var TOP_G=['🥃 グラスの色がきれい','🎷 この曲、なんだろう','🍾 あのボトル、何のお酒？','🧊 氷がまんまる','🔪 バーテンダーの手さばき','🕯️ 照明の雰囲気がいい'];
+var TOP_B=['💼 年収いくら？','💔 元恋人の話','🍸 もっと強いの飲もうよ','📱 スマホをチェック','📢 大声で仕事の自慢'];
+function stepTalk(){
+  G.scene='bar';setStep(4,'STEP 5','会話','ボタンを押している間だけ話せる。声は緑のゾーンに。相手が話している間は、離して聞こう。');
+  panel('<div class="tbars"><div>たのしさ<div class="bar"><i id="tFun" style="background:#ff9fb0;width:0"></i></div></div><div>残り時間<div class="bar"><i id="tTime" style="background:var(--acc);width:100%"></i></div></div></div><div class="talkui"><div class="vol" id="vol"><div class="z"></div><div class="r"></div><span style="left:31%">隣にだけ届く声</span><span style="left:80%">大きすぎ</span><div class="nd" id="nd" style="left:0"></div></div><button id="bTalk">押して<br>話す</button></div>');
+  var T={t:0,len:FAST?8:38,vol:0,hold:0,fun:0,ptalk:0,pnext:3,loud:0,interrupt:0,topicT:1.5,ev1:0,ev2:0,good:0,bad:0,green:0};G.talk=T;
+  var b=$('bTalk');
+  function down(e){e.preventDefault();T.hold=1;b.classList.add('hold');}function up(){T.hold=0;b.classList.remove('hold');}
+  b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
+  addEventListener('keydown',G.kd=function(e){if(e.code==='Space'){T.hold=1;b.classList.add('hold');}});addEventListener('keyup',G.ku=function(e){if(e.code==='Space')up();});
+  G.talking=1;
+}
+function tickTalk(dt){
+  var T=G.talk;if(!T||!G.talking||G.pause)return;
+  T.t+=dt;
+  /* partner talk phases */
+  if(T.ptalk>0){T.ptalk-=dt;if(T.ptalk<=0){$('pbub').classList.remove('on');T.pnext=2.5+Math.random()*3;}}
+  else{T.pnext-=dt;if(T.pnext<=0){T.ptalk=1.8+Math.random()*1.2;var pb=$('pbub');pb.innerHTML='<b>'+esc(G.p.n)+'</b>　'+esc(K.pick(['この前ね、仕事でちょっと面白いことがあって…','ここ、雰囲気いいね。','子どものころ、こういうお店に憧れてたんだ','実は最近、映画にはまってて…','この一杯、すごくおいしい']));pb.classList.add('on');S.tone(330,.08,'sine',.03);}}
+  /* volume */
+  if(T.hold){T.vol+=dt*(0.42+Math.sin(T.t*7)*.25);}else{T.vol-=dt*.9;}
+  T.vol=K.clamp(T.vol,0,1);$('nd').style.left=(T.vol*100)+'%';
+  if(T.hold){
+    if(T.ptalk>0){T.interrupt+=dt;T.fun-=dt*8;if(!T.iw||T.t-T.iw>2){T.iw=T.t;K.toast('相手の話をさえぎっている…離して聞こう',1400);S.bad();}}
+    else if(T.vol>.78){T.loud+=dt;T.fun-=dt*6;if(!T.lw||T.t-T.lw>2.2){T.lw=T.t;K.toast('声が大きすぎる。ほかのお客さんの視線が…',1400);S.tone(160,.15,'square',.04);}}
+    else if(T.vol>=.3&&T.vol<=.65){T.fun+=dt*9;T.green+=dt;}
+    else T.fun+=dt*2;
+  }else if(T.ptalk>0){T.fun+=dt*4;}
+  T.fun=K.clamp(T.fun,0,100);$('tFun').style.width=T.fun+'%';$('tTime').style.width=Math.max(0,1-T.t/T.len)*100+'%';
+  /* topics */
+  T.topicT-=dt;if(T.topicT<=0){T.topicT=2.6+Math.random()*1.6;spawnTopic();}
+  /* events */
+  if(!T.ev1&&T.t>T.len*.33){T.ev1=1;event1();}
+  if(!T.ev2&&T.t>T.len*.66){T.ev2=1;event2();}
+  if(T.t>=T.len)finishTalk();
+}
+function spawnTopic(){
+  var good=Math.random()<.62,txt=good?K.pick(TOP_G):K.pick(TOP_B),e=document.createElement('div');e.className='topic'+(good?'':' bad');e.textContent=txt;
+  var x=12+Math.random()*60,y=22+Math.random()*30;e.style.left=x+'%';e.style.top=y+'%';$('game').appendChild(e);
+  var dead=0;function kill(){if(dead)return;dead=1;e.classList.add('out');setTimeout(function(){e.remove();},300);}
+  e.onclick=function(){if(dead||G.pause)return;var T=G.talk;if(good){S.good();T.fun=Math.min(100,T.fun+9);T.good++;K.popAt(e,'+たのしさ','#ff9fb0');}else{S.bad();T.fun=Math.max(0,T.fun-12);T.bad++;K.toast('✗ '+(txt.indexOf('年収')>=0?'初デートで詮索はNG':txt.indexOf('元恋人')>=0?'元恋人の話は今夜はやめておこう':txt.indexOf('強い')>=0?'お酒をすすめすぎない':txt.indexOf('スマホ')>=0?'目の前の相手に集中':'声のボリュームは隣の相手にだけ届くくらいに'),1800);}kill();};
+  setTimeout(kill,3600);
+}
+function event1(){
+  G.pause=1;S.pop();var T=G.talk;T.hold=0;$('bTalk').classList.remove('hold');
+  K.modal('🍸 相手のグラスが空になった','<p>'+esc(G.p.n)+'さんのグラスが空いている。どうする？</p>',K.shuf([
+    {t:'「次はどうする？ お水も一緒に頼もうか」',fn:function(){hearts(8,'おかわりは相手に選んでもらい、チェイサーも。自分の限界を知り、無理をさせない',true);K.toast('◎ 相手のペースを尊重できた');S.good();G.pause=0;}},
+    {t:'「同じのをもう一杯。次は強めでいこう！」',fn:function(){hearts(-10,'お酒をすすめすぎた。相手のペースを尊重しよう',false);K.toast('✗ お酒をすすめすぎない');S.bad();G.pause=0;}},
+    {t:'（気づかないふりをして話し続ける）',fn:function(){hearts(-3,'相手のグラスに気づけなかった',false);K.toast('△ さりげない気配りが大事');G.pause=0;}}
+  ]));
+}
+function event2(){
+  G.pause=1;S.pop();var T=G.talk;T.hold=0;$('bTalk').classList.remove('hold');
+  K.modal('🚻 お手洗いから戻ると','<p>自分のグラスが、カウンターに置いたままになっていた。少し残っている。</p>',K.shuf([
+    {t:'新しいものを頼む（残りには口をつけない）',fn:function(){hearts(6,'席を離れたあとのグラスには口をつけない。安全の基本',true);K.toast('◎ 安全に楽しむための基本');S.good();G.pause=0;}},
+    {t:'もったいないので、そのまま飲む',fn:function(){hearts(-8,'席を離れたあとのグラスには口をつけない',false);K.toast('✗ 目を離したグラスは飲まないのが鉄則');S.bad();G.pause=0;}}
+  ]));
+}
+function endTalk(){G&&(G.talking=0);document.querySelectorAll('.topic').forEach(function(e){e.remove();});$('pbub').classList.remove('on');if(G&&G.kd){removeEventListener('keydown',G.kd);removeEventListener('keyup',G.ku);}}
+function finishTalk(){
+  var T=G.talk;endTalk();hidePanel();
+  var v=Math.round((T.fun-50)/3);var fb='会話のたのしさ '+Math.round(T.fun)+'%';
+  if(T.loud>1.5)fb+='。声が大きくなりがちだった';if(T.interrupt>1.5)fb+='。相手の話をさえぎることがあった';if(T.good>=3)fb+='。目の前のものから話題を広げられた';
+  feedback({v:v,fb:fb},stepLeave);
+}
+/* ===== 5. leave ===== */
+function stepLeave(){
+  setStep(5,'STEP 6','帰り際','1〜2杯、1時間半くらいがちょうどいい。「もう少し話したかった」で切り上げよう。');
+  panel('<div class="arc"><canvas id="arc" width="600" height="300"></canvas></div><button class="btn main" id="bLeave" style="width:100%">「そろそろ出ようか」</button>');
+  var L={t:0,a:0,dir:1,on:1};G.leave=L;
+  $('bLeave').onclick=function(){if(!L.on)return;L.on=0;S.click();
+    var d=Math.abs(L.a-.62),v,fb;
+    if(d<.07){v=12;fb='ちょうど「もう少し話したかった」ところで切り上げた。次につながる';}
+    else if(L.a<.62){v=d>.3?-6:2;fb=d>.3?'早すぎた。まだ1杯目の途中だった':'少し早めだったけど、悪くない';}
+    else{v=d>.25?-10:-2;fb=d>.25?'長居しすぎて、相手が疲れてしまった':'少し長かったかも';}
+    setTimeout(function(){feedback({v:v,fb:fb},stepPay);},300);};
+}
+function tickLeave(dt){
+  var L=G.leave;if(!L||!L.on||G.step!==5)return;
+  L.t+=dt;L.a+=dt*L.dir*(.45+L.t*.04);if(L.a>1){L.a=1;L.dir=-1;}if(L.a<0){L.a=0;L.dir=1;}
+  var cv=$('arc');if(!cv)return;var c=cv.getContext('2d'),W=600,H=300;c.clearRect(0,0,W,H);
+  var cx=W/2,cy=H-20,r=240;
+  function ang(v){return Math.PI+v*Math.PI;}
+  c.lineWidth=26;c.lineCap='round';c.strokeStyle='rgba(255,255,255,.08)';c.beginPath();c.arc(cx,cy,r,Math.PI,0);c.stroke();
+  var g=c.createLinearGradient(cx-r,0,cx+r,0);g.addColorStop(0,'#6a7a9a');g.addColorStop(.62,'#ffcf6a');g.addColorStop(1,'#c43b45');c.strokeStyle=g;c.globalAlpha=.6;c.beginPath();c.arc(cx,cy,r,Math.PI,0);c.stroke();c.globalAlpha=1;
+  c.strokeStyle='#ffe2a0';c.lineWidth=30;c.beginPath();c.arc(cx,cy,r,ang(.55),ang(.69));c.stroke();
+  c.fillStyle='#f3e9d6';c.font='bold 22px sans-serif';c.textAlign='center';c.fillText('もう少し話したかった',cx+Math.cos(ang(.62))*(r-60),cy+Math.sin(ang(.62))*(r-60));
+  c.fillStyle='rgba(255,255,255,.5)';c.font='18px sans-serif';c.fillText('早すぎ',cx-r+40,cy-30);c.fillText('長居しすぎ',cx+r-60,cy-30);
+  var a=ang(L.a);c.strokeStyle='#fff';c.lineWidth=6;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*(r+10),cy+Math.sin(a)*(r+10));c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+}
+function stepPay(){
+  hidePanel();G.leave=null;
+  choice('<small>お会計</small>どう済ませる？',K.shuf([
+    {t:'相手が席を外したタイミングで、静かに済ませておく',v:8,fb:'会計は相手が席を外したときに静かに。スマートな印象が残る'},
+    {t:'席で金額を読み上げて、1円単位で割り勘を計算する',v:-4,fb:'お店の雰囲気の中では、静かに済ませる方がスマート'},
+    {t:'相手が払うのを待つ',v:-6,fb:'誘った側が気配りを見せたいところ'}
+  ]),function(o){feedback(o,stepSend);});
+}
+function stepSend(){
+  G.scene='street';G.showP=1;
+  choice('<small>店を出て</small>夜風が気持ちいい。',K.shuf([
+    {t:'駅の改札まで見送る',v:6,fb:'相手が駅や車に乗るところまで見送る。安心して帰れる'},
+    {t:'「じゃあここで」と店の前で解散',v:-2,fb:'駅まで見送ると、安心感が残る'},
+    {t:'「もう一軒行こうよ」と引き止める',v:-10,fb:'「もう少し話したかった」で終えるのが次につながる'}
+  ]),function(o){feedback(o,stepMsg);});
+}
+function stepMsg(){
+  G.scene='night';G.showP=0;
+  choice('<small>帰宅後</small>スマホを手に取る。',K.shuf([
+    {t:'「今日はありがとう。楽しかったです」とひと言送る',v:8,fb:'帰宅後のひと言で、今夜がいい思い出として締まる'},
+    {t:'「次いつ会える？明日は？あさっては？」と送る',v:-8,fb:'急ぎすぎ。相手のペースを尊重しよう'},
+    {t:'何も送らずに寝る',v:-3,fb:'ひと言あるだけで印象が変わる'}
+  ]),function(o){feedback(o,finish);});
+}
+/* ================= result ================= */
+function finish(){
+  $('toast').classList.remove('on');var h=Math.round(G.heart);var r=h>=90?'S':h>=75?'A':h>=60?'B':h>=45?'C':'D';G.rank=r;G.heart=h;
+  $('rRank').textContent=r;$('rTitle').textContent={S:'次の約束は、もう決まった',A:'また会いたい人',B:'楽しい夜だった',C:'ちょっとぎこちない夜',D:'今夜はほろ苦い'}[r];
+  $('rScore').textContent=h+'%';$('rLine').textContent='また会いたい度（'+esc(G.p.n)+'さん）';
+  $('rList').innerHTML=G.log.map(function(l){return'<li class="'+(l.g?'ok':'ng')+'"><b>'+(l.g?'✓':'✗')+'</b><div>'+esc(l.s)+'<small>'+esc(l.t)+'</small></div></li>';}).join('');
+  save.plays++;if(h>save.best)save.best=h;save.save();K.ev('game_end',{game:'onemoreglass',score:h,rank:r});
+  (h>=60?S.win:S.lose)();show('sRes');K.refreshAd();
+}
+
+/* ================= scene ================= */
+var sc=$('scene'),sx=sc.getContext('2d'),W=0,H=0,D=1,tt=0,PIMG=null;
+function rs(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;sc.width=W*D;sc.height=H*D;}addEventListener('resize',rs);rs();
+function partnerImg(){var c=document.createElement('canvas');c.width=360;c.height=450;K.por(c,G.look,{nobg:1});
+  var x=c.getContext('2d');x.globalCompositeOperation='source-atop';var g=x.createLinearGradient(0,0,360,0);g.addColorStop(0,'rgba(255,190,110,.18)');g.addColorStop(.5,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=g;x.fillRect(0,0,360,450);PIMG=c;}
+var BOT=[];for(var i=0;i<60;i++)BOT.push({x:Math.random(),row:i%3,h:.5+Math.random()*.5,c:K.pick(['#7a3b1a','#2a5a3a','#9a7a2a','#5a2a4a','#2a3a6a','#b06a2a','#d8c8a0']),w:.6+Math.random()*.6});
+function drawBar(c,W,H,t,opt){
+  opt=opt||{};
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1c120a');g.addColorStop(.6,'#120b06');g.addColorStop(1,'#070403');c.fillStyle=g;c.fillRect(0,0,W,H);
+  /* back bar shelves */
+  var sh=H*.12,top=H*.12;
+  for(var r=0;r<3;r++){var y=top+r*sh;var lg=c.createLinearGradient(0,y,0,y+sh);lg.addColorStop(0,'rgba(255,190,110,.10)');lg.addColorStop(1,'rgba(255,190,110,.02)');c.fillStyle=lg;c.fillRect(0,y,W,sh);
+    c.fillStyle='rgba(255,210,150,.35)';c.fillRect(0,y+sh-3,W,2);}
+  BOT.forEach(function(b){var y=top+b.row*sh+sh-3,bh=sh*.78*b.h,bw=Math.max(8,W*.022*b.w),x=b.x*W;
+    var bg=c.createLinearGradient(x,0,x+bw,0);bg.addColorStop(0,K.rgba(b.c,.55));bg.addColorStop(.4,K.rgba(b.c,.95));bg.addColorStop(1,K.rgba(b.c,.4));c.fillStyle=bg;
+    c.beginPath();c.moveTo(x,y);c.lineTo(x,y-bh*.6);c.quadraticCurveTo(x,y-bh*.75,x+bw*.35,y-bh*.8);c.lineTo(x+bw*.35,y-bh);c.lineTo(x+bw*.65,y-bh);c.lineTo(x+bw*.65,y-bh*.8);c.quadraticCurveTo(x+bw,y-bh*.75,x+bw,y-bh*.6);c.lineTo(x+bw,y);c.fill();
+    c.fillStyle='rgba(255,240,210,.35)';c.fillRect(x+bw*.18,y-bh*.55,1.5,bh*.45);});
+  /* pendant lights */
+  for(i=0;i<3;i++){var lx=W*(.2+i*.3),ly=H*.06;c.strokeStyle='rgba(255,255,255,.15)';c.beginPath();c.moveTo(lx,0);c.lineTo(lx,ly);c.stroke();
+    var pg=c.createRadialGradient(lx,ly+6,0,lx,ly+6,H*.5);pg.addColorStop(0,'rgba(255,200,120,'+(.28+.03*Math.sin(t*1.3+i))+')');pg.addColorStop(1,'rgba(255,170,90,0)');c.fillStyle=pg;c.fillRect(0,0,W,H);
+    c.fillStyle='#ffd99a';c.beginPath();c.ellipse(lx,ly+6,10,5,0,0,7);c.fill();}
+  /* partner */
+  if(opt.p&&PIMG){var cyy=H*.64,ph=Math.min(H*.44,W*1.1),pw=ph*.8,px=opt.seat==='table'?W*.5-pw/2:W*.64-pw/2,py=cyy-ph*.93;c.save();c.globalAlpha=.97;c.drawImage(PIMG,px,py,pw,ph);c.restore();}
+  /* counter */
+  var cy=H*.64;var cg=c.createLinearGradient(0,cy,0,H);cg.addColorStop(0,'#5a3418');cg.addColorStop(.06,'#3a200e');cg.addColorStop(1,'#140a04');c.fillStyle=cg;c.fillRect(0,cy,W,H-cy);
+  c.fillStyle='rgba(255,210,150,.45)';c.fillRect(0,cy,W,2);
+  var rf=c.createLinearGradient(0,cy,0,cy+60);rf.addColorStop(0,'rgba(255,200,120,.12)');rf.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rf;c.fillRect(0,cy,W,60);
+  /* glasses */
+  if(opt.glass!=null){drawGlass(c,W*.36,cy+10,Math.min(W,H)*.16,opt.glass,opt.col||'#e8c25a');if(opt.p)drawGlass(c,W*.8,cy+10,Math.min(W,H)*.14,opt.glass>0?.7:0,'#e0d0b0');}
+  var vg=c.createRadialGradient(W/2,H*.45,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.75)');c.fillStyle=vg;c.fillRect(0,0,W,H);
+}
+function drawGlass(c,x,y,s,fill,col){
+  c.save();c.translate(x,y);
+  c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(0,s*.02,s*.22,s*.04,0,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;
+  c.beginPath();c.moveTo(-s*.22,-s*.02);c.lineTo(s*.22,-s*.02);c.stroke();
+  c.beginPath();c.moveTo(0,-s*.02);c.lineTo(0,-s*.4);c.stroke();
+  /* bowl */
+  c.beginPath();c.moveTo(-s*.32,-s*.95);c.lineTo(0,-s*.42);c.lineTo(s*.32,-s*.95);c.stroke();
+  if(fill>0){var lv=-s*.42-(s*.5)*fill,half=(lv+s*.42)/(-s*.53)*s*.32;c.fillStyle=K.rgba(col,.85);c.beginPath();c.moveTo(0,-s*.42);c.lineTo(-Math.abs(half),lv);c.lineTo(Math.abs(half),lv);c.closePath();c.fill();
+    c.fillStyle='rgba(255,255,255,.35)';c.fillRect(-Math.abs(half)*.6,lv,Math.abs(half)*.25,3);}
+  c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.moveTo(-s*.2,-s*.85);c.lineTo(-s*.06,-s*.55);c.stroke();
+  c.restore();
+}
+function drawStreet(c,W,H,t){
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c0f1c');g.addColorStop(1,'#050508');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.globalCompositeOperation='lighter';
+  for(var i=0;i<26;i++){var x=(i*137%100)/100*W,y=H*.2+(i*61%50)/100*H,r=14+(i*17%40),cc=['#ff9a50','#ffcf8a','#e86a8a','#6ab0ff'][i%4];var gg=c.createRadialGradient(x,y,0,x,y,r);gg.addColorStop(0,K.rgba(cc,.22+.05*Math.sin(t+i)));gg.addColorStop(1,K.rgba(cc,0));c.fillStyle=gg;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
+  c.globalCompositeOperation='source-over';
+  c.fillStyle='rgba(255,255,255,.04)';c.fillRect(0,H*.7,W,H*.3);
+  if(G&&G.showP&&PIMG){var ph=H*.5,pw=ph*.8;c.drawImage(PIMG,W*.5-pw/2,H*.72-ph*.86,pw,ph);}
+  var vg=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.7)');c.fillStyle=vg;c.fillRect(0,0,W,H);
+}
+function drawShop(cv,s){var c=cv.getContext('2d'),w=cv.width,h=cv.height;
+  var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,s.theme[0]);g.addColorStop(1,'#050403');c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.globalCompositeOperation='lighter';for(var i=0;i<14;i++){var x=Math.random()*w,y=Math.random()*h*.7,r=10+Math.random()*40,gg=c.createRadialGradient(x,y,0,x,y,r);gg.addColorStop(0,K.rgba(s.theme[1],.3));gg.addColorStop(1,K.rgba(s.theme[1],0));c.fillStyle=gg;c.beginPath();c.arc(x,y,r,0,7);c.fill();}c.globalCompositeOperation='source-over';
+  c.fillStyle='rgba(0,0,0,.4)';c.fillRect(0,h*.62,w,h*.38);c.fillStyle=K.rgba(s.theme[1],.5);c.fillRect(0,h*.62,w,3);
+  c.font='bold 54px Georgia,serif';c.textAlign='center';c.shadowColor=s.theme[1];c.shadowBlur=24;c.fillStyle=s.theme[1];c.fillText(s.n,w/2,h*.45);c.shadowBlur=0;
+}
+K.loop(function(dt){
+  tt+=dt;sx.setTransform(D,0,0,D,0,0);
+  if(!G||!$('game').classList.contains('on'))return;
+  if(G.scene==='bar')drawBar(sx,W,H,tt,{p:G.showP,seat:G.seat,glass:G.step>=3?G.glass:null,col:G.glassCol});
+  else drawStreet(sx,W,H,tt);
+  tickTalk(dt);tickLeave(dt);
+});
+var bgd=K.bokeh($('bg'),['#e8a354','#ffcf8a','#e86a8a'],{n:20,top:'#1a120a'});
+K.loop(function(dt){if(!$('game').classList.contains('on'))bgd(dt);});
+(function(){var cv=$('art'),c=cv.getContext('2d');BOT.forEach(function(b){});
+  G={showP:1};var save2=PIMG;var look={f:1,skin:K.SKINS[1],hc:'#2a1c14',hair:'lwave',top:'dress',col:'#7a1430',bg:'bar',smile:1,seed:3};G.look=look;partnerImg();
+  drawBar(c,cv.width,cv.height,1,{p:1,seat:'counter',glass:.8,col:'#e8c25a'});
+  c.font='bold 40px Georgia,serif';c.fillStyle='rgba(255,220,160,.9)';c.textAlign='left';c.shadowColor='#ffb060';c.shadowBlur=20;c.fillText('Bar Lantern',40,70);c.shadowBlur=0;
+  G=null;PIMG=null;})();
+titleStat();
+})();
+</script>
+</body>
+</html>
