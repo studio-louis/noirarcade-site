@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://noirarcade.com/sitemap.xml
+Disallow: /sns-media/
