@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /sns-media/
 
 Sitemap: https://noirarcade.com/sitemap.xml
