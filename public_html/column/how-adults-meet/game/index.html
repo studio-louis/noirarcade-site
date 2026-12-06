@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>コンシェルジュ・ノワール｜大人の出会い方を案内する無料ゲーム | NOIR ARCADE</title>
+<meta name="description" content="夜のホテルの出会いコンシェルジュになって、悩みを話すお客さまを、マッチングアプリ・バー・趣味・紹介・街コンのいちばん合う出会い方へ案内する無料ブラウザゲーム。アプリ審査や安全ルールのチェックも。記事「大人の出会い方5つを比べてみた」の実践編。">
+<link rel="canonical" href="https://noirarcade.com/column/how-adults-meet/game/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="コンシェルジュ・ノワール｜大人の出会い方を案内する無料ゲーム">
+<meta property="og:description" content="悩みを聞いて、アプリ・バー・趣味・紹介・街コンへ。大人の出会い方を、案内しながら覚えるブラウザゲーム。">
+<meta property="og:url" content="https://noirarcade.com/column/how-adults-meet/game/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/game-concierge.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/column/how-adults-meet/game/#game","name":"コンシェルジュ・ノワール","url":"https://noirarcade.com/column/how-adults-meet/game/","description":"悩みを話すお客さまを、マッチングアプリ・バー・趣味・紹介・街コンのいちばん合う出会い方へ案内する無料ブラウザゲーム。","image":"https://noirarcade.com/assets/og/game-concierge.jpg","inLanguage":"ja","genre":["アクション","パズル"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 18+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"読みもの","item":"https://noirarcade.com/column/"},{"@type":"ListItem","position":3,"name":"大人の出会い方5つを比較","item":"https://noirarcade.com/column/how-adults-meet/"},{"@type":"ListItem","position":4,"name":"コンシェルジュ・ノワール","item":"https://noirarcade.com/column/how-adults-meet/game/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<style>
+:root{--acc:#d9b36a}
+#game{position:absolute;inset:0;display:none;flex-direction:column;z-index:10;max-width:620px;margin:0 auto}
+#game.on{display:flex}
+.hud{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 4px;font-size:12px;color:var(--dim)}
+.hud .sh{font-family:Georgia,serif;letter-spacing:.14em;color:var(--ink)}
+.hud .stars{color:var(--acc);letter-spacing:2px;font-size:14px}
+.hud .stars i{font-style:normal;opacity:.2}.hud .stars i.on{opacity:1}
+.hud .sp{flex:1}
+.hud .pt{font-family:Georgia,serif;font-size:18px;color:var(--ink)}
+.hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
+.tbar{height:5px;margin:2px 12px 0;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c9894a,var(--acc));transform-origin:left;border-radius:3px}
+.combo{height:20px;text-align:center;font-family:Georgia,serif;color:var(--acc);font-size:14px;letter-spacing:.1em;opacity:0;transition:.2s}
+.combo.on{opacity:1}
+.stage{flex:1;position:relative;z-index:3;display:flex;align-items:center;justify-content:center;min-height:0}
+.queue{position:absolute;right:10px;top:6px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:9px;color:var(--dim);letter-spacing:.1em}
+.queue canvas{width:34px;height:42px;border-radius:9px;opacity:.75;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.card{position:relative;width:min(330px,80vw);background:linear-gradient(180deg,rgba(32,27,24,.96),rgba(18,15,14,.97));border:1px solid rgba(217,179,106,.35);border-radius:20px;padding:12px 14px 14px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 40px rgba(217,179,106,.08);touch-action:none;cursor:grab;will-change:transform;transition:box-shadow .2s}
+.card.drag{z-index:50;opacity:.92;cursor:grabbing;box-shadow:0 26px 60px rgba(0,0,0,.7),0 0 50px rgba(217,179,106,.25);transition:none}
+.card.enter{animation:cin .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes cin{from{opacity:0;transform:translateX(60px) rotate(4deg)}to{opacity:1;transform:none}}
+.card .top{display:flex;gap:12px;align-items:center}
+.card canvas.av{width:72px;height:90px;border-radius:14px;flex-shrink:0;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.card .who{text-align:left}
+.card .who b{font-size:16px;display:block}
+.card .who small{font-size:11px;color:var(--dim)}
+.card .need{margin-top:10px;background:#f1e8d6;color:#2a2018;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.6;text-align:left;position:relative;font-weight:500}
+.card .need:before{content:"";position:absolute;left:26px;top:-7px;border:8px solid transparent;border-top:0;border-bottom-color:#f1e8d6}
+.card .pat{height:4px;margin-top:10px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.card .pat i{display:block;height:100%;background:var(--ok);width:100%;transform-origin:left}
+.card .hint{font-size:10px;color:var(--dim);margin-top:6px;letter-spacing:.06em}
+.card.app{border-color:rgba(120,200,255,.45)}
+.card.app .need{background:#e6eef6}
+.chk{list-style:none;margin-top:4px}
+.chk li{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed rgba(0,0,0,.15)}
+.chk li:last-child{border:0}
+.chk b.y{color:#1f8a4c}.chk b.n{color:#c0392b}
+.swipehint{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:8px}
+.tiles{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 12px calc(env(safe-area-inset-bottom) + 12px)}
+.tile{position:relative;border:1px solid var(--line);border-radius:16px;padding:10px 4px 9px;background:linear-gradient(180deg,rgba(40,34,30,.9),rgba(20,18,17,.92));text-align:center;transition:transform .12s,border-color .15s,background .15s;min-height:74px}
+.tile i{display:block;font-style:normal;font-size:24px;line-height:1.1}
+.tile b{display:block;font-size:12.5px;margin-top:3px;line-height:1.3}
+.tile small{display:block;font-size:10px;color:var(--dim);margin-top:2px}
+.tile.hov{border-color:var(--acc);transform:scale(1.05);background:linear-gradient(180deg,rgba(80,62,36,.95),rgba(30,24,18,.95))}
+.tile.okf{border-color:var(--ok);box-shadow:0 0 20px rgba(95,196,138,.5)}
+.tile.ngf{border-color:var(--red);box-shadow:0 0 20px rgba(224,96,79,.5)}
+.tile.no{background:linear-gradient(180deg,rgba(60,24,24,.9),rgba(24,14,14,.92))}
+.tile[hidden]{display:none}
+.appbtns{display:none;grid-template-columns:1fr 1fr;gap:10px;padding:6px 12px calc(env(safe-area-inset-bottom) + 12px)}
+.appbtns.on{display:grid}
+.appbtns button{border-radius:16px;padding:16px 6px;font-size:15px;font-weight:700;border:1px solid}
+.appbtns .y{border-color:var(--ok);color:#a8f0c6;background:rgba(95,196,138,.12)}
+.appbtns .n{border-color:var(--red);color:#ffb0a6;background:rgba(224,96,79,.12)}
+.banner{position:absolute;left:0;right:0;top:40%;text-align:center;z-index:15;pointer-events:none;font-family:var(--serif);font-size:30px;color:var(--acc);letter-spacing:.2em;text-shadow:0 0 30px rgba(0,0,0,.9);opacity:0}
+.banner.on{animation:ban 1.6s ease forwards}
+@keyframes ban{0%{opacity:0;transform:scale(1.3)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.banner small{display:block;font-size:13px;color:var(--ink);letter-spacing:.1em;margin-top:6px;font-family:var(--sans)}
+@media (max-height:640px){.card .need{font-size:13.5px;padding:8px 10px}.card canvas.av{width:56px;height:70px}.tile{min-height:62px;padding:7px 3px}.tile i{font-size:20px}.tile small{display:none}}
+.quiz{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.quiz button{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font-size:14px;line-height:1.55;background:rgba(255,255,255,.03)}
+.diag{display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+<canvas class="bgc" id="bg"></canvas>
+
+<div id="game">
+  <div class="hud"><span class="sh" id="hShift">SHIFT 1/3</span><span class="stars" id="hStars"><i>★</i><i>★</i><i>★</i></span><span class="sp"></span><span class="pt" id="hPt">0</span><button id="hQuit">中断</button></div>
+  <div class="tbar"><i id="tBar"></i></div>
+  <div class="combo" id="combo"></div>
+  <div class="stage" id="stage"><div class="queue" id="queue"></div><div id="cardWrap"></div></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="appbtns" id="appBtns"><button class="n" id="aNo">✗ おすすめしない</button><button class="y" id="aYes">✓ おすすめできる</button></div>
+  <div class="banner" id="banner"></div>
+</div>
+
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="screen on" id="sTitle">
+  <a class="back" href="/column/how-adults-meet/">‹ 記事に戻る</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">THE MIDNIGHT CONCIERGE</div>
+  <h1>コンシェルジュ<br>・ノワール</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495"></canvas></div>
+  <p class="tagline" style="color:var(--ink)">「出会いがない」のではなく、出会う場所が変わっただけ。<br>悩めるお客さまを、ぴったりの出会い方へ。</p>
+  <div class="row"><button class="btn main" id="bStart">勤務につく</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <p id="tStat" style="font-size:12px"></p>
+  <div class="note18"><span class="rate">18+</span><span>18歳以上の方を対象としたゲームです。18歳未満の方の出会い系サイト・マッチングアプリの利用は法律で禁止されています。登場人物はすべて架空です。</span></div>
+  <p class="fromart">このゲームは記事<a href="/column/how-adults-meet/">「大人の出会い方5つを比べてみた。アプリ・バー・趣味・紹介・街コン」</a>の実践編です。</p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>コンシェルジュ・ノワールの遊び方</h2>
+    <ol><li>夜のホテルのコンシェルジュとして、出会いに悩むお客さまの話を聞きます。</li><li>お客さまのカードを、いちばん合う出会い方（マッチングアプリ・バー・趣味のコミュニティ・友人の紹介・街コン/婚活パーティー）のボタンへドラッグ。タップでも案内できます。</li><li>早く正しく案内するほど高得点。連続で正解するとコンボ。間違えると評判の★が減り、3つなくなると勤務終了です。</li><li>ときどき「アプリ審査」が入ります。本人確認・届出・通報機能・料金の4項目がそろったアプリだけ「おすすめ」に。</li><li>2勤務目からは18歳未満のお客さまも。マッチングアプリは法律で18歳未満は使えません。</li></ol>
+    <p>全3勤務。最後に、あなた自身に合う出会い方の診断もできます。</p>
+    <p>ジャンル：仕分けアクション ／ プレイ時間：約4分 ／ 対象年齢：18+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/column/">ほかの読みものを見る</a> ・ <a href="/">NOIR ARCADEのゲーム一覧</a></p>
+  </details>
+</div>
+
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+   <div class="st"><i>💬</i><div><b>1. 悩みを聞く</b><span>「平日は終電まで仕事」「まず友達から」。<em>ひと言のヒント</em>に注目。</span></div></div>
+   <div class="st"><i>👆</i><div><b>2. 出会い方へドラッグ</b><span>カードを<em>合う出会い方のボタン</em>へ。タップでもOK。早いほど高得点。</span></div></div>
+   <div class="st"><i>📋</i><div><b>3. アプリ審査</b><span>4項目が<em>ぜんぶ✓</em>ならおすすめ、ひとつでも✗ならおすすめしない。左右にスワイプでも。</span></div></div>
+   <div class="st"><i>🚫</i><div><b>4. 18歳未満はお断り</b><span>2勤務目から登場。<em>ご案内できません</em>へ。</span></div></div>
+  </div>
+  <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
+</div>
+
+<div class="screen" id="sRes">
+  <div class="sub" id="rSub">END OF SHIFT</div>
+  <div class="rank" id="rRank">A</div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rScore">0</div>
+  <p id="rLine" style="margin-top:-6px"></p>
+  <ul class="learn" id="rList"></ul>
+  <div class="row"><button class="btn main" id="bDiag">自分に合う出会い方を診断</button></div>
+  <a class="artlink" href="/column/how-adults-meet/"><small>READ</small>5つの出会い方の比較表と、どの方法でも守りたい3つのルール ›</a>
+  <div class="row"><button class="btn" id="bAgain">もう一度</button><button class="btn" id="bShare">結果をシェア</button><button class="btn ghost" id="bHome">タイトルへ</button></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+
+<script src="/assets/cg/kit.js"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,esc=K.esc,S=K.snd;
+var save=K.store('noir_concierge_v1',{best:0,plays:0,snd:1,how:0});
+K.sndButton($('bSnd'),save);
+
+var V={
+ app:{i:'📱',n:'マッチングアプリ',h:'数で選ぶなら',tip:'すき間時間に、年齢・地域・趣味などの条件で探せる。'},
+ bar:{i:'🍸',n:'バー',h:'出会いは“おまけ”',tip:'お店を楽しむついでに。常連になると自然なつながりも。'},
+ hobby:{i:'🎲',n:'趣味のコミュニティ',h:'自然に仲良く',tip:'同じことを楽しむので話題に困らず、人柄も分かる。'},
+ intro:{i:'🤝',n:'友人・知人の紹介',h:'安心感は一番',tip:'共通の知り合いがいる安心感。身元もはっきり。'},
+ party:{i:'🥂',n:'街コン・婚活パーティー',h:'会って話して',tip:'1回で何人とも話せて、写真で分からない雰囲気が分かる。'},
+ no:{i:'🚫',n:'ご案内できません',h:'18歳未満',tip:'出会い系サイト規制法で、18歳未満の利用は禁止。'}
+};
+var ORDER=['app','hobby','intro','party','bar','no'];
+var NEEDS={
+ app:['平日は終電まで仕事。出会いに使える時間は、すき間しかなくて','年齢とか住んでる場所とか、条件で相手を探したいんです','とにかく、たくさんの人と知り合ってみたい','夜勤のシフト制で、イベントの日程に合わせられないんです','通勤電車の中くらいしか、自由な時間がありません'],
+ hobby:['いきなり恋愛より、まずは友達から始めたい','共通の話題がないと、緊張して話せなくなっちゃう','時間をかけて、人柄を知ってから仲良くなりたい','週末はボードゲーム会に出たり、走ったりしてます。そういう場で出会えたら','長く続く関係がいい。急がなくていいんです'],
+ intro:['とにかく安心できる相手がいい。それが一番','身元がはっきりした人じゃないと不安で…','ネットで知らない人と会うのは、ちょっと怖いです','信頼できる友人が多いので、相性を考えてもらえたら','共通の知り合いがいる人のほうが、落ち着いて話せます'],
+ party:['写真じゃ分からないから、会って話して決めたい','一日で何人かと、直接話してみたいんです','短い時間で、たくさんの人と話せる場所はありますか','メッセージのやり取りが苦手。顔を見て話すほうが得意です','雰囲気が合うかどうかは、会ってみないと分からないと思う'],
+ bar:['お酒と会話が好き。出会いは“おまけ”くらいでいいんです','カウンターで、隣の人とふと話が弾む…そういうのが好き','行きつけのお店を作りたい。そこで誰かと知り合えたら','仕事帰りに一杯。店主さんと話すのが楽しみなんです'],
+ no:['高校2年です！マッチングアプリ、使ってみたいんですけど','17歳ですけど、大人っぽいってよく言われます。アプリ教えてください','来年18歳になるので、今のうちに登録しておきたくて']
+};
+var MIX=[
+ {t:'平日は時間がない…。でも、まずは友達から始めたいんです',a:['app','hobby'],why:'アプリで探しながら、趣味の場にも顔を出す。ひとつに絞る必要はない。'},
+ {t:'安心できる人がいい。でも友人の紹介はもう出尽くしちゃって',a:['app','hobby'],why:'本人確認のあるアプリや、人柄が分かる趣味の場が候補に。'},
+ {t:'お酒の席は好き。でも本気で相手を探したいなら、会って話したい',a:['party'],why:'短時間で多くの人と直接話せるのは街コン・婚活パーティー。'}
+];
+var NAMES_F=['ミサキ','ハルカ','サオリ','マユ','チアキ','リエ','カナ','トモミ','ユウコ','アカリ'];
+var NAMES_M=['ケンジ','ショウタ','リョウ','タクヤ','ユウスケ','ヒロ','マサト','カズキ','ジュン','ナオキ'];
+var JOBS=['会社員','看護師','エンジニア','営業','公務員','デザイナー','保育士','薬剤師','美容師','研究職','飲食店勤務','経理'];
+var APPS=['ルミナス','ナイトベル','ソウルリンク','コネクト+','ペアノート','ムーンライト','アフター5','キャンドル'];
+var CHK=['本人確認・年齢確認','「インターネット異性紹介事業」の届出を明記','通報・ブロック・運営の監視','料金体系が分かりやすい'];
+var RULES=[
+ {q:'初めて会うときは？',a:'人の多い場所で、短い時間から',b:'ゆっくり話せる、相手の家で'},
+ {q:'まだ会ったことのない相手から、投資の話が出たら？',a:'そこで止まる。話を進めない',b:'少額なら試してみる'},
+ {q:'デートに誘って断られたら？',a:'相手のペースを尊重して、しつこく誘わない',b:'熱意を見せるため、何度でも誘う'}
+];
+
+/* ================= state ================= */
+var G=null;
+function show(id){K.show(['sTitle','sHow','sRes'],id);$('game').classList.toggle('on',!id);}
+function titleStat(){$('tStat').textContent=save.plays?('ベストスコア '+save.best+'　／　勤務回数 '+save.plays):'';}
+$('bStart').onclick=function(){S.init();S.click();if(!save.how){show('sHow');return;}start();};
+$('bHow').onclick=function(){S.click();show('sHow');};
+$('bHowOk').onclick=function(){S.click();save.how=1;save.save();start();};
+$('bAgain').onclick=function(){S.click();start();};
+$('bHome').onclick=function(){S.click();titleStat();show('sTitle');};
+$('hQuit').onclick=function(){S.click();G.pause=1;K.modal('中断しますか？','<p>この勤務の結果は保存されません。</p>',[{t:'タイトルへ戻る',cls:'red',fn:function(){G=null;titleStat();show('sTitle');}},{t:'続ける',cls:'ghost',fn:function(){G.pause=0;}}]);};
+$('bShare').onclick=function(){K.share('出会いのコンシェルジュゲーム「コンシェルジュ・ノワール」でランク'+G.rank+'（'+G.score+'点）。大人の出会い方、あなたは案内できる？ #NOIRARCADE','https://noirarcade.com/column/how-adults-meet/game/');};
+
+function buildTiles(){
+  var h='';ORDER.forEach(function(k){var v=V[k];h+='<button class="tile'+(k==='no'?' no':'')+'" data-k="'+k+'"'+(k==='no'?' hidden':'')+'><i>'+v.i+'</i><b>'+v.n+'</b><small>'+v.h+'</small></button>';});
+  $('tiles').innerHTML=h;
+  [].forEach.call($('tiles').children,function(t){t.onclick=function(){if(G&&G.cur&&!G.cur.app&&!G.lock)assign(t.dataset.k,t);};});
+}
+buildTiles();
+function start(){
+  G={shift:0,score:0,combo:0,maxCombo:0,stats:{},right:0,wrong:0,timeout:0,appOk:0,appN:0,quiz:0,cur:null,pause:0};
+  ORDER.forEach(function(k){G.stats[k]={ok:0,n:0};});
+  show(null);K.ev('game_start',{game:'concierge'});startShift();
+}
+function startShift(){
+  G.stars=3;G.t=0;G.len=60;G.pat=[9,7.2,6][G.shift];G.count=0;G.lock=0;
+  $('tiles').querySelector('[data-k="no"]').hidden=G.shift===0;
+  G.queue=[];for(var i=0;i<3;i++)G.queue.push(makeClient());
+  updHud();banner('SHIFT '+(G.shift+1),['開店。お客さまをご案内','夜が深まり、客足が増えてきた','最後のラッシュ。混ざった悩みにも注意'][G.shift]);
+  G.pause=1;setTimeout(function(){if(G){G.pause=0;nextClient();}},1300);
+}
+function makeClient(){
+  var f=K.ri(2),c={f:f,name:K.pick(f?NAMES_F:NAMES_M),look:K.look(f,{bg:K.pick(['cafe','room','night','bar'])})};
+  G.count=(G.count||0)+1;
+  if(G.count%6===0){c.app=1;c.appName=K.pick(APPS);var good=Math.random()<.45;c.checks=CHK.map(function(){return 1;});if(!good){var n=1+K.ri(2);K.shuf([0,1,2,3]).slice(0,n).forEach(function(j){c.checks[j]=0;});}c.ok=good;return c;}
+  var r=Math.random();
+  if(G.shift>=1&&r<.11){c.ans=['no'];c.need=K.pick(NEEDS.no);c.age=16+K.ri(2);c.look=K.look(f,{bg:'room'});return c;}
+  if(G.shift>=2&&r<.36){var m=K.pick(MIX);c.ans=m.a;c.need=m.t;c.why=m.why;}
+  else{var k=K.pick(['app','hobby','intro','party','bar','app','hobby','intro','party']);c.ans=[k];c.need=K.pick(NEEDS[k]);}
+  c.age=24+K.ri(22);c.job=K.pick(JOBS);return c;
+}
+function updHud(){$('hShift').textContent='SHIFT '+(G.shift+1)+'/3';$('hPt').textContent=G.score;var st=$('hStars').children;for(var i=0;i<3;i++)st[i].classList.toggle('on',i<G.stars);}
+function banner(t,s){var b=$('banner');b.innerHTML=esc(t)+(s?'<small>'+esc(s)+'</small>':'');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');}
+function drawQueue(){var q=$('queue');q.innerHTML='<span>NEXT</span>';G.queue.slice(0,2).forEach(function(c){var cv=document.createElement('canvas');cv.width=68;cv.height=84;q.appendChild(cv);if(c.app){var x=cv.getContext('2d');x.fillStyle='#1e2a36';x.fillRect(0,0,68,84);x.font='34px sans-serif';x.textAlign='center';x.fillText('📋',34,54);}else K.por(cv,c.look);});}
+
+function nextClient(){
+  if(!G)return;
+  var c=G.queue.shift();G.queue.push(makeClient());G.cur=c;c.left=1;c.pat=c.app?G.pat*1.6:G.pat;c.t=0;
+  var w=$('cardWrap');
+  if(c.app){
+    w.innerHTML='<div class="card app enter" id="card"><div class="top"><div class="who"><b>📋 アプリ審査：「'+esc(c.appName)+'」</b><small>お客さまに紹介してよいアプリ？</small></div></div><div class="need"><ul class="chk">'+CHK.map(function(t,i){return'<li><span>'+t+'</span><b class="'+(c.checks[i]?'y':'n')+'">'+(c.checks[i]?'✓':'✗')+'</b></li>';}).join('')+'</ul></div><div class="pat"><i id="pat"></i></div><div class="swipehint"><span>← おすすめしない</span><span>おすすめできる →</span></div></div>';
+    $('tiles').style.display='none';$('appBtns').classList.add('on');
+  }else{
+    w.innerHTML='<div class="card enter" id="card"><div class="top"><canvas class="av" id="cav" width="144" height="180"></canvas><div class="who"><b>'+esc(c.name)+'さん</b><small>'+(c.ans[0]==='no'?c.age+'歳・高校生':c.age+'歳・'+esc(c.job))+'</small></div></div><div class="need">'+esc(c.need)+'</div><div class="pat"><i id="pat"></i></div><div class="hint">カードを出会い方へドラッグ（タップでもOK）</div></div>';
+    K.por($('cav'),c.look);$('tiles').style.display='';$('appBtns').classList.remove('on');
+  }
+  S.pop();drawQueue();bindDrag($('card'),c);G.lock=0;
+}
+
+/* drag */
+function bindDrag(el,c){
+  var sx=0,sy=0,dx=0,dy=0,id=null,hov=null;
+  el.onpointerdown=function(e){if(G.lock||G.pause)return;id=e.pointerId;sx=e.clientX;sy=e.clientY;dx=dy=0;var rc=el.getBoundingClientRect();el.style.transformOrigin=(e.clientX-rc.left)+'px '+(e.clientY-rc.top)+'px';el.setPointerCapture(id);el.classList.add('drag');el.classList.remove('enter');};
+  el.onpointermove=function(e){if(e.pointerId!==id)return;dx=e.clientX-sx;dy=e.clientY-sy;
+    if(c.app){el.style.transform='translate('+dx+'px,'+dy*.2+'px) rotate('+dx*.05+'deg)';el.style.borderColor=dx>40?'var(--ok)':dx<-40?'var(--red)':'';return;}
+    el.style.transform='translate('+dx+'px,'+dy+'px) scale('+Math.max(.45,1-Math.hypot(dx,dy)/300)+') rotate('+dx*.02+'deg)';
+    var t=tileAt(e.clientX,e.clientY);if(t!==hov){if(hov)hov.classList.remove('hov');hov=t;if(hov){hov.classList.add('hov');S.click();}}};
+  el.onpointerup=el.onpointercancel=function(e){if(e.pointerId!==id)return;id=null;el.classList.remove('drag');
+    if(c.app){if(Math.abs(dx)>80){judgeApp(dx>0);}else{el.style.transform='';el.style.borderColor='';}return;}
+    if(hov){hov.classList.remove('hov');var k=hov.dataset.k,h=hov;hov=null;assign(k,h);}
+    else{el.style.transition='transform .25s';el.style.transform='';setTimeout(function(){el.style.transition='';},260);}};
+}
+function tileAt(x,y){var r=null;[].forEach.call($('tiles').children,function(t){if(t.hidden)return;var b=t.getBoundingClientRect();if(x>=b.left-6&&x<=b.right+6&&y>=b.top-6&&y<=b.bottom+6)r=t;});return r;}
+$('aYes').onclick=function(){if(G&&G.cur&&G.cur.app&&!G.lock)judgeApp(true);};
+$('aNo').onclick=function(){if(G&&G.cur&&G.cur.app&&!G.lock)judgeApp(false);};
+
+function flyOut(el,good){el.style.transition='transform .35s ease-in,opacity .35s';el.style.transform+=' translateY('+(good?-40:40)+'px) scale(.5)';el.style.opacity='0';}
+function gain(base,el){var mult=1+Math.min(1,G.combo*.1),sp=Math.round(Math.max(0,G.cur.pat-G.cur.t)/G.cur.pat*60);var v=Math.round((base+sp)*mult);G.score+=v;K.popAt(el,'+'+v,'#d9b36a');return v;}
+function comboShow(){var c=$('combo');if(G.combo>=2){c.textContent=G.combo+' COMBO';c.classList.add('on');}else c.classList.remove('on');}
+function assign(k,tile){
+  var c=G.cur;if(!c||G.lock)return;G.lock=1;
+  var ok=c.ans.indexOf(k)>=0,el=$('card');
+  c.ans.forEach(function(a){G.stats[a].n++;if(ok)G.stats[a].ok++;});
+  if(ok){S.good();G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);G.right++;gain(100,tile);tile.classList.add('okf');
+    if(c.ans.length>1)K.toast('◎ '+esc(c.why),2400);else if(k==='no')K.toast('◎ 18歳未満はマッチングアプリを使えません（出会い系サイト規制法）',2600);}
+  else{S.bad();G.combo=0;G.wrong++;G.stars--;tile.classList.add('ngf');K.shake($('stage'));
+    var right=c.ans.map(function(a){return V[a].n;}).join('か');K.toast('✗ この人には<b>'+right+'</b>。<br>'+esc(c.why||V[c.ans[0]].tip),3000);}
+  comboShow();updHud();flyOut(el,ok);
+  setTimeout(function(){tile.classList.remove('okf','ngf');},500);
+  afterJudge(ok?380:900);
+}
+function judgeApp(yes){
+  var c=G.cur;if(G.lock)return;G.lock=1;var el=$('card'),ok=yes===c.ok;G.appN++;
+  el.style.transition='transform .35s,opacity .35s';el.style.transform='translateX('+(yes?400:-400)+'px) rotate('+(yes?20:-20)+'deg)';el.style.opacity='0';
+  if(ok){S.good();G.combo++;G.appOk++;gain(150,$(yes?'aYes':'aNo'));K.toast(c.ok?'◎ 4項目がそろった、安心して紹介できるアプリ':'◎ 正解。'+CHK[c.checks.indexOf(0)]+'がないアプリは避ける',2400);}
+  else{S.bad();G.combo=0;G.stars--;K.toast(c.ok?'✗ 4項目そろっていた。おすすめしてよかった':'✗ 「'+CHK[c.checks.indexOf(0)]+'」が✗。ひとつでも欠けたら避ける',3000);K.shake($('stage'));}
+  comboShow();updHud();afterJudge(ok?400:900);
+}
+function afterJudge(ms){
+  G.cur=null;
+  setTimeout(function(){if(!G)return;if(G.stars<=0){endGame(true);return;}if(G.t>=G.len){endShift();return;}nextClient();},ms);
+}
+function timeoutClient(){
+  var c=G.cur;G.lock=1;S.bad();G.combo=0;G.timeout++;G.score=Math.max(0,G.score-30);comboShow();updHud();
+  K.toast(c.app?'審査が間に合わなかった':'お待たせしすぎて、'+esc(c.name)+'さんは帰ってしまった…',2000);
+  var el=$('card');el.style.transition='opacity .4s,transform .4s';el.style.opacity='0';el.style.transform='translateY(30px)';afterJudge(600);
+}
+function endShift(){
+  G.pause=1;G.cur=null;$('cardWrap').innerHTML='';
+  var r=RULES[G.shift],opts=K.shuf([{t:r.a,ok:1},{t:r.b,ok:0}]);
+  banner('SHIFT CLEAR');
+  setTimeout(function(){
+    K.modal('休憩中のおさらい','<p style="text-align:center;color:var(--dim);font-size:12px">どの方法でも守りたい3つのルール（'+(G.shift+1)+'/3）</p><p style="text-align:center;font-size:16px;margin:8px 0">'+esc(r.q)+'</p>',
+      opts.map(function(o){return{t:o.t,cls:'',fn:function(){
+        if(o.ok){S.good();G.quiz++;G.score+=200;K.toast('◎ 正解！ +200');}else{S.bad();K.toast('✗ 正しくは「'+esc(r.a)+'」',2600);}
+        G.shift++;if(G.shift>=3)setTimeout(function(){endGame(false);},700);else setTimeout(startShift,900);}};}));
+  },1200);
+}
+function endGame(fired){
+  G.pause=1;var sc=G.score;
+  var r=sc>=5200?'S':sc>=4000?'A':sc>=2800?'B':sc>=1600?'C':'D';G.rank=r;
+  $('rSub').textContent=fired?'SHIFT OVER':'END OF SHIFT';
+  $('rRank').textContent=r;$('rTitle').textContent={S:'伝説のコンシェルジュ',A:'ホテルの顔',B:'頼れるフロント係',C:'見習いコンシェルジュ',D:'研修からやり直し'}[r];
+  $('rScore').textContent=sc+' 点';
+  $('rLine').innerHTML='正しく案内 '+G.right+'人　最大コンボ '+G.maxCombo+'　アプリ審査 '+G.appOk+'/'+G.appN+'　ルール '+G.quiz+'/3'+(fired?'<br><span style="color:var(--red)">評判の★がなくなり、勤務終了</span>':'');
+  $('rList').innerHTML=ORDER.filter(function(k){return G.stats[k].n>0;}).map(function(k){var s=G.stats[k],ok=s.ok===s.n;return'<li class="'+(ok?'ok':'ng')+'"><b>'+(ok?'✓':'✗')+'</b><div>'+V[k].i+' '+V[k].n+'　'+s.ok+'/'+s.n+'<small>'+V[k].tip+'</small></div></li>';}).join('');
+  save.plays++;if(sc>save.best)save.best=sc;save.save();K.ev('game_end',{game:'concierge',score:sc,rank:r});
+  setTimeout(function(){fired?S.lose():S.win();show('sRes');K.refreshAd();},fired?900:200);
+}
+
+/* diagnosis */
+$('bDiag').onclick=function(){S.click();var a=[];
+  var Q=[['平日に、出会いのための時間はとれる？','ほとんどとれない','わりととれる'],['いちばん大事にしたいのは？','安心できる相手','自然に仲良くなること'],['初対面の人と話すのは？','会って話すほうが得意','メッセージから始めたい']];
+  function ask(i){if(i>=Q.length){result();return;}var q=Q[i];K.modal('出会い方診断（'+(i+1)+'/3）','<p style="text-align:center;font-size:16px">'+esc(q[0])+'</p>',[{t:q[1],fn:function(){a.push(0);ask(i+1);}},{t:q[2],fn:function(){a.push(1);ask(i+1);}}]);}
+  function result(){var k=a[0]===0?(a[2]===0?'party':'app'):(a[1]===0?'intro':(a[2]===0?'bar':'hobby'));var sub=a[0]===0&&a[1]===1?'hobby':a[1]===0&&k!=='intro'?'intro':null;
+    var v=V[k];K.modal('あなたに合うのは…','<p style="text-align:center;font-size:40px;margin:4px 0">'+v.i+'</p><p style="text-align:center;font-size:18px;color:var(--acc)">'+v.n+'</p><p>'+v.tip+'</p>'+(sub?'<p style="font-size:13px;color:var(--dim)">組み合わせるなら：'+V[sub].i+' '+V[sub].n+'。ひとつに絞る必要はありません。</p>':'')+'<p style="font-size:12px;color:var(--dim)">どの方法でも、初めて会うときは人の多い場所で短い時間から。お金や投資の話が出たら止まる。</p>',
+      [{t:'記事でくわしく読む',cls:'main',fn:function(){location.href='/column/how-adults-meet/';}},{t:'閉じる',cls:'ghost'}]);}
+  ask(0);};
+
+/* ================= loop & visuals ================= */
+var bgc=$('bg'),bx=bgc.getContext('2d'),W=0,H=0,D=1,tt=0;
+function rs(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;bgc.width=W*D;bgc.height=H*D;}addEventListener('resize',rs);rs();
+function lobby(c,W,H,t){
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d150f');g.addColorStop(.55,'#120d0a');g.addColorStop(1,'#070605');c.fillStyle=g;c.fillRect(0,0,W,H);
+  /* columns */
+  for(var i=0;i<6;i++){var x=(i+.5)/6*W,cw=W*.05;var cg=c.createLinearGradient(x-cw,0,x+cw,0);cg.addColorStop(0,'rgba(60,44,30,.0)');cg.addColorStop(.5,'rgba(110,82,50,.18)');cg.addColorStop(1,'rgba(60,44,30,0)');c.fillStyle=cg;c.fillRect(x-cw,0,cw*2,H*.62);}
+  /* chandelier */
+  var cx=W/2,cy=H*.12;var lg=c.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.6);lg.addColorStop(0,'rgba(255,214,150,.30)');lg.addColorStop(.3,'rgba(255,190,120,.08)');lg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=lg;c.fillRect(0,0,W,H);
+  c.globalCompositeOperation='lighter';
+  for(i=0;i<18;i++){var a=i/18*Math.PI*2+t*.1,rx=Math.cos(a)*W*.12,ry=Math.sin(a)*H*.03,bx2=cx+rx,by=cy+ry+Math.sin(t*2+i)*1.5;var bg=c.createRadialGradient(bx2,by,0,bx2,by,8);bg.addColorStop(0,'rgba(255,230,180,.9)');bg.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=bg;c.beginPath();c.arc(bx2,by,8,0,7);c.fill();}
+  c.globalCompositeOperation='source-over';
+  /* floor */
+  var fy=H*.62;var fg=c.createLinearGradient(0,fy,0,H);fg.addColorStop(0,'#2a2018');fg.addColorStop(1,'#0c0907');c.fillStyle=fg;c.fillRect(0,fy,W,H-fy);
+  c.strokeStyle='rgba(217,179,106,.10)';c.lineWidth=1;c.beginPath();for(i=-10;i<=10;i++){c.moveTo(W/2+i*W*.04,fy);c.lineTo(W/2+i*W*.28,H);}for(i=0;i<8;i++){var yy=fy+(H-fy)*Math.pow(i/8,1.7);c.moveTo(0,yy);c.lineTo(W,yy);}c.stroke();
+  var rf=c.createRadialGradient(cx,fy+30,0,cx,fy+30,W*.5);rf.addColorStop(0,'rgba(255,210,150,.12)');rf.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rf;c.fillRect(0,fy,W,H-fy);
+  var vg=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.7)');c.fillStyle=vg;c.fillRect(0,0,W,H);
+}
+K.loop(function(dt){
+  tt+=dt;bx.setTransform(D,0,0,D,0,0);lobby(bx,W,H,tt);
+  if(G&&!G.pause&&$('game').classList.contains('on')&&!$('modal').classList.contains('on')){
+    G.t+=dt;$('tBar').style.transform='scaleX('+Math.max(0,1-G.t/G.len)+')';
+    var c=G.cur;if(c&&!G.lock){c.t+=dt;var p=$('pat');if(p){var k=Math.max(0,1-c.t/c.pat);p.style.transform='scaleX('+k+')';p.style.background=k<.3?'var(--red)':k<.6?'#e0b050':'var(--ok)';}if(c.t>=c.pat)timeoutClient();}
+  }
+});
+function drawArt(){
+  var cv=$('art'),c=cv.getContext('2d'),Wd=cv.width,Ht=cv.height;lobby(c,Wd,Ht,1);
+  /* desk */
+  var dg=c.createLinearGradient(0,Ht*.66,0,Ht);dg.addColorStop(0,'#3a2a1a');dg.addColorStop(1,'#120c08');c.fillStyle=dg;c.fillRect(Wd*.1,Ht*.7,Wd*.8,Ht*.3);c.fillStyle='#d9b36a';c.fillRect(Wd*.1,Ht*.7,Wd*.8,4);
+  /* bell */
+  c.fillStyle='#e8c87a';c.beginPath();c.arc(Wd*.5,Ht*.7,26,Math.PI,0);c.fill();c.fillRect(Wd*.5-34,Ht*.7-2,68,6);c.beginPath();c.arc(Wd*.5,Ht*.7-30,5,0,7);c.fill();
+  /* guests */
+  var tmp=document.createElement('canvas');tmp.width=240;tmp.height=300;
+  var L=[{f:1,hair:'bob',hc:'#2a1c14',top:'knit',col:'#7a3b46',bg:'bar',seed:4},{f:0,hair:'side',hc:'#1a1210',top:'blazer',col:'#2f3640',bg:'bar',seed:8},{f:1,hair:'lwave',hc:'#5a3a22',top:'dress',col:'#3d5a80',bg:'bar',seed:2}];
+  for(var i=0;i<3;i++){var P=Object.assign({skin:K.SKINS[i+1],smile:1},L[i]);tmp.getContext('2d').clearRect(0,0,240,300);K.por(tmp,P,{vig:.5});c.save();c.globalAlpha=.95;var x=Wd*(.14+i*.27),y=Ht*.16;c.beginPath();c.roundRect?c.roundRect(x,y,180,225,18):c.rect(x,y,180,225);c.clip();c.drawImage(tmp,x,y,180,225);c.restore();}
+  /* tiles icons */
+  c.font='34px sans-serif';c.textAlign='center';['📱','🍸','🎲','🤝','🥂'].forEach(function(e,i){var x=Wd*(.2+i*.15),y=Ht*.9;c.fillStyle='rgba(20,16,14,.85)';c.beginPath();c.arc(x,y-12,30,0,7);c.fill();c.strokeStyle='rgba(217,179,106,.6)';c.lineWidth=2;c.stroke();c.fillText(e,x,y);});
+}
+drawArt();titleStat();
+})();
+</script>
+</body>
+</html>
