@@ -1,0 +1,90 @@
+# 毎日の読みもの＋連動ゲーム：公開前チェック → 自動マージ → 反映を待って検索エンジンへ通知
+# 自動マージの条件：ラベル daily-auto、hold なし、作成者 studio-louis、同じリポジトリのブランチ、変更が許可された場所だけ、チェック合格
+name: daily-column
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: daily-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright を入れる
+        run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: 品質チェック（全ページの静的チェック＋新しい記事とゲームの動作確認）
+        run: |
+          git fetch origin main
+          node tools/check-site.mjs --smoke-new
+      - name: スクリーンショットを残す
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-screens
+          path: .qa/
+          if-no-files-found: ignore
+
+  publish:
+    needs: check
+    if: >-
+      github.event_name == 'pull_request' &&
+      contains(github.event.pull_request.labels.*.name, 'daily-auto') &&
+      !contains(github.event.pull_request.labels.*.name, 'hold') &&
+      github.event.pull_request.user.login == 'studio-louis' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR: ${{ github.event.pull_request.number }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: 変更が許可された場所だけか確認
+        run: |
+          gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt
+          cat files.txt
+          if grep -vE '^(public_html/column/|public_html/assets/og/|public_html/index\.html$|public_html/sitemap\.xml$|daily/)' files.txt; then
+            echo "::error::許可されていない場所の変更があるので自動マージしません（人の確認待ち）"; exit 1
+          fi
+      - name: マージ（公開）
+        run: gh pr merge "$PR" --repo "$REPO" --squash --delete-branch
+      - name: サーバーへの反映を待つ（Cron 10分ごと）
+        run: |
+          gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename' \
+            | grep -E '^public_html/column/[^/]+/(game/)?index\.html$' \
+            | sed -E 's#^public_html#https://noirarcade.com#; s#index\.html$##' > urls.txt
+          echo "https://noirarcade.com/column/" >> urls.txt
+          echo "https://noirarcade.com/" >> urls.txt
+          cat urls.txt
+          first=$(head -1 urls.txt)
+          for i in $(seq 1 25); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$first" || true)
+            echo "try $i: $code"; [ "$code" = 200 ] && break; sleep 60
+          done
+          [ "$code" = 200 ] || { echo "::warning::25分待っても反映されませんでした"; exit 1; }
+      - name: 検索エンジンへ通知（IndexNow：Bing など。Google はサイトマップの lastmod で拾う）
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          urls=[u.strip() for u in open('urls.txt') if u.strip()]
+          body=json.dumps({"host":"noirarcade.com","key":"537d9fea886da2d21434156fe993a23a","keyLocation":"https://noirarcade.com/537d9fea886da2d21434156fe993a23a.txt","urlList":urls}).encode()
+          req=urllib.request.Request("https://api.indexnow.org/indexnow",data=body,headers={"Content-Type":"application/json; charset=utf-8"})
+          try:
+              r=urllib.request.urlopen(req,timeout=30); print("IndexNow",r.status)
+          except Exception as e:
+              print("::warning::IndexNow",e)
+          PY

@@ -1,0 +1,66 @@
+[
+ {
+  "slug": "how-adults-meet",
+  "line": "adult",
+  "kicker": "GUIDE",
+  "tag": "出会い方",
+  "title": "大人の出会い方5つを比べてみた。アプリ・バー・趣味・紹介・街コン",
+  "short": "大人の出会い方5つを比較",
+  "description": "30代・40代からの出会いはどこにある？マッチングアプリ、バー、趣味のコミュニティ、友人の紹介、街コン・婚活パーティーの5つを、出会える数・相手の分かりやすさ・費用・安全性で比較。自分に合った出会い方の選び方と、サービス選びのチェックポイントを解説します。",
+  "date": "2026-12-06",
+  "rating": "18+",
+  "game": {
+   "name": "コンシェルジュ・ノワール",
+   "path": "/column/how-adults-meet/game/",
+   "og": "game-concierge.jpg"
+  }
+ },
+ {
+  "slug": "matching-app-safety",
+  "line": "adult",
+  "kicker": "SAFETY",
+  "tag": "安全",
+  "title": "マッチングアプリで騙されないために。ロマンス詐欺を見抜く7つのサイン",
+  "short": "ロマンス詐欺を見抜く7つのサイン",
+  "description": "マッチングアプリで出会った相手が詐欺師かどうかを見抜く7つのサインと、会う前・会う日の安全ルールを解説。2025年のSNS型ロマンス詐欺は5,604件・552億円。警察庁と国民生活センターの資料をもとに、大人のための身の守り方をまとめました。",
+  "date": "2026-12-06",
+  "rating": "18+",
+  "game": {
+   "name": "レッドフラッグ",
+   "path": "/column/matching-app-safety/game/",
+   "og": "game-redflag.jpg"
+  }
+ },
+ {
+  "slug": "first-message",
+  "line": "adult",
+  "kicker": "MESSAGE",
+  "tag": "会話",
+  "title": "マッチングしたら何を送る？最初のメッセージから会うまでの進め方",
+  "short": "最初のメッセージから会うまで",
+  "description": "マッチングアプリで「いいね」が返ってきたあと、最初のメッセージに何を書けばいいか、会話を続けるコツ、デートに誘うタイミングまでを大人向けに解説。そのまま使える文例と、避けたいNGメッセージも紹介します。",
+  "date": "2026-12-06",
+  "rating": "18+",
+  "game": {
+   "name": "ファースト・メッセージ",
+   "path": "/column/first-message/game/",
+   "og": "game-firstmessage.jpg"
+  }
+ },
+ {
+  "slug": "bar-date",
+  "line": "adult",
+  "kicker": "BAR DATE",
+  "tag": "デート",
+  "title": "初デートにバーを選ぶ大人へ。店選び・注文・会話の作法",
+  "short": "初デートのバーの選び方と作法",
+  "description": "初デートや2回目のデートでバーを選ぶときの店の探し方、カウンターとテーブルの違い、お酒に詳しくなくても困らない注文のしかた、会話の作法と帰り際のスマートな振る舞いを解説。安全に楽しむための注意点もまとめました。",
+  "date": "2026-12-06",
+  "rating": "18+",
+  "game": {
+   "name": "ワン・モア・グラス",
+   "path": "/column/bar-date/game/",
+   "og": "game-onemoreglass.jpg"
+  }
+ }
+]

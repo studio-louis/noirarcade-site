@@ -137,3 +137,6 @@ footer a:hover{color:var(--gold)}
 .colband li a{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;font-size:15px;transition:border-color .2s}
 .colband li a:hover{border-color:var(--gold)}
 .colband .more{display:inline-block;margin-top:14px;color:var(--gold);font-size:13px;letter-spacing:.1em}
+.kicker span.r18{color:#e46b5d;border-color:#7a2e26}
+.colband small.r18{color:#e46b5d;font-size:10px;border:1px solid #7a2e26;padding:0 5px;margin-left:6px}
+.cgroup{margin:10px 0 36px}
