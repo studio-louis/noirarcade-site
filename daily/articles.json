@@ -62,5 +62,23 @@
    "path": "/column/bar-date/game/",
    "og": "game-onemoreglass.jpg"
   }
+ },
+ {
+  "slug": "locked-room-tricks",
+  "line": "general",
+  "kicker": "MYSTERY",
+  "tag": "推理",
+  "title": "密室トリックの種類とは？推理小説の6つの基本パターンをやさしく解説",
+  "short": "密室トリックの種類",
+  "description": "密室トリックとは何か、どんな種類があるのかを、推理小説の歴史とともにやさしく解説。糸と針、時間の錯覚、室内に隠れる、外からの仕掛け、鍵のすり替え、抜け穴の6パターンと、謎を見抜くための4つの視点を紹介します。",
+  "date": "2026-12-08",
+  "rating": "12+",
+  "game": {
+   "name": "密室ノート",
+   "path": "/column/locked-room-tricks/game/",
+   "og": "game-lockednote.jpg",
+   "catch": "この密室、見抜けるか。"
+  },
+  "ogTitle": "密室トリックの種類とは？\n6つの基本パターン"
  }
 ]
