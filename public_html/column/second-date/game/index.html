@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>セカンド・ナイト｜2回目のデートに誘うタイミングを体験する無料ゲーム | NOIR ARCADE</title>
+<meta name="description" content="1回目のデートの会話を聞きながら、脈ありサインの瞬間に2回目のデートに誘う無料ブラウザゲーム。誘い方の一言と、当日のお礼メッセージまで選んで約束を取りつけよう。記事「2回目のデートに誘うタイミングと誘い方」の実践編。">
+<link rel="canonical" href="https://noirarcade.com/column/second-date/game/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="セカンド・ナイト｜2回目のデートに誘うタイミングを体験する無料ゲーム">
+<meta property="og:description" content="会話の中の「今度行ってみたい」を逃さずに。2回目のデートに誘うタイミングと一言を、遊びながら覚えるブラウザゲーム。">
+<meta property="og:url" content="https://noirarcade.com/column/second-date/game/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/game-secondnight.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/column/second-date/game/#game","name":"セカンド・ナイト","url":"https://noirarcade.com/column/second-date/game/","description":"1回目のデートの会話から脈ありサインを見抜き、ちょうどいい瞬間に2回目のデートに誘う無料ブラウザゲーム。","image":"https://noirarcade.com/assets/og/game-secondnight.jpg","inLanguage":"ja","genre":["タイミング","恋愛シミュレーション"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 18+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"読みもの","item":"https://noirarcade.com/column/"},{"@type":"ListItem","position":3,"name":"2回目のデートの誘い方","item":"https://noirarcade.com/column/second-date/"},{"@type":"ListItem","position":4,"name":"セカンド・ナイト","item":"https://noirarcade.com/column/second-date/game/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<style>
+:root{--acc:#e0a96d}
+#game{position:absolute;inset:0;display:none;flex-direction:column;z-index:10;max-width:560px;margin:0 auto}
+#game.on{display:flex}
+.hud{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 4px;font-size:12px;color:var(--dim)}
+.hud .dn{font-family:Georgia,serif;letter-spacing:.14em;color:var(--ink)}
+.hud .sp{flex:1}
+.hud .pt{font-family:Georgia,serif;font-size:18px;color:var(--ink)}
+.hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
+.who{display:flex;gap:12px;align-items:center;padding:6px 12px}
+.who canvas{width:64px;height:80px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.1);flex-shrink:0}
+.who .nm{flex:1;min-width:0}
+.who .nm b{display:block;font-size:15px}
+.who .nm small{display:block;font-size:11px;color:var(--dim);margin-top:1px}
+.mood{margin-top:6px;display:flex;align-items:center;gap:6px;font-size:10px;color:var(--dim);letter-spacing:.08em}
+.mood .bar{flex:1;height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.mood .bar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#8a5a7a,var(--acc));border-radius:4px;transition:width .4s}
+.clock{font-family:Georgia,serif;font-size:13px;color:var(--ink);text-align:right}
+.clock small{display:block;font-size:9px;color:var(--dim);letter-spacing:.12em}
+.log{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:6px 14px 8px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+.bub{max-width:84%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.6;animation:bin .3s cubic-bezier(.2,.9,.3,1.2);position:relative}
+@keyframes bin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bub.her{align-self:flex-start;background:#f3eadb;color:#2a2018;border-bottom-left-radius:5px}
+.bub.me{align-self:flex-end;background:rgba(224,169,109,.18);border:1px solid rgba(224,169,109,.45);border-bottom-right-radius:5px}
+.bub.sys{align-self:center;background:none;color:var(--dim);font-size:11.5px;padding:2px 8px;letter-spacing:.06em}
+.bub.cue.lit{box-shadow:0 0 0 2px var(--acc),0 0 22px rgba(224,169,109,.55)}
+.bub.busy.lit{box-shadow:0 0 0 2px #7a8aa8}
+.ctrl{padding:6px 12px calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;gap:8px}
+.ask{width:100%;border-radius:18px;padding:15px 10px;font-size:17px;font-weight:700;letter-spacing:.12em;background:linear-gradient(180deg,#e7b57c,#c98a4f);color:#1b120c;box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 26px rgba(224,169,109,.25)}
+.ask small{display:block;font-size:11px;font-weight:400;letter-spacing:.04em;opacity:.8;margin-top:2px}
+.ask:disabled{opacity:.35}
+.ask:active{transform:scale(.98)}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts .q{font-size:12px;color:var(--dim);text-align:center;letter-spacing:.06em}
+.opt{border:1px solid var(--line);border-radius:14px;padding:11px 13px;text-align:left;font-size:14px;line-height:1.55;background:rgba(20,18,24,.92)}
+.opt small{display:block;color:var(--dim);font-size:11px;margin-bottom:2px;letter-spacing:.06em}
+.opt:active{border-color:var(--acc)}
+.phone{width:min(360px,100%);margin:0 auto;background:#121117;border:1px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.phone .ph{font-size:11px;color:var(--dim);text-align:center;letter-spacing:.1em}
+.verdict{text-align:center;font-family:var(--serif);font-size:22px;letter-spacing:.14em;color:var(--acc)}
+.verdict small{display:block;font-family:var(--sans);font-size:12px;color:var(--dim);letter-spacing:.04em;margin-top:4px}
+.banner{position:absolute;left:0;right:0;top:34%;text-align:center;z-index:15;pointer-events:none;font-family:var(--serif);font-size:28px;color:var(--acc);letter-spacing:.2em;text-shadow:0 0 30px rgba(0,0,0,.9);opacity:0}
+.banner.on{animation:ban 1.6s ease forwards}
+@keyframes ban{0%{opacity:0;transform:scale(1.25)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.banner small{display:block;font-size:13px;color:var(--ink);letter-spacing:.1em;margin-top:6px;font-family:var(--sans)}
+.links{font-size:12px;color:var(--dim)}
+@media (max-height:640px){.who canvas{width:50px;height:62px}.bub{font-size:13.5px;padding:7px 11px}.opt{padding:8px 11px;font-size:13px}.ask{padding:11px}}
+</style>
+</head>
+<body>
+<canvas class="bgc" id="bg"></canvas>
+
+<div id="game">
+  <div class="hud"><span class="dn" id="hDay">DATE 1/3</span><span class="sp"></span><span class="pt" id="hPt">0</span><button id="hQuit">中断</button></div>
+  <div class="who"><canvas id="pc" width="160" height="200"></canvas><div class="nm"><b id="pName"></b><small id="pWhere"></small><div class="mood"><span>楽しさ</span><span class="bar"><i id="mBar"></i></span></div></div><div class="clock" id="clock"><small>TIME</small>19:00</div></div>
+  <div class="log" id="log"></div>
+  <div class="ctrl" id="ctrl"></div>
+  <div class="banner" id="banner"></div>
+</div>
+
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="screen on" id="sTitle">
+  <a class="back" href="/column/second-date/">‹ 記事に戻る</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">ONE MORE EVENING</div>
+  <h1>セカンド<br>・ナイト</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495"></canvas></div>
+  <p class="tagline" style="color:var(--ink)">「今度、行ってみたいな」。<br>その一言を、聞き逃さないで。</p>
+  <div class="row"><button class="btn main" id="bStart">デートに行く</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <p id="tStat" style="font-size:12px"></p>
+  <div class="note18"><span class="rate">18+</span><span>18歳以上の方を対象としたゲームです。18歳未満の方の出会い系サイト・マッチングアプリの利用は法律で禁止されています。登場人物はすべて架空です。</span></div>
+  <p class="fromart">このゲームは記事<a href="/column/second-date/">「2回目のデートに誘うタイミングと誘い方。脈ありサインと自然な一言」</a>の実践編です。</p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>セカンド・ナイトの遊び方</h2>
+    <ol><li>1回目のデートの会話が、吹き出しで流れてきます。相手の質問には、返事を選んで答えましょう。</li><li>「今度行ってみたい」のような<b>脈ありサイン</b>が出たら、すぐに「2回目に誘う」ボタン。ちょうどいい瞬間ほど高得点です。</li><li>「忙しくて」が続く相手には、無理に誘わないのも正解。帰り道のお礼メッセージでつなぎましょう。</li><li>誘い方の一言と、当日のお礼メッセージを選んで、2回目の約束が取れたら成功です。</li></ol>
+    <p>全3デート。合計点でランクが決まり、ベスト記録が残ります。</p>
+    <p>ジャンル：タイミング・選択アドベンチャー ／ プレイ時間：約3〜4分 ／ 対象年齢：18+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/column/">ほかの読みものを見る</a> ・ <a href="/">NOIR ARCADEのゲーム一覧</a></p>
+  </details>
+</div>
+
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+   <div class="st"><i>💬</i><div><b>1. 会話を聞く</b><span>相手の質問には<em>話を広げる返事</em>を。楽しさメーターが上がります。</span></div></div>
+   <div class="st"><i>✨</i><div><b>2. 脈ありサインで誘う</b><span>「今度〇〇に行ってみたい」が光ったら、<em>すぐに「2回目に誘う」</em>。</span></div></div>
+   <div class="st"><i>🌧</i><div><b>3. 忙しそうなら待つ</b><span>「しばらく予定が…」が続く相手には、<em>その場で誘わない</em>のも正解。</span></div></div>
+   <div class="st"><i>📱</i><div><b>4. お礼メッセージ</b><span>帰り道に送る一通で、約束が決まります。<em>当日中・具体的に</em>。</span></div></div>
+  </div>
+  <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
+</div>
+
+<div class="screen" id="sRes">
+  <div class="sub">END OF THE NIGHT</div>
+  <div class="rank" id="rRank">A</div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rScore">0</div>
+  <p id="rLine" style="margin-top:-6px"></p>
+  <ul class="learn" id="rList"></ul>
+  <a class="artlink" href="/column/second-date/"><small>READ</small>脈ありサイン5つと、断りやすさを残した誘い方の例文 ›</a>
+  <div class="row"><button class="btn" id="bAgain">もう一度</button><button class="btn" id="bShare">結果をシェア</button><button class="btn ghost" id="bHome">タイトルへ</button></div>
+  <p class="links"><a href="/column/">ほかの読みもの</a> ・ <a href="/column/bar-date/game/">バーデートのゲーム「ワン・モア・グラス」</a></p>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+
+<script src="/assets/cg/kit.js"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,esc=K.esc,S=K.snd;
+var FAST=/fast/.test(location.search);
+var save=K.store('noir_secondnight_v1',{best:0,plays:0,snd:1,how:0});
+K.sndButton($('bSnd'),save);
+function show(id){K.show(['sTitle','sHow','sRes'],id);$('game').classList.toggle('on',id===null);}
+
+/* ---------- data ---------- */
+var SPOTS=[
+ {n:'カフェ',bg:'cafe',start:'14:00',places:['川沿いのパン屋さん','新しくできた水族館','あの美術館の企画展','駅の向こうの古本屋さん','植物園の温室']},
+ {n:'居酒屋',bg:'night',start:'19:00',places:['路地裏の焼き鳥屋さん','あのスパイスカレー屋さん','港の近くの市場食堂','老舗の天ぷら屋さん','屋台のおでん屋さん']},
+ {n:'公園の散歩',bg:'park',start:'15:00',places:['丘の上の展望台','週末のマルシェ','湖のボート乗り場','古い洋館の見学','秋のバラ園']}
+];
+var NF=['ミサキ','ハルカ','サオリ','マユ','チアキ','リエ','カナ','ユウコ','アカリ','ナツミ'];
+var NM=['ケンジ','ショウタ','リョウ','タクヤ','ユウスケ','ヒロ','マサト','カズキ','ジュン','ナオキ'];
+var JOBS=['会社員','看護師','エンジニア','営業','公務員','デザイナー','薬剤師','研究職','経理','編集者'];
+var CUE=['{p}、ずっと気になってるんだよね','えっ、{p}知ってるの？ 行ってみたい！','今度{p}とか行ってみたいな','{p}の話、もっと聞きたいかも。行ったことある？','{p}、一人だと行きづらくて'];
+var WARM=['それでそれで？','わかる！ 私もそう思ってた','もうこんな時間？ 早いね','ふふ、その話おもしろい','あなたって、話しやすいね','ここ、雰囲気いいね。選んでくれてありがとう'];
+var NEU=['へえ、そうなんだ','このあたり、よく来るの？','最近ちょっと寒くなったね','そういえば、駅から近いんだね'];
+var BUSY=['来月まで仕事がずっと立て込んでて','しばらく週末は予定が埋まってるんだ','最近、休みの日も疲れて寝ちゃう','明日朝早いから、そろそろかな'];
+var QS=[
+ {q:'休みの日って何してるの？',g:'最近は散歩しながらパン屋めぐり。あなたは？',b:'（通知を見ながら）うーん、特に何も'},
+ {q:'お仕事、忙しいの？',g:'波はあるけど、今日は楽しみで早めに切り上げたよ',b:'聞いてよ、うちの上司がほんとにひどくて…（10分）'},
+ {q:'このお店、よく来るの？',g:'2回目。ここなら話しやすそうだなと思って',b:'いや、適当に検索しただけ'},
+ {q:'旅行とか好き？',g:'好き！ 最近行ってよかった場所ってある？',b:'家が一番かな。外に出るのめんどくさくて'},
+ {q:'苦手な食べ物ってある？',g:'パクチーだけちょっと。そっちは？ 次の参考にしたい',b:'別にないけど、それ聞いてどうするの？'}
+];
+
+/* ---------- state ---------- */
+var G=null,timer=0,GEN=0;
+function later(fn,ms){var g=GEN;return setTimeout(function(){if(g===GEN)fn();},ms);}
+function pick3(a){return K.shuf(a);}
+function buildDate(i,cool){
+  var sp=SPOTS[i%3],f=K.ri(2);var P=K.look(f,{bg:sp.bg});
+  var place=K.pick(sp.places),lines=[],qs=K.shuf(QS).slice(0,2);
+  var n=11,np=K.shuf(NEU.concat(NEU)),wp=K.shuf(WARM);
+  for(var k=0;k<n;k++)lines.push({t:'neu',s:np[k%np.length]});
+  /* warm lines */
+  var wpos=K.shuf([0,1,2,3,4,5,6,7,8,9,10]);
+  for(k=0;k<(cool?2:4);k++)lines[wpos[k]]={t:'warm',s:wp[k]};
+  if(cool){var bp=[3,6,9];bp.forEach(function(x,j){lines[x]={t:'busy',s:BUSY[(j+K.ri(2))%BUSY.length]};});}
+  else{var c1=4+K.ri(3),c2=8+K.ri(2);lines[c1]={t:'cue',s:K.pick(CUE).replace('{p}',place)};lines[c2]={t:'cue',s:K.pick(CUE).replace('{p}','「'+place+'」')};if(K.ri(2))lines[c2]={t:'busy',s:'明日朝早いから、そろそろかな'};}
+  lines.splice(2,0,{t:'q',q:qs[0]});lines.splice(8,0,{t:'q',q:qs[1]});
+  return {P:P,f:f,name:K.pick(f?NF:NM),job:K.pick(JOBS),sp:sp,place:place,lines:lines,cool:cool};
+}
+function start(){
+  S.init();var coolAt=K.ri(3);
+  G={i:0,total:0,res:[],dates:[0,1,2].map(function(i){return buildDate(i,i===coolAt&&true);})};
+  show(null);K.ev('game_start',{game:'secondnight'});startDate();
+}
+function startDate(){
+  GEN++;  var d=G.dates[G.i];G.d=d;G.idx=0;G.mood=50;G.pts={talk:0,timing:0,phrase:0,msg:0};G.invited=null;G.lastLine=null;G.phase='talk';G.tmin=0;
+  $('hDay').textContent='DATE '+(G.i+1)+'/3';$('hPt').textContent=G.total;
+  $('pName').textContent=d.name+'さん';$('pWhere').textContent=d.job+'・1回目のデート（'+d.sp.n+'）';
+  K.por($('pc'),d.P,{});$('log').innerHTML='';setMood(0);
+  sys('1回目のデート。'+d.sp.n+'で待ち合わせ');
+  banner('DATE '+(G.i+1),d.name+'さんと'+d.sp.n+'へ');
+  ctrlAsk();clock();
+  clearTimeout(timer);timer=later(next,FAST?300:1500);
+}
+function clock(){var p=G.d.sp.start.split(':'),m=+p[0]*60+(+p[1])+G.tmin;$('clock').innerHTML='<small>TIME</small>'+Math.floor(m/60)+':'+('0'+m%60).slice(-2);}
+function setMood(dv){G.mood=K.clamp(G.mood+dv,0,100);$('mBar').style.width=G.mood+'%';}
+function sys(s){add('sys',esc(s));}
+function add(cls,html){var e=document.createElement('div');e.className='bub '+cls;e.innerHTML=html;var L=$('log');L.appendChild(e);while(L.children.length>7)L.removeChild(L.firstChild);return e;}
+function banner(a,b){var e=$('banner');e.innerHTML=esc(a)+(b?'<small>'+esc(b)+'</small>':'');e.classList.remove('on');void e.offsetWidth;e.classList.add('on');}
+function gap(){return FAST?350:2500;}
+function next(){
+  if(!G||G.phase!=='talk')return;
+  if($('modal').classList.contains('on')){timer=later(next,300);return;}
+  var d=G.d;if(G.idx>=d.lines.length){endTalk();return;}
+  var L=d.lines[G.idx++];G.tmin+=8;clock();
+  if(L.t==='q'){askQ(L.q);return;}
+  var e=add('her '+L.t,esc(L.s));S.msg();
+  if(G.lastLine&&G.lastLine.el)G.lastLine.el.classList.remove('lit');
+  G.lastLine={t:L.t,at:performance.now(),el:e};
+  if(L.t==='cue'||L.t==='busy'){e.classList.add('lit');}
+  if(L.t==='warm')setMood(8);if(L.t==='busy')setMood(-6);if(L.t==='cue')setMood(6);
+  timer=later(next,gap()+(L.t==='cue'?600:0));
+}
+function ctrlAsk(){
+  var c=$('ctrl');c.innerHTML='<button class="ask" id="bAsk">🌙 2回目に誘う<small>脈ありサインが光ったら</small></button>';
+  $('bAsk').onclick=function(){if(G.phase==='talk')invite();};
+}
+function askQ(q){
+  G.phase='q';S.pop();add('her','<b>'+esc(q.q)+'</b>');
+  var o=K.shuf([{t:q.g,ok:1},{t:q.b,ok:0}]);
+  var c=$('ctrl');c.innerHTML='<div class="opts"><div class="q">どう答える？</div></div>';
+  o.forEach(function(x){var b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=function(){
+    if(G.phase!=='q')return;S.click();add('me',esc(x.t));
+    if(x.ok){G.pts.talk+=10;setMood(14);S.good();K.popAt($('mBar'),'+10','#e0a96d');}else{G.pts.talk-=5;setMood(-14);S.bad();K.shake($('log'));}
+    G.phase='talk';ctrlAsk();timer=later(next,gap());
+  };c.firstChild.appendChild(b);});
+}
+function invite(){
+  clearTimeout(timer);G.phase='invite';
+  var d=G.d,L=G.lastLine,now=performance.now(),win=FAST?1500:4200;
+  var fresh=L&&now-L.at<win,v;
+  if(d.cool){G.pts.timing=0;v={k:'ng',t:'相手は忙しそうだった',w:'「予定が埋まってる」が続く相手に、その場で誘うのは少し急ぎすぎ。お礼メッセージでつなぐのが正解。'};setMood(-10);S.bad();}
+  else if(L&&L.t==='cue'&&fresh&&G.mood>=45){G.pts.timing=35;v={k:'ok',t:'ベストタイミング！',w:'「行ってみたい」の直後は、いちばん自然に誘える瞬間。'};S.good();banner('PERFECT','いまだ、の一言');}
+  else if(L&&L.t==='busy'&&fresh){G.pts.timing=0;v={k:'ng',t:'「忙しい」の直後だった',w:'予定の話が出た直後は、相手が断るしかなくなる。'};setMood(-10);S.bad();}
+  else if(G.mood>=65){G.pts.timing=20;v={k:'ok',t:'悪くないタイミング',w:'会話は盛り上がっている。脈ありサインの直後なら、もっと自然だった。'};S.pop();}
+  else{G.pts.timing=5;v={k:'ng',t:'ちょっと唐突だったかも',w:'まだ打ち解ける前。相手の「今度」を待ってからでも遅くない。'};S.bad();}
+  G.invited=v;add('me','（よし、誘ってみよう）');sys(v.t);
+  timer=later(phraseStep,FAST?200:900);
+}
+function phraseStep(){
+  var d=G.d,p=d.place;
+  var O=[{t:'さっき話してた'+p+'、よかったら来週か再来週に行かない？ 都合が合わなければ、また今度でも大丈夫',s:25,w:'具体的な場所と候補日、断ってもいい一言。答えやすい誘い方。'},
+   {t:'また今度、ご飯でも行こうよ〜',s:5,w:'社交辞令に聞こえて、話が進みにくい。'},
+   {t:'明日も空いてない？ 今日の続きがしたいな',s:0,w:'急すぎると、相手は予定を理由に断るしかない。'},
+   {t:'次は車で遠くまでドライブしない？ 家まで迎えに行くよ',s:0,w:'2回目に車や自宅の話は、相手が身構える。明るい場所・帰りやすい場所から。'}];
+  var o=[O[0]].concat(K.shuf(O.slice(1)).slice(0,2));o=K.shuf(o);
+  var c=$('ctrl');c.innerHTML='<div class="opts"><div class="q">誘い方の一言を選ぶ</div></div>';
+  o.forEach(function(x){var b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=function(){
+    if(G.phase!=='invite')return;G.phase='wait';S.send();add('me',esc(x.t));G.pts.phrase=d.cool?Math.min(x.s,10):x.s;G.phraseW=x;
+    var r=x.s>=25&&!d.cool?'いいね！ 行きたい。あとで日にち送るね':x.s>=25?'ありがとう。でも今、本当にバタバタしてて…':x.s===5?'うん、また今度ね（笑）':'えっ…ちょっと考えさせて';
+    later(function(){add('her',esc(r));(x.s>=25&&!d.cool?S.good:S.pop)();if(x.s>=25&&!d.cool)setMood(10);else setMood(-8);later(endTalk,FAST?200:1300);},FAST?150:900);
+  };c.firstChild.appendChild(b);});
+}
+function endTalk(){
+  if(G.phase==='msg'||G.phase==='done')return;
+  clearTimeout(timer);G.phase='msg';
+  if(!G.invited){
+    if(G.d.cool){G.pts.timing=35;G.timingW={k:'ok',t:'その場では誘わなかった',w:'忙しそうな相手には、押さずに帰す判断が正解。'};}
+    else{G.pts.timing=10;G.timingW={k:'ng',t:'その場では誘えなかった',w:'脈ありサインが出ていた。お礼メッセージで誘えばまだ間に合う。'};}
+  }else G.timingW=G.invited;
+  sys('解散。駅まで見送った');
+  G.tmin+=20;clock();
+  later(msgStep,FAST?200:1000);
+}
+function msgStep(){
+  var d=G.d,p=d.place,inv=!!G.invited;
+  var O=[
+   {k:'thanksInv',when:'当日 22:10',t:'今日はありがとう！ '+p+'の話、楽しかった。'+(inv?'さっきの件、来週の土曜はどうかな？':'よかったら今度、一緒に行かない？'),n:20,c:8,w:'当日中に、その日のエピソード＋具体的な一言。'},
+   {k:'thanksSoft',when:'当日 22:10',t:'今日はありがとう。忙しい時期に会えてうれしかった。落ち着いたら、またぜひ',n:12,c:20,w:'相手のペースを尊重した、押さないお礼。'},
+   {k:'late',when:'3日後',t:'この前はどうも〜。元気？',n:0,c:2,w:'駆け引きで間を空けると、楽しかった記憶が薄れてしまう。'},
+   {k:'stamp',when:'当日 22:10',t:'（スタンプだけ）',n:3,c:3,w:'お礼は言葉で。どこが楽しかったか一言あるだけで伝わり方が違う。'},
+   {k:'spam',when:'当日 22:10〜',t:'今日は楽しかった！／次いつ空いてる？／返事待ってるね／おーい',n:0,c:0,w:'返事を急かす連投は、相手の負担になる。'}];
+  var o=[O[0],O[1]].concat(K.shuf(O.slice(2)).slice(0,1));o=K.shuf(o);
+  var c=$('ctrl');c.innerHTML='<div class="phone"><div class="ph">📱 帰り道。'+esc(d.name)+'さんに送るメッセージ</div></div>';
+  o.forEach(function(x){var b=document.createElement('button');b.className='opt';b.innerHTML='<small>'+esc(x.when)+'</small>'+esc(x.t);b.onclick=function(){
+    if(G.phase!=='msg')return;G.phase='done';S.send();G.pts.msg=d.cool?x.c:x.n;G.msgW=x;finishDate();
+  };c.firstChild.appendChild(b);});
+}
+function finishDate(){
+  var d=G.d,p=G.pts,sc=Math.max(0,p.talk+p.timing+p.phrase+p.msg+(d.cool?(G.invited?0:15):(G.invited?0:(G.msgW.k==='thanksInv'?15:0))));
+  sc=Math.min(100,Math.round(sc+G.mood*.2));
+  var ok=sc>=70,mid=sc>=45;
+  var reply=d.cool?(ok?'ありがとう、気をつかってくれて。落ち着いたら、こっちから連絡するね':mid?'ありがとう〜':'（既読）'):(ok?'今日はありがとう！ '+d.place+'、来週の土曜はどう？ 楽しみにしてる':mid?'ありがとう。予定見て、また連絡するね':'（既読）');
+  G.total+=sc;$('hPt').textContent=G.total;
+  G.res.push({name:d.name,sc:sc,ok:ok,cool:d.cool,tw:G.timingW,mw:G.msgW,pw:G.phraseW});
+  var c=$('ctrl');c.innerHTML='';
+  add('her',esc(reply));
+  later(function(){
+    (ok?S.win:mid?S.pop:S.lose)();
+    var title=d.cool?(ok?'いい関係のまま':mid?'様子見':'距離ができた'):(ok?'2回目の約束 成立':mid?'返事待ち':'既読のまま');
+    c.innerHTML='<div class="verdict">'+esc(title)+'<small>このデート '+sc+' 点 ／ 楽しさ '+G.mood+'%</small></div><button class="btn main" id="bNext">'+(G.i<2?'次のデートへ':'結果を見る')+'</button>';
+    $('bNext').onclick=function(){G.i++;if(G.i<3)startDate();else result();};
+  },FAST?150:900);
+}
+function result(){
+  GEN++;  G.phase='end';clearTimeout(timer);
+  var t=G.total,r=t>=255?'S':t>=210?'A':t>=150?'B':'C';
+  var T={S:'ナイト・マエストロ',A:'次も会いたい人',B:'いい人どまり',C:'駆け引きしすぎ'};
+  $('rRank').textContent=r;$('rTitle').textContent=T[r];$('rScore').textContent=t+' / 300';
+  var won=G.res.filter(function(x){return x.ok;}).length;
+  $('rLine').textContent='約束・好印象 '+won+'/3 ／ ベスト '+Math.max(save.best,t);
+  var L=$('rList');L.innerHTML='';
+  G.res.forEach(function(x){
+    [x.tw,{k:(x.cool?x.mw.c:x.mw.n)>=12?'ok':'ng',t:x.mw.k==='thanksSoft'?'押さないお礼':x.mw.k==='thanksInv'?'当日中のお礼＋誘い':'お礼メッセージ',w:(x.cool&&x.mw.k==='thanksInv')?'忙しそうな相手には、誘いより「落ち着いたらまた」のほうが負担にならない。':(!x.cool&&x.mw.k==='thanksSoft')?'悪くはないけれど、脈ありサインが出ていた相手。具体的に誘ってよかった。':x.mw.w}].forEach(function(v){
+      var li=document.createElement('li');li.className=v.k;li.innerHTML='<b>'+(v.k==='ok'?'✓':'✗')+'</b><span>'+esc(x.name)+'さん：'+esc(v.t)+'<small>'+esc(v.w)+'</small></span>';L.appendChild(li);});
+  });
+  save.plays++;if(t>save.best)save.best=t;save.save();G.rank=r;
+  K.ev('game_end',{game:'secondnight',score:t,rank:r});
+  show('sRes');K.refreshAd();titleStat();
+}
+function titleStat(){$('tStat').textContent=save.plays?('ベスト '+save.best+' 点 ／ プレイ '+save.plays+' 回'):'';}
+
+$('bStart').onclick=function(){S.click();if(!save.how){save.how=1;save.save();show('sHow');}else start();};
+$('bHow').onclick=function(){S.click();show('sHow');};
+$('bHowOk').onclick=function(){S.click();start();};
+$('bAgain').onclick=function(){S.click();start();};
+$('bHome').onclick=function(){S.click();show('sTitle');};
+$('bShare').onclick=function(){K.share('2回目のデートに誘うゲーム「セカンド・ナイト」で '+G.total+'点（ランク'+G.rank+'）。あなたは「今だ」を見抜ける？ #NOIRARCADE','https://noirarcade.com/column/second-date/game/');};
+$('hQuit').onclick=function(){
+  K.modal('中断しますか？','<p>いまのデートの記録は残りません。</p>',[{t:'タイトルへ戻る',cls:'red',fn:function(){GEN++;G.phase='end';show('sTitle');}},{t:'続ける'}]);};
+
+/* ---------- background & key art ---------- */
+var tick=K.bokeh($('bg'),['#e0a96d','#b0607a','#6a7ab0','#f3d6a0'],{n:24,top:'#1a1216',bot:'#07060a'});
+K.loop(function(dt){tick(dt);});
+function drawArt(){
+  var cv=$('art'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a1a1e');g.addColorStop(1,'#0a080b');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.globalCompositeOperation='lighter';
+  for(var i=0;i<40;i++){var x=Math.random()*W,y=Math.random()*H*.6,r=8+Math.random()*34,col=['224,169,109','176,96,122','106,122,176'][i%3];var rg=c.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,'rgba('+col+',.35)');rg.addColorStop(1,'rgba('+col+',0)');c.fillStyle=rg;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
+  c.globalCompositeOperation='source-over';
+  var tmp=document.createElement('canvas');tmp.width=240;tmp.height=300;
+  var A=[{f:1,hair:'lwave',hc:'#3a2418',top:'knit',col:'#7a3b46',bg:'night',seed:3,smile:1,skin:K.SKINS[1]},{f:0,hair:'side',hc:'#1a1210',top:'blazer',col:'#2f3640',bg:'night',seed:9,smile:1,skin:K.SKINS[2]}];
+  for(i=0;i<2;i++){tmp.getContext('2d').clearRect(0,0,240,300);K.por(tmp,A[i],{vig:.55});c.save();var x2=i?W*.56:W*.12,y2=H*.12;c.beginPath();c.roundRect?c.roundRect(x2,y2,300,375,22):c.rect(x2,y2,300,375);c.clip();c.drawImage(tmp,x2,y2,300,375);c.restore();}
+  /* bubble */
+  c.fillStyle='#f3eadb';var bx=W*.3,by=H*.74,bw=W*.42,bh=70;c.beginPath();c.roundRect?c.roundRect(bx,by,bw,bh,24):c.rect(bx,by,bw,bh);c.fill();
+  c.shadowColor='rgba(224,169,109,.9)';c.shadowBlur=24;c.strokeStyle='#e0a96d';c.lineWidth=4;c.stroke();c.shadowBlur=0;
+  c.fillStyle='#2a2018';c.font='bold 30px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('今度、行ってみたいな',bx+bw/2,by+bh/2);
+  c.font='54px sans-serif';c.fillText('🌙',W*.5,H*.3);
+}
+drawArt();titleStat();
+})();
+</script>
+</body>
+</html>
