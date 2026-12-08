@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>密室ノート｜密室トリックを見抜く無料推理ゲーム | NOIR ARCADE</title>
+<meta name="description" content="鍵のかかった部屋の見取り図を調べて、限られた回数で手がかりを集め、使われた密室トリックと決め手を見抜く無料ブラウザ推理ゲーム。糸と針、時間の錯覚、隠れる、外からの仕掛け、鍵のすり替え、抜け穴。記事「密室トリックの種類とは？」の実践編。">
+<link rel="canonical" href="https://noirarcade.com/column/locked-room-tricks/game/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="密室ノート｜密室トリックを見抜く無料推理ゲーム">
+<meta property="og:description" content="見取り図を調べて、手がかりを集め、密室トリックを見抜く。全5件の推理ブラウザゲーム。">
+<meta property="og:url" content="https://noirarcade.com/column/locked-room-tricks/game/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/game-lockednote.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/column/locked-room-tricks/game/#game","name":"密室ノート","url":"https://noirarcade.com/column/locked-room-tricks/game/","description":"鍵のかかった部屋の見取り図を調べ、限られた回数で手がかりを集めて、使われた密室トリックと決め手を見抜く無料ブラウザ推理ゲーム。","image":"https://noirarcade.com/assets/og/game-lockednote.jpg","inLanguage":"ja","genre":["推理","パズル"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 12+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"読みもの","item":"https://noirarcade.com/column/"},{"@type":"ListItem","position":3,"name":"密室トリックの種類","item":"https://noirarcade.com/column/locked-room-tricks/"},{"@type":"ListItem","position":4,"name":"密室ノート","item":"https://noirarcade.com/column/locked-room-tricks/game/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<style>
+:root{--acc:#8cc0e4}
+.btn{background:rgba(140,192,228,.08)}
+.rate{border-color:var(--acc);color:var(--acc)}
+#game{position:absolute;inset:0;display:none;flex-direction:column;z-index:10;max-width:620px;margin:0 auto;padding-bottom:env(safe-area-inset-bottom)}
+#game.on{display:flex}
+.hud{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 4px;font-size:12px;color:var(--dim)}
+.hud .cs{font-family:Georgia,serif;letter-spacing:.14em;color:var(--ink)}
+.hud .sp{flex:1}
+.hud .pt{font-family:Georgia,serif;font-size:18px;color:var(--ink)}
+.hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
+.chead{padding:4px 14px 6px;text-align:left}
+.chead h2{font-family:var(--serif);font-size:18px;color:var(--acc);letter-spacing:.06em;font-weight:600}
+.chead p{font-size:12.5px;line-height:1.65;color:var(--ink);margin-top:3px}
+.planw{position:relative;margin:0 12px;flex-shrink:0;aspect-ratio:4/3;max-height:42vh;align-self:center;width:calc(100% - 24px);max-width:calc(42vh * 4 / 3)}
+.planw canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 0 1px rgba(140,192,228,.25)}
+.spot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;z-index:2;padding:2px}
+.spot i{font-style:normal;font-size:22px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:rgba(10,18,28,.78);border:1.5px solid rgba(140,192,228,.65);box-shadow:0 0 0 0 rgba(140,192,228,.5);animation:pulse 2.2s infinite}
+.spot b{font-size:10px;font-weight:500;color:#dfeaf3;background:rgba(10,18,28,.8);padding:1px 5px;border-radius:6px;white-space:nowrap;max-width:84px;overflow:hidden;text-overflow:ellipsis}
+.spot.done i{animation:none;border-color:rgba(255,255,255,.18);opacity:.55}
+.spot.done b{opacity:.55}
+.spot.done i:after{content:"✓";position:absolute;right:-2px;top:-2px;font-size:11px;color:var(--ok);background:#0b0b0f;border-radius:50%;width:16px;height:16px;display:grid;place-items:center}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(140,192,228,.45)}70%{box-shadow:0 0 0 10px rgba(140,192,228,0)}100%{box-shadow:0 0 0 0 rgba(140,192,228,0)}}
+.looks{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--dim);padding:7px 0 3px}
+.looks span{font-size:16px;filter:grayscale(0)}
+.looks span.off{opacity:.18;filter:grayscale(1)}
+.note{flex:1;min-height:0;overflow-y:auto;margin:2px 12px 6px;background:linear-gradient(180deg,#e9e2d0,#ddd4bf);color:#2a241a;border-radius:10px;padding:8px 12px;text-align:left;font-size:13px;line-height:1.6;background-image:repeating-linear-gradient(180deg,transparent 0 25px,rgba(60,80,120,.16) 25px 26px),linear-gradient(180deg,#ece5d3,#ded5bf);-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.note .nt{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:#6a5a40;margin-bottom:2px}
+.note .ni{display:flex;gap:6px;padding:3px 0;animation:fin .3s}
+.note .ni em{font-style:normal;flex-shrink:0}
+.note .empty{color:#8a7d66;font-size:12px}
+.act{padding:4px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;justify-content:center}
+.act .btn{width:min(360px,100%)}
+#ded{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:calc(env(safe-area-inset-top) + 18px) 14px calc(env(safe-area-inset-bottom) + 18px);background:rgba(6,9,14,.97);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;text-align:center}
+#ded.on{display:flex;animation:fin .25s}
+#ded:before,#ded:after{content:"";margin:auto}
+#ded h3{font-family:var(--serif);color:var(--acc);font-size:19px;letter-spacing:.1em}
+#ded .q{font-size:13px;color:var(--dim);line-height:1.7;max-width:480px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(520px,100%)}
+.tgrid button,.elist button{border:1px solid var(--line);border-radius:14px;padding:10px 10px;text-align:left;background:rgba(255,255,255,.035);display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.tgrid button:active,.elist button:active{transform:scale(.97)}
+.tgrid i{font-style:normal;font-size:22px;flex-shrink:0}
+.tgrid b{display:block;font-size:13.5px;color:var(--ink)}
+.tgrid small{display:block;font-size:10.5px;color:var(--dim);margin-top:2px}
+.elist{display:flex;flex-direction:column;gap:8px;width:min(520px,100%)}
+.elist button{font-size:13px;color:var(--ink)}
+.elist button em{font-style:normal}
+.verdict{width:min(520px,100%);text-align:left;display:flex;flex-direction:column;gap:8px}
+.stamp{align-self:center;font-family:var(--serif);font-size:30px;letter-spacing:.2em;padding:4px 18px;border:3px solid;border-radius:8px;transform:rotate(-6deg);animation:stp .4s cubic-bezier(.2,1.6,.4,1)}
+.stamp.ok{color:var(--ok);border-color:var(--ok)}.stamp.ng{color:var(--red);border-color:var(--red)}
+@keyframes stp{from{transform:rotate(-6deg) scale(2.2);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+.vrow{font-size:13px;line-height:1.7;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.vrow b.o{color:var(--ok)}.vrow b.x{color:var(--red)}
+.why{font-size:13.5px;line-height:1.85;color:var(--ink);background:rgba(140,192,228,.07);border-left:3px solid var(--acc);padding:8px 12px;border-radius:4px}
+.gain{align-self:center;font-family:Georgia,serif;font-size:22px;color:var(--acc)}
+@media (max-height:700px){.chead p{font-size:11.5px;line-height:1.5}.spot i{width:36px;height:36px;font-size:19px}.chead h2{font-size:16px}}
+</style>
+</head>
+<body>
+<canvas class="bgc" id="bg"></canvas>
+
+<div id="game">
+  <div class="hud"><span class="cs" id="hCase">CASE 1/5</span><span class="sp"></span><span class="pt" id="hPt">0</span><button id="hQuit">中断</button></div>
+  <div class="chead"><h2 id="cTitle"></h2><p id="cIntro"></p></div>
+  <div class="planw" id="planw"><canvas id="plan" width="800" height="600"></canvas></div>
+  <div class="looks" id="looks"></div>
+  <div class="note" id="note"></div>
+  <div class="act"><button class="btn main" id="bDeduce">推理する</button></div>
+</div>
+
+<div id="ded"></div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="screen on" id="sTitle">
+  <a class="back" href="/column/locked-room-tricks/">‹ 記事に戻る</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">THE LOCKED ROOM NOTEBOOK</div>
+  <h1>密室ノート</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495"></canvas></div>
+  <p class="tagline" style="color:var(--ink)">ドアには鍵。窓も閉まっている。<br>それでも、事件は起きた。見取り図を調べて、トリックを見抜け。</p>
+  <div class="row"><button class="btn main" id="bStart">事件ファイルを開く</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <p id="tStat" style="font-size:12px"></p>
+  <div class="note18"><span class="rate">12+</span><span>推理小説風の謎解きゲームです。事件は盗難や破損などで、こわい表現はありません。登場する場所・人物はすべて架空です。</span></div>
+  <p class="fromart">このゲームは記事<a href="/column/locked-room-tricks/">「密室トリックの種類とは？推理小説の6つの基本パターンをやさしく解説」</a>の実践編です。</p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>密室ノートの遊び方</h2>
+    <ol><li>事件のあらましを読み、部屋の見取り図を見ます。</li><li>見取り図の中の印（ドア・窓・家具など）をタップすると、そこを調べて手がかりがノートに書き込まれます。調べられるのは1件につき4か所まで。</li><li>「推理する」を押し、6つの密室トリック（糸と針・時間の錯覚・室内に隠れる・外からの仕掛け・鍵のすり替え・抜け穴）から、使われたものを選びます。</li><li>最後に、ノートの中から「決め手」になった手がかりを1つ選びます。トリックが正解で+100点、決め手が正解で+60点、調べる回数が余るとボーナス。</li></ol>
+    <p>事件ファイルは10件。毎回ランダムに5件が出題されます。目立つ手がかりほどミスリードかも。</p>
+    <p>ジャンル：推理・謎解き ／ プレイ時間：約4分 ／ 対象年齢：12+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/column/">ほかの読みものを見る</a> ・ <a href="/">NOIR ARCADEのゲーム一覧</a></p>
+  </details>
+</div>
+
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+   <div class="st"><i>🗺️</i><div><b>1. 見取り図を調べる</b><span>光る印をタップ。手がかりが<em>ノートに書き込まれる</em>。調べられるのは<em>4か所まで</em>。</span></div></div>
+   <div class="st"><i>🧠</i><div><b>2. トリックを選ぶ</b><span>「推理する」で、<em>6つの密室トリック</em>から1つ選ぶ。</span></div></div>
+   <div class="st"><i>📌</i><div><b>3. 決め手を示す</b><span>ノートの中から、<em>トリックを証明する手がかり</em>を1つ選ぶ。</span></div></div>
+   <div class="st"><i>⭐</i><div><b>4. 全5件で採点</b><span>少ない調査で見抜くほど高得点。<em>目立つ手がかりはミスリード</em>かも。</span></div></div>
+  </div>
+  <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
+</div>
+
+<div class="screen" id="sRes">
+  <div class="sub">CASE CLOSED</div>
+  <div class="rank" id="rRank">A</div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rScore">0</div>
+  <p id="rLine" style="margin-top:-6px"></p>
+  <ul class="learn" id="rList"></ul>
+  <a class="artlink" href="/column/locked-room-tricks/"><small>READ</small>密室トリック6つの基本パターンと、謎を見抜く4つの視点を記事で読む ›</a>
+  <a class="artlink" href="/column/"><small>MORE</small>ほかの読みものを見る ›</a>
+  <div class="row"><button class="btn" id="bAgain">もう一度</button><button class="btn" id="bShare">結果をシェア</button><button class="btn ghost" id="bHome">タイトルへ</button></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+
+<script src="/assets/cg/kit.js"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,esc=K.esc,S=K.snd,FAST=/fast/.test(location.search);
+var save=K.store('noir_lockednote_v1',{best:0,plays:0,snd:1,how:0,solved:0});
+K.sndButton($('bSnd'),save);
+
+var T={
+ string:{i:'🧵',n:'糸と針',d:'部屋を出てから、細い糸などで外から鍵を動かした'},
+ time:{i:'🕰️',n:'時間の錯覚',d:'事件の起きた時刻が、思われているのとちがう'},
+ hide:{i:'📦',n:'室内に隠れる',d:'中に隠れていて、発見の騒ぎにまぎれて出た'},
+ remote:{i:'⚙️',n:'外からの仕掛け',d:'部屋に入らず、仕掛けや外から事件を起こした'},
+ key:{i:'🔑',n:'鍵のすり替え',d:'「鍵は中にあった」「鍵は1本」が作られた状況'},
+ passage:{i:'🕳️',n:'抜け穴・隠し扉',d:'そもそも部屋は閉じていなかった'}
+};
+var TORDER=['string','time','hide','remote','key','passage'];
+/* s: 2=決め手, 1=補強, 0=ミスリード/関係なし */
+var CASES=[
+ {t:'書斎の懐中時計',a:'string',in:'骨董商の書斎から、金の懐中時計が消えた。ドアは内側から掛け金がかかり、窓も閉まっていた。',
+  sp:[{i:'🚪',n:'ドア',x:.5,y:.93,c:'内側の掛け金は、つまみを横に倒すだけの古い型。つまみに細い繊維が1本からまっている。',s:1},
+      {i:'🧹',n:'ドアの下',x:.2,y:.78,c:'ドアと床のすき間は指1本ぶん。外の廊下に、切れた黒い糸くずが落ちていた。',s:2},
+      {i:'🪟',n:'窓',x:.55,y:.07,c:'内側から掛け金。窓枠にはほこりが積もったままで、最近開けた跡はない。',s:0},
+      {i:'🔥',n:'暖炉',x:.9,y:.45,c:'煙突は細く、猫も通れないほど。灰は冷えている。',s:0},
+      {i:'🗄️',n:'金庫',x:.15,y:.3,c:'金庫は開いていた。番号を知っているのは主人と秘書だけだという。',s:0},
+      {i:'📚',n:'本棚',x:.62,y:.42,c:'本は整然と並ぶ。棚を動かした跡はない。',s:0}],
+  w:'犯人は部屋を出てから、ドアの下のすき間に通した糸で掛け金のつまみを倒した。廊下の糸くずと、つまみの繊維がその跡。金庫の番号はミスリード。'},
+ {t:'アトリエの黒い絵',a:'time',in:'夜10時、管理人は鍵をかける前に部屋をのぞき「絵は無事だった」と言う。翌朝、新作の絵が黒く塗りつぶされていた。',
+  sp:[{i:'🖼️',n:'イーゼル',x:.45,y:.45,c:'黒い絵の具は、触っても指につかないほど乾いている。この絵の具は乾くまで丸一日かかる種類だ。',s:2},
+      {i:'🧺',n:'大きな布',x:.7,y:.55,c:'絵にかけていた大きな布。管理人は「布をかけたまま、部屋をのぞいただけ」と話す。',s:1},
+      {i:'🚪',n:'ドア',x:.2,y:.93,c:'鍵は管理人の鍵束に。鍵穴に傷はない。',s:0},
+      {i:'🔲',n:'天窓',x:.5,y:.07,c:'天窓は人が通れない大きさで、内側から閉まっている。',s:0},
+      {i:'🎨',n:'絵の具棚',x:.88,y:.25,c:'黒の絵の具のチューブが1本だけ、ほとんど空になっている。',s:0},
+      {i:'💧',n:'床のしずく',x:.22,y:.62,c:'床に黒いしずくの跡が点々と。どれもすっかり固まっている。',s:1}],
+  w:'絵は、鍵をかける前の日にはもう塗りつぶされていた。布がかかっていたので管理人は気づかなかっただけ。乾くのに丸一日かかる絵の具が、時刻のずれを証明する。'},
+ {t:'展示室の青い宝石',a:'hide',in:'閉館後の展示室。朝、警備員が鍵を開けると宝石が消えていた。警備員はすぐ応援を呼びに走った。',
+  sp:[{i:'💎',n:'展示ケース',x:.5,y:.45,c:'ガラスのふたが外されている。こじ開けた跡はない。',s:0},
+      {i:'🛡️',n:'飾りの甲冑',x:.12,y:.35,c:'甲冑の中は空洞。足もとのほこりが、人が立っていたように丸く消えている。',s:2},
+      {i:'🚪',n:'ドア',x:.5,y:.93,c:'鍵は警備員室の1本だけ。ゆうべから誰も持ち出していない。',s:0},
+      {i:'🌀',n:'通風口',x:.88,y:.12,c:'通風口は手のひらほどの大きさ。ねじはさびついている。',s:0},
+      {i:'🪟',n:'窓',x:.9,y:.6,c:'はめごろしの窓で、開かない。',s:0},
+      {i:'📋',n:'警備記録',x:.75,y:.88,c:'「7:02 開錠、異常発見、応援を呼ぶ」「7:09 戻る」。この7分間、ドアは開いたままだった。',s:1}],
+  w:'犯人は閉館前から甲冑の中に隠れていた。朝、警備員がドアを開けて応援を呼びに行った7分間に、開いたドアから出ていった。'},
+ {t:'温室の割れた花瓶',a:'remote',in:'鍵のかかった温室で、棚の上の高価な花瓶が落ちて割れた。音がしたのは、全員が食堂にそろっていた夕食の最中だった。',
+  sp:[{i:'🪵',n:'棚の端',x:.78,y:.3,c:'花瓶があった棚の端に、小さな水たまり。そばに、くさび形の木片が濡れて転がっている。',s:2},
+      {i:'🏺',n:'花瓶の破片',x:.72,y:.55,c:'破片は棚の真下に集まっている。投げつけたようには散っていない。',s:1},
+      {i:'🚪',n:'ドア',x:.3,y:.93,c:'温室の鍵は主人のポケットに。夕食のあいだ、ずっと持っていた。',s:0},
+      {i:'🪟',n:'窓',x:.1,y:.4,c:'窓は内側から閉まっている。外の土に足跡はない。',s:0},
+      {i:'🪴',n:'大きな鉢',x:.4,y:.45,c:'鉢の陰には、人が隠れられるほどのすき間はない。',s:0},
+      {i:'🚿',n:'じょうろ',x:.12,y:.68,c:'じょうろは乾いている。今日は誰も水やりをしていない。',s:1}],
+  w:'花瓶は、時間がたつと溶けて形が変わるもので、棚の端ぎりぎりに支えられていた。それが溶けて、だれも部屋にいない夕食中に落ちた。水やりもしていないのに残った水たまりが決め手。'},
+ {t:'雨の夜の遺言状',a:'key',in:'事務所の資料室から遺言状が消えた。ドアは施錠され、ただ1本の鍵は室内の机の上。ドアを破って最初に入ったのは助手だった。外は一晩中の雨。',
+  sp:[{i:'🔑',n:'机の上の鍵',x:.5,y:.4,c:'鍵に、雨のしずくがついている。部屋の中はどこも乾いているのに。',s:2},
+      {i:'🚪',n:'ドア',x:.5,y:.93,c:'ドアは助手が体当たりで開けた。蝶番がゆがんでいる。',s:1},
+      {i:'🪟',n:'窓',x:.88,y:.2,c:'窓は内側から閉まり、濡れているのは外側だけ。',s:0},
+      {i:'🗃️',n:'書類棚',x:.12,y:.3,c:'引き出しが一段だけ開いている。中身はきれいに抜かれている。',s:0},
+      {i:'☂️',n:'傘立て',x:.8,y:.85,c:'助手の傘は廊下の傘立てに。さっきまで外にいたらしく、まだ濡れている。',s:1},
+      {i:'🧰',n:'小さな金庫',x:.2,y:.7,c:'金庫は閉まったまま。今回は関係なさそうだ。',s:0}],
+  w:'鍵は最初から部屋の中にあったわけではない。外から来た人物が、ドアを破って入った直後に机へ置いた。乾いた部屋で濡れている鍵が、外から持ち込まれた証拠。'},
+ {t:'図書室の初版本',a:'passage',in:'古い洋館の図書室。ドアの前には一晩中、執事が座っていた。それでも朝、展示台の初版本が消えていた。',
+  sp:[{i:'📚',n:'壁際の本棚',x:.12,y:.4,c:'本棚の前の床に、半円を描くうすいすり跡がある。',s:2},
+      {i:'🧱',n:'壁',x:.12,y:.75,c:'壁を叩くと、本棚の横の一か所だけ音が軽い。',s:1},
+      {i:'🚪',n:'ドア',x:.6,y:.93,c:'執事は一晩中ドアの前にいた。居眠りもしていないと言う。',s:0},
+      {i:'🪟',n:'窓',x:.6,y:.07,c:'窓には鉄格子。外れた跡はない。',s:0},
+      {i:'📖',n:'展示台',x:.55,y:.48,c:'ガラスのふたは閉じている。ふたは上に持ち上げるだけで開く。',s:0},
+      {i:'🔥',n:'暖炉',x:.9,y:.45,c:'暖炉の灰に、だれかが踏んだ跡はない。',s:0}],
+  w:'本棚の裏が隠し扉になっていて、そこから出入りした。本棚が回転したときにできる半円のすり跡が決め手。ノックスの十戒どおり、抜け穴は「1つだけ」。'},
+ {t:'ホテルの切手アルバム',a:'string',in:'ホテルの客室から、オークションに出す切手アルバムが消えた。ドアはオートロックで、記録上だれも開けていない。窓の掛け金は内側からかかっていた。',
+  sp:[{i:'🪟',n:'窓の掛け金',x:.4,y:.07,c:'掛け金のつまみに、こすれた細い線が数本。',s:1},
+      {i:'🧵',n:'窓枠のすき間',x:.68,y:.1,c:'窓枠のすき間から外へ、ほつれた釣り糸が数センチ出ている。',s:2},
+      {i:'🌃',n:'ベランダ',x:.9,y:.38,c:'隣の部屋のベランダとは、手すりごしに行き来できる距離。',s:1},
+      {i:'🚪',n:'ドア',x:.5,y:.93,c:'オートロックの記録では、ゆうべは一度も開いていない。',s:0},
+      {i:'👔',n:'クローゼット',x:.12,y:.5,c:'中は空っぽ。ハンガーは整然と並んでいる。',s:0},
+      {i:'🔐',n:'部屋の金庫',x:.75,y:.65,c:'金庫は使われていなかった。アルバムは机に置いてあったという。',s:0}],
+  w:'犯人は窓からベランダへ出て、窓枠のすき間に通した糸で、外から掛け金を倒した。すき間に残った釣り糸が決め手。'},
+ {t:'ジャズ喫茶の売上金',a:'time',in:'閉店後のジャズ喫茶から売上金が消えた。最後に鍵をかけた副店長には10時以降のアリバイがある。でも隣の住人は「11時すぎまで店から音楽が聞こえた」と言う。',
+  sp:[{i:'🎶',n:'レコードプレーヤー',x:.2,y:.35,c:'自動で最初から何度もくり返し再生する設定になっている。',s:2},
+      {i:'💿',n:'レコード棚',x:.12,y:.7,c:'棚から出ているのは1枚だけ。演奏時間がとても長いレコードだ。',s:1},
+      {i:'🧾',n:'レジ',x:.7,y:.4,c:'レジは空。こじ開けた跡はない。',s:0},
+      {i:'🚪',n:'裏口',x:.92,y:.75,c:'裏口は内側からかんぬき。かんぬきにはほこりが積もっている。',s:0},
+      {i:'🕰️',n:'壁の時計',x:.5,y:.08,c:'壁の時計は正確に動いている。',s:0},
+      {i:'🥃',n:'カウンター',x:.42,y:.72,c:'洗っていないグラスが2つ。閉店前のお客のものらしい。',s:0}],
+  w:'「11時まで誰かが店にいた」という時刻そのものが錯覚。くり返し再生されるレコードが、無人の店で鳴り続けていた。'},
+ {t:'楽屋のティアラ',a:'hide',in:'開演前、鍵のかかった楽屋で大きな物音。スタッフが合鍵で開けるとティアラが消えていた。全員が犯人を追って、廊下の非常口へ走った。',
+  sp:[{i:'🧳',n:'衣装ケース',x:.2,y:.35,c:'人が入れる大きさ。内側にも留め金がついていて、中から開け閉めできる。',s:2},
+      {i:'🪑',n:'倒れたいす',x:.5,y:.5,c:'いすが1脚倒れている。物音の正体はこれらしい。',s:1},
+      {i:'🚨',n:'非常口',x:.9,y:.85,c:'非常口は開いていたが、外の非常階段のほこりに足跡はない。',s:1},
+      {i:'🪞',n:'鏡台',x:.75,y:.2,c:'鏡台の引き出しが開いている。',s:0},
+      {i:'🚪',n:'ドア',x:.4,y:.93,c:'合鍵は舞台監督が持っていた。',s:0},
+      {i:'🌀',n:'換気口',x:.5,y:.07,c:'天井の換気口は小さく、ねじも固い。',s:0}],
+  w:'犯人は衣装ケースの中に隠れ、物音でスタッフを呼び寄せた。みんなが非常口へ走ったすきに、ケースから出て堂々と立ち去った。'},
+ {t:'時計塔の設計図',a:'key',in:'時計塔の管理室から設計図が消えた。部屋の鍵は管理人室のキーボックスに1本だけ。管理人は「鍵は一度も持ち出されていない」と言う。',
+  sp:[{i:'🗝️',n:'キーボックス',x:.15,y:.85,c:'「管理室」のフックにかかっていたのは、形のよく似た倉庫の鍵だった。',s:2},
+      {i:'🚪',n:'ドア',x:.4,y:.93,c:'鍵穴に傷はない。正しい鍵で開けられている。',s:1},
+      {i:'🪟',n:'窓',x:.88,y:.3,c:'地上30メートル。窓は開くが、外に足場はない。',s:0},
+      {i:'⚙️',n:'大歯車',x:.55,y:.4,c:'歯車の音が大きく、中の物音は外に聞こえない。',s:0},
+      {i:'📐',n:'図面棚',x:.15,y:.3,c:'引き出しは整理されたまま、1枚だけ抜かれている。',s:0},
+      {i:'🧴',n:'油さし',x:.75,y:.75,c:'歯車用の油さし。最近使われたばかりだ。',s:0}],
+  w:'本物の鍵は、よく似た倉庫の鍵とすり替えられていた。「鍵はずっとキーボックスにあった」という思いこみが作られた密室。'}
+];
+
+/* ================= state ================= */
+var G=null;
+function show(id){K.show(['sTitle','sHow','sRes'],id);$('game').classList.toggle('on',!id);}
+function titleStat(){$('tStat').textContent=save.plays?('ベストスコア '+save.best+'　／　解決した事件 のべ'+save.solved+'件'):'';}
+titleStat();
+$('bStart').onclick=function(){S.init();S.click();if(!save.how){show('sHow');return;}start();};
+$('bHow').onclick=function(){S.click();show('sHow');};
+$('bHowOk').onclick=function(){S.click();save.how=1;save.save();start();};
+$('bAgain').onclick=function(){S.click();start();};
+$('bHome').onclick=function(){S.click();titleStat();show('sTitle');};
+$('hQuit').onclick=function(){S.click();K.modal('中断しますか？','<p>今の事件ファイルは記録されません。</p>',[{t:'タイトルへ',cls:'main',fn:function(){$('ded').classList.remove('on');titleStat();show('sTitle');}},{t:'続ける',cls:'ghost'}]);};
+$('bShare').onclick=function(){K.share('密室トリック推理ゲーム「密室ノート」でランク'+G.rank+'（'+G.score+'点・'+G.solved+'/5件解決）。この密室、あなたは見抜ける？ #NOIRARCADE','https://noirarcade.com/column/locked-room-tricks/game/');};
+
+function start(){
+  G={list:K.shuf(CASES).slice(0,5),idx:0,score:0,solved:0,ev:0,log:[]};
+  show(null);K.ev('game_start',{game:'lockednote'});openCase();
+}
+function openCase(){
+  var c=G.list[G.idx];G.c=c;G.looks=4;G.found=[];
+  $('hCase').textContent='CASE '+(G.idx+1)+'/5';$('hPt').textContent=G.score;
+  $('cTitle').textContent='FILE '+(G.idx+1)+'　'+c.t;$('cIntro').textContent=c.in;
+  var w=$('planw');w.querySelectorAll('.spot').forEach(function(e){e.remove();});
+  G.spots=K.shuf(c.sp.map(function(s,i){return i;}));
+  c.sp.forEach(function(s,i){var b=document.createElement('button');b.className='spot';b.style.left=(s.x*100)+'%';b.style.top=(s.y*100)+'%';b.innerHTML='<i>'+s.i+'</i><b>'+esc(s.n)+'</b>';b.onclick=function(){look(i,b);};w.appendChild(b);});
+  drawPlan($('plan'),c,G.idx);renderLooks();renderNote();
+}
+function renderLooks(){var h='調べる ';for(var i=0;i<4;i++)h+='<span class="'+(i<G.looks?'':'off')+'">🔍</span>';$('looks').innerHTML=h+'　<span style="font-size:11px">あと'+G.looks+'回</span>';}
+function renderNote(){
+  var c=G.c,h='<p class="nt">NOTEBOOK — 手がかり</p>';
+  if(!G.found.length)h+='<p class="empty">見取り図の印をタップして、部屋を調べよう。目立つものほど、ミスリードかもしれない。</p>';
+  G.found.forEach(function(i){var s=c.sp[i];h+='<div class="ni"><em>'+s.i+'</em><span><b>'+esc(s.n)+'</b>：'+esc(s.c)+'</span></div>';});
+  $('note').innerHTML=h;$('note').scrollTop=1e5;
+}
+function look(i,el){
+  if(G.found.indexOf(i)>=0){K.toast(esc(G.c.sp[i].n)+'はもう調べた');return;}
+  if(G.looks<=0){S.bad();K.toast('調べる回数がもうない。<br>「推理する」で答えを出そう');K.shake($('bDeduce'));return;}
+  G.looks--;G.found.push(i);el.classList.add('done');S.pop();renderLooks();renderNote();
+  if(!G.looks)setTimeout(function(){if(!$('ded').classList.contains('on')&&$('game').classList.contains('on'))K.toast('調査終了。ノートを見て推理しよう');},300);
+}
+$('bDeduce').onclick=function(){S.click();$('toast').classList.remove('on');
+  var d=$('ded');
+  d.innerHTML='<div class="sub">DEDUCTION 1/2</div><h3>使われた密室トリックは？</h3><p class="q">'+esc(G.c.t)+'。ノートの手がかりから考えよう。</p><div class="tgrid">'+
+   TORDER.map(function(k){var t=T[k];return'<button data-t="'+k+'"><i>'+t.i+'</i><span><b>'+t.n+'</b><small>'+t.d+'</small></span></button>';}).join('')+
+   '</div><div class="row"><button class="btn ghost" id="dBack">もう少し調べる</button></div>';
+  d.classList.add('on');
+  d.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){S.click();pickEv(b.getAttribute('data-t'));};});
+  $('dBack').onclick=function(){S.click();d.classList.remove('on');};
+};
+function pickEv(tk){
+  var d=$('ded'),c=G.c;
+  d.innerHTML='<div class="sub">DEDUCTION 2/2</div><h3>決め手になった手がかりは？</h3><p class="q">'+T[tk].i+' 「'+T[tk].n+'」を証明する手がかりを、ノートから1つ選ぼう。</p><div class="elist">'+
+   G.found.map(function(i){var s=c.sp[i];return'<button data-e="'+i+'"><em>'+s.i+'</em><span><b>'+esc(s.n)+'</b>：'+esc(s.c)+'</span></button>';}).join('')+
+   '<button data-e="-1"><em>❔</em><span>決め手はまだ見つけていない</span></button></div>';
+  d.querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){S.click();judge(tk,+b.getAttribute('data-e'));};});
+  d.scrollTop=0;
+}
+function judge(tk,ei){
+  var c=G.c,ok=tk===c.a,ev=ei>=0?c.sp[ei].s:0,gain=0;
+  if(ok)gain+=100;
+  if(ev===2)gain+=60;else if(ev===1)gain+=25;
+  if(ok)gain+=G.looks*15;
+  G.score+=gain;if(ok){G.solved++;save.solved++;}if(ev===2)G.ev++;
+  G.log.push({t:c.t,a:c.a,ok:ok,ev:ev});
+  var key=c.sp.filter(function(s){return s.s===2;})[0];
+  var d=$('ded');
+  d.innerHTML='<div class="sub">VERDICT</div><div class="verdict">'+
+   '<div class="stamp '+(ok?'ok':'ng')+'">'+(ok?'解決':'迷宮入り')+'</div>'+
+   '<div class="vrow">トリック：<b class="'+(ok?'o':'x')+'">'+(ok?'◎ ':'✗ ')+T[tk].i+' '+T[tk].n+'</b>'+(ok?'':'<br>正解は <b class="o">'+T[c.a].i+' '+T[c.a].n+'</b>')+'</div>'+
+   '<div class="vrow">決め手：'+(ev===2?'<b class="o">◎ '+esc(key.n)+'</b>':ev===1?'<b>△ 補強にはなるが、決め手は「'+esc(key.n)+'」</b>':'<b class="x">✗ 決め手は「'+esc(key.n)+'」</b>')+'<br><small style="color:var(--dim)">'+esc(key.c)+'</small></div>'+
+   '<div class="why">'+esc(c.w)+'</div>'+
+   '<div class="gain">+'+gain+' 点'+(ok&&G.looks?'<small style="font-size:12px;color:var(--dim)">（調査の残り '+G.looks+'回 ボーナス込み）</small>':'')+'</div>'+
+   '</div><div class="row"><button class="btn main" id="dNext">'+(G.idx<4?'次の事件へ':'結果を見る')+'</button></div>';
+  d.scrollTop=0;
+  setTimeout(function(){ok?S.good():S.bad();},FAST?0:200);
+  $('hPt').textContent=G.score;
+  $('dNext').onclick=function(){S.click();d.classList.remove('on');G.idx++;if(G.idx>=5)endGame();else openCase();};
+}
+function endGame(){
+  var sc=G.score,r=sc>=850?'S':sc>=650?'A':sc>=450?'B':sc>=250?'C':'D';G.rank=r;
+  $('rRank').textContent=r;$('rTitle').textContent={S:'密室の名探偵',A:'敏腕の推理家',B:'頼れる助手',C:'見習い探偵',D:'ノートを読み直そう'}[r];
+  $('rScore').textContent=sc+' 点';
+  $('rLine').innerHTML='解決 '+G.solved+'/5件　決め手を示せた事件 '+G.ev+'/5件';
+  $('rList').innerHTML=G.log.map(function(l){return'<li class="'+(l.ok?'ok':'ng')+'"><b>'+(l.ok?'✓':'✗')+'</b><div>'+esc(l.t)+'　'+T[l.a].i+' '+T[l.a].n+'<small>'+T[l.a].d+'</small></div></li>';}).join('');
+  save.plays++;if(sc>save.best)save.best=sc;save.save();K.ev('game_end',{game:'lockednote',score:sc,rank:r});
+  setTimeout(function(){S.win();show('sRes');K.refreshAd();},FAST?0:300);
+}
+
+/* ================= drawing ================= */
+function drawPlan(cv,c,seed){
+  var x=cv.getContext('2d'),W=cv.width,H=cv.height,i;
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#13263a');g.addColorStop(1,'#0b1826');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(140,192,228,.08)';x.lineWidth=1;
+  for(i=0;i<=W;i+=25){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}
+  for(i=0;i<=H;i+=25){x.beginPath();x.moveTo(0,i);x.lineTo(W,i);x.stroke();}
+  var m=26;
+  /* floor planks */
+  x.fillStyle='rgba(140,192,228,.04)';x.fillRect(m,m,W-2*m,H-2*m);
+  /* rug */
+  x.strokeStyle='rgba(140,192,228,.18)';x.setLineDash([6,6]);x.strokeRect(W*.3,H*.3,W*.4,H*.38);x.setLineDash([]);
+  /* walls */
+  x.strokeStyle='#cfe4f3';x.lineWidth=9;x.lineCap='square';x.strokeRect(m,m,W-2*m,H-2*m);
+  /* openings */
+  c.sp.forEach(function(s){
+    var px=s.x*W,py=s.y*H,door=/ドア|裏口|非常口/.test(s.n),win=/窓|天窓|ベランダ/.test(s.n)&&!/金庫/.test(s.n);
+    var wall=py>H-m*3?'b':py<m*3?'t':px<m*3?'l':px>W-m*3?'r':null;
+    if(!wall||!(door||win))return;
+    var len=door?70:90;
+    x.strokeStyle='#13263a';x.lineWidth=11;x.beginPath();
+    if(wall==='b'||wall==='t'){var yy=wall==='b'?H-m:m;x.moveTo(px-len/2,yy);x.lineTo(px+len/2,yy);}else{var xx=wall==='l'?m:W-m;x.moveTo(xx,py-len/2);x.lineTo(xx,py+len/2);}
+    x.stroke();
+    x.strokeStyle='#cfe4f3';x.lineWidth=2;
+    if(door){x.beginPath();if(wall==='b'){x.moveTo(px-len/2,H-m);x.lineTo(px-len/2,H-m-len);x.arc(px-len/2,H-m,len,-Math.PI/2,0);}else if(wall==='t'){x.moveTo(px-len/2,m);x.lineTo(px-len/2,m+len);x.arc(px-len/2,m,len,Math.PI/2,0,true);}else if(wall==='r'){x.moveTo(W-m,py+len/2);x.lineTo(W-m-len,py+len/2);x.arc(W-m,py+len/2,len,Math.PI,-Math.PI/2);}else{x.moveTo(m,py+len/2);x.lineTo(m+len,py+len/2);x.arc(m,py+len/2,len,0,-Math.PI/2,true);}x.stroke();}
+    else{x.beginPath();if(wall==='b'||wall==='t'){var y2=wall==='b'?H-m:m;x.moveTo(px-len/2,y2-4);x.lineTo(px+len/2,y2-4);x.moveTo(px-len/2,y2+4);x.lineTo(px+len/2,y2+4);}else{var x2=wall==='l'?m:W-m;x.moveTo(x2-4,py-len/2);x.lineTo(x2-4,py+len/2);x.moveTo(x2+4,py-len/2);x.lineTo(x2+4,py+len/2);}x.stroke();}
+  });
+  /* furniture shadows */
+  c.sp.forEach(function(s){var px=s.x*W,py=s.y*H;if(/ドア|窓|口|ベランダ/.test(s.n))return;x.fillStyle='rgba(140,192,228,.07)';x.strokeStyle='rgba(140,192,228,.3)';x.lineWidth=1.5;x.beginPath();x.rect(px-46,py-34,92,68);x.fill();x.stroke();});
+  /* lock mark */
+  x.fillStyle='rgba(224,96,79,.9)';x.font='bold 16px Georgia,serif';x.textAlign='right';x.fillText('LOCKED',W-m-12,H-m-14);
+  x.fillStyle='rgba(207,228,243,.5)';x.font='13px Georgia,serif';x.textAlign='left';x.fillText('PLAN No.'+(seed+1),m+12,m+24);
+}
+
+var bgf=K.bokeh($('bg'),['#3a6a9a','#8cc0e4','#2a4a6a','#c9a45c'],{rain:60,top:'#0d1420',bot:'#05070b'});
+K.loop(function(dt){bgf(dt);});
+
+function drawArt(){
+  var cv=$('art'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#14263a');g.addColorStop(1,'#070d16');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(140,192,228,.1)';for(var i=0;i<W;i+=30){c.beginPath();c.moveTo(i,0);c.lineTo(i,H);c.stroke();}for(i=0;i<H;i+=30){c.beginPath();c.moveTo(0,i);c.lineTo(W,i);c.stroke();}
+  c.strokeStyle='#cfe4f3';c.lineWidth=8;c.strokeRect(80,60,440,370);
+  c.lineWidth=2;c.beginPath();c.moveTo(250,430);c.lineTo(250,360);c.arc(250,430,70,-Math.PI/2,0);c.stroke();
+  c.beginPath();c.moveTo(330,56);c.lineTo(430,56);c.moveTo(330,64);c.lineTo(430,64);c.stroke();
+  c.fillStyle='rgba(140,192,228,.08)';c.strokeStyle='rgba(140,192,228,.4)';[[120,110,110,70],[360,240,120,80],[130,280,80,90]].forEach(function(r){c.fillRect(r[0],r[1],r[2],r[3]);c.strokeRect(r[0],r[1],r[2],r[3]);});
+  c.fillStyle='rgba(224,96,79,.95)';c.font='bold 22px Georgia,serif';c.fillText('LOCKED',400,410);
+  /* keyhole */
+  var kx=680,ky=230;var kg=c.createRadialGradient(kx,ky,10,kx,ky,190);kg.addColorStop(0,'rgba(201,164,92,.35)');kg.addColorStop(1,'rgba(201,164,92,0)');c.fillStyle=kg;c.fillRect(480,0,400,H);
+  c.fillStyle='#c9a45c';c.beginPath();c.arc(kx,ky,105,0,7);c.fill();c.fillStyle='#0b0b0f';c.beginPath();c.arc(kx,ky-20,32,0,7);c.fill();c.beginPath();c.moveTo(kx-20,ky);c.lineTo(kx+20,ky);c.lineTo(kx+34,ky+70);c.lineTo(kx-34,ky+70);c.closePath();c.fill();
+  c.fillStyle='#ece6da';c.font='60px sans-serif';c.textAlign='center';c.fillText('🔍',kx+90,ky+150);
+  c.font='34px sans-serif';c.fillText('🧵',170,150);c.fillText('🔑',420,290);c.fillText('🕰️',170,335);
+}
+drawArt();
+})();
+</script>
+</body>
+</html>
