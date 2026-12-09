@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>暗号資料室｜暗号の歴史を解読して体験する無料ゲーム | NOIR ARCADE</title>
+<meta name="description" content="スキュタレー、シーザー暗号、頻度分析、ヴィジュネル暗号、エニグマ。5つの時代の暗号文を、棒・円盤・グラフ・鍵のダイヤル・解読機を動かして自分の手で解く無料ブラウザ謎解きゲーム。記事「暗号の歴史と種類をやさしく解説」の実践編。">
+<link rel="canonical" href="https://noirarcade.com/column/cipher-history/game/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="暗号資料室｜暗号の歴史を解読して体験する無料ゲーム">
+<meta property="og:description" content="古代スパルタからエニグマまで。5つの時代の暗号文を、自分の手で解読する謎解きブラウザゲーム。">
+<meta property="og:url" content="https://noirarcade.com/column/cipher-history/game/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/game-cipherroom.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/column/cipher-history/game/#game","name":"暗号資料室","url":"https://noirarcade.com/column/cipher-history/game/","description":"スキュタレー、シーザー暗号、頻度分析、ヴィジュネル暗号、エニグマ。5つの時代の暗号文を、道具を動かして自分の手で解読する無料ブラウザ謎解きゲーム。","image":"https://noirarcade.com/assets/og/game-cipherroom.jpg","inLanguage":"ja","genre":["謎解き","パズル"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 12+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"読みもの","item":"https://noirarcade.com/column/"},{"@type":"ListItem","position":3,"name":"暗号の歴史","item":"https://noirarcade.com/column/cipher-history/"},{"@type":"ListItem","position":4,"name":"暗号資料室","item":"https://noirarcade.com/column/cipher-history/game/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<style>
+:root{--acc:#8fd0b4}
+.btn{background:rgba(143,208,180,.08)}
+.rate{border-color:var(--acc);color:var(--acc)}
+#game{position:absolute;inset:0;display:none;flex-direction:column;z-index:10;max-width:620px;margin:0 auto;padding-bottom:env(safe-area-inset-bottom)}
+#game.on{display:flex}
+.hud{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 4px;font-size:12px;color:var(--dim)}
+.hud .cs{font-family:Georgia,serif;letter-spacing:.14em;color:var(--ink)}
+.hud .sp{flex:1}
+.hud .pt{font-family:Georgia,serif;font-size:18px;color:var(--ink)}
+.hud .tm{font-family:Georgia,serif;font-size:13px;color:var(--dim);min-width:38px;text-align:right}
+.hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
+.era{padding:2px 14px 4px;text-align:left}
+.era .ey{font-family:Georgia,serif;font-size:11px;letter-spacing:.22em;color:var(--acc)}
+.era h2{font-family:var(--serif);font-size:18px;color:var(--ink);letter-spacing:.04em;font-weight:600;margin-top:1px}
+.era p{font-size:12.5px;line-height:1.6;color:var(--dim);margin-top:2px}
+.era p b{color:var(--ink);font-weight:500}
+.work{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:6px 12px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.lbl{font-size:11px;letter-spacing:.18em;color:var(--dim);font-family:Georgia,serif;align-self:stretch;text-align:left}
+.tape{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:100%}
+.tape span{width:22px;height:28px;display:grid;place-items:center;background:linear-gradient(180deg,#e9dfc6,#d6c9a8);color:#2b2316;font-size:15px;font-weight:600;border-radius:2px}
+.grid{display:grid;gap:3px;padding:8px;border-radius:12px;background:linear-gradient(90deg,#4a3a26,#6b5434 30%,#4a3a26);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.grid span{width:30px;height:32px;display:grid;place-items:center;background:#efe6cf;color:#2b2316;font-size:17px;font-weight:600;border-radius:3px}
+.grid span.pad{background:#cfc4a8;color:#8a7d66}
+.rods{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.rods button{border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13px;color:var(--ink);background:rgba(255,255,255,.035);min-width:58px;line-height:1.3}
+.rods button small{display:block;font-size:10px;color:var(--dim)}
+.rods button.sel{border-color:var(--acc);background:rgba(143,208,180,.16);color:var(--acc)}
+.prev{align-self:stretch;background:rgba(143,208,180,.06);border:1px solid rgba(143,208,180,.3);border-radius:12px;padding:8px 10px;text-align:center;min-height:48px}
+.prev .pl{font-size:10.5px;letter-spacing:.2em;color:var(--dim);font-family:Georgia,serif}
+.prev .pt2{font-size:19px;letter-spacing:.12em;color:#eaf6ef;line-height:1.5;word-break:break-all;font-weight:600}
+.prev .pt2 i{font-style:normal}
+.prev .pt2 i.c0{color:#ffd28a}.prev .pt2 i.c1{color:#8fd0b4}.prev .pt2 i.c2{color:#b4b9ff}
+.prev .pt2 i.ok{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+.diskw{position:relative;width:min(300px,78vw,36vh);aspect-ratio:1;touch-action:none;cursor:grab}
+.diskw canvas{width:100%;height:100%;display:block}
+.turn{display:flex;gap:10px;align-items:center;justify-content:center}
+.turn button{width:52px;height:44px;border-radius:12px;border:1px solid var(--line);font-size:18px;color:var(--ink);background:rgba(255,255,255,.04);user-select:none;-webkit-user-select:none}
+.turn button:active{transform:scale(.94);background:rgba(143,208,180,.18)}
+.turn .sv{font-family:Georgia,serif;font-size:14px;color:var(--dim);min-width:90px;text-align:center}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:min(150px,20vh);align-self:stretch;padding:0 2px}
+.bars button{flex:1;max-width:30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;padding:0}
+.bars button i{display:block;width:100%;background:linear-gradient(180deg,#8fd0b4,#3d7a63);border-radius:4px 4px 0 0;min-height:4px}
+.bars button b{font-size:13px;color:var(--ink);font-weight:600}
+.bars button small{font-size:9px;color:var(--dim)}
+.bars button.sel i{background:linear-gradient(180deg,#ffd28a,#b07a2a)}
+.bars button.sel b{color:#ffd28a}
+.choice{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.choice button{width:56px;height:52px;border-radius:12px;border:1px solid var(--line);font-size:22px;color:var(--ink);background:rgba(255,255,255,.04);font-weight:600}
+.choice button:active{transform:scale(.94)}
+.ctext{font-size:15px;letter-spacing:.1em;line-height:1.6;color:#d8cfbf;word-break:break-all;text-align:center;font-family:var(--serif)}
+.dials{display:flex;gap:12px;justify-content:center}
+.dial{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dial button{width:56px;height:38px;border-radius:10px;border:1px solid var(--line);font-size:16px;color:var(--ink);background:rgba(255,255,255,.04);user-select:none;-webkit-user-select:none}
+.dial button:active{transform:scale(.94);background:rgba(143,208,180,.18)}
+.dial .dv{width:56px;height:56px;display:grid;place-items:center;font-size:28px;font-weight:700;border-radius:12px;background:#11161a;border:2px solid}
+.dial.c0 .dv{color:#ffd28a;border-color:#ffd28a}.dial.c1 .dv{color:#8fd0b4;border-color:#8fd0b4}.dial.c2 .dv{color:#b4b9ff;border-color:#b4b9ff}
+.crib{font-size:12.5px;color:var(--dim);text-align:center;line-height:1.6}
+.crib b{color:var(--ink);letter-spacing:.15em}
+.bombe{display:flex;gap:8px;justify-content:center}
+.drum{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#555c63,#1c2024 70%);border:3px solid #8a9299;display:grid;place-items:center;font-family:Georgia,serif;font-size:20px;color:#f0f0f0;box-shadow:0 6px 20px rgba(0,0,0,.6);position:relative}
+.drum:after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px dashed rgba(255,255,255,.18);animation:spin 1.2s linear infinite}
+.drum.stop:after{animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cmp{display:grid;grid-template-columns:auto repeat(6,32px);gap:3px;align-items:center;font-size:17px;font-weight:600}
+.cmp span{height:34px;display:grid;place-items:center;border-radius:6px;background:rgba(255,255,255,.05)}
+.cmp span.h{background:none;font-size:10.5px;color:var(--dim);font-weight:400;padding-right:4px;letter-spacing:.1em}
+.cmp span.m{background:rgba(143,208,180,.28);color:#eaf6ef}
+.cmp span.k{color:#ffd28a}
+.act{padding:4px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;justify-content:center;gap:8px}
+.act .btn{width:min(360px,100%)}
+#ok{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 18px);background:rgba(6,10,9,.97);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;text-align:center}
+#ok.on{display:flex;animation:fin .25s}
+#ok:before,#ok:after{content:"";margin:auto}
+.stamp{font-family:var(--serif);font-size:28px;letter-spacing:.2em;padding:4px 18px;border:3px solid var(--ok);color:var(--ok);border-radius:8px;transform:rotate(-6deg);animation:stp .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stp{from{transform:rotate(-6deg) scale(2.2);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+.letter{width:min(480px,100%);background:linear-gradient(180deg,#ece5d3,#ded5bf);color:#2a241a;border-radius:10px;padding:12px 14px;text-align:left}
+.letter .lc{font-size:12px;color:#7a6a50;letter-spacing:.08em;word-break:break-all}
+.letter .lp{font-size:20px;font-weight:700;letter-spacing:.12em;margin-top:4px;word-break:break-all}
+.letter .lm{font-size:12.5px;color:#5a4a33;margin-top:4px}
+.why{width:min(480px,100%);font-size:13.5px;line-height:1.85;color:var(--ink);background:rgba(143,208,180,.07);border-left:3px solid var(--acc);padding:8px 12px;border-radius:4px;text-align:left}
+.gain{font-family:Georgia,serif;font-size:22px;color:var(--acc)}
+.gain small{display:block;font-size:11.5px;color:var(--dim);font-family:var(--sans,sans-serif)}
+#intro{position:absolute;inset:0;z-index:35;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:rgba(6,10,9,.96);text-align:center}
+#intro.on{display:flex;animation:fin .3s}
+#intro .iy{font-family:Georgia,serif;font-size:13px;letter-spacing:.3em;color:var(--acc)}
+#intro h3{font-family:var(--serif);font-size:24px;letter-spacing:.08em}
+#intro p{font-size:13.5px;line-height:1.85;color:var(--ink);max-width:420px}
+@media (max-height:700px){.era p{font-size:11.5px;line-height:1.5}.grid span{width:26px;height:28px;font-size:15px}.prev .pt2{font-size:17px}.dial .dv{width:50px;height:50px;font-size:24px}}
+</style>
+</head>
+<body>
+<canvas class="bgc" id="bg"></canvas>
+
+<div id="game">
+  <div class="hud"><span class="cs" id="hSt">LETTER 1/5</span><span class="sp"></span><span class="tm" id="hTm">0s</span><span class="pt" id="hPt">0</span><button id="hQuit">中断</button></div>
+  <div class="era"><div class="ey" id="eY"></div><h2 id="eT"></h2><p id="eD"></p></div>
+  <div class="work" id="work"></div>
+  <div class="act" id="act"></div>
+</div>
+
+<div id="intro"></div>
+<div id="ok"></div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="screen on" id="sTitle">
+  <a class="back" href="/column/cipher-history/">‹ 記事に戻る</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">THE CIPHER ROOM</div>
+  <h1>暗号資料室</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495"></canvas></div>
+  <p class="tagline" style="color:var(--ink)">古い資料室に眠る、5つの時代の暗号文。<br>棒、円盤、グラフ、ダイヤル、解読機。道具を動かして読み解け。</p>
+  <div class="row"><button class="btn main" id="bStart">資料室に入る</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <p id="tStat" style="font-size:12px"></p>
+  <div class="note18"><span class="rate">12+</span><span>暗号の歴史を体験する謎解きゲームです。手紙の内容や登場する組織はすべて架空です。こわい表現はありません。</span></div>
+  <p class="fromart">このゲームは記事<a href="/column/cipher-history/">「暗号の歴史と種類をやさしく解説。シーザー暗号からエニグマまで」</a>の実践編です。</p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>暗号資料室の遊び方</h2>
+    <ol><li>時代順に5通の暗号文が出てきます。暗号文は、ひらがな46文字（濁点なし）で書かれています。</li><li>第1通 スキュタレー：棒の太さ（1周の文字数）を選んで、ひもを巻き直します。</li><li>第2通 シーザー暗号：円盤を回して、ずらした数を探します。</li><li>第3通 頻度分析：いちばん多く出てくる文字をグラフで見つけ、それが何の文字かを当てます。</li><li>第4通 ヴィジュネル暗号：3つの鍵ダイヤルを回して、1文字ごとに変わるずらし方を探します。最初の3文字が手がかりです。</li><li>第5通 エニグマ：回り続ける解読機を、決まり文句「てんきよほう」が現れた瞬間に止めます。</li></ol>
+    <p>早く・まちがえずに解くほど高得点（1通200点・合計1000点）。手紙の文面と暗号の鍵は毎回変わります。</p>
+    <p>ジャンル：謎解き・パズル ／ プレイ時間：約4分 ／ 対象年齢：12+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/column/">ほかの読みものを見る</a> ・ <a href="/">NOIR ARCADEのゲーム一覧</a></p>
+  </details>
+</div>
+
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+   <div class="st"><i>📜</i><div><b>1. 時代順に5通</b><span>古代スパルタから第二次世界大戦まで。<em>1通ごとに暗号の仕組みが変わる</em>。</span></div></div>
+   <div class="st"><i>🛠️</i><div><b>2. 道具を動かす</b><span>棒・円盤・グラフ・ダイヤル・解読機。下の<em>「解読結果」</em>が意味のある文になったら当たり。</span></div></div>
+   <div class="st"><i>✅</i><div><b>3. 「読めた！」で確定</b><span>まちがえると<em>-25点</em>。読めた文はちゃんと日本語になっているか確かめよう。</span></div></div>
+   <div class="st"><i>⏱️</i><div><b>4. 速さでボーナス</b><span>1通200点満点。<em>早く解くほど</em>高得点。</span></div></div>
+  </div>
+  <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
+</div>
+
+<div class="screen" id="sRes">
+  <div class="sub">ARCHIVE CLOSED</div>
+  <div class="rank" id="rRank">A</div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rScore">0</div>
+  <p id="rLine" style="margin-top:-6px"></p>
+  <ul class="learn" id="rList"></ul>
+  <a class="artlink" href="/column/cipher-history/"><small>READ</small>暗号の歴史と、換字式・転置式のちがいを記事で読む ›</a>
+  <a class="artlink" href="/column/"><small>MORE</small>ほかの読みものを見る ›</a>
+  <div class="row"><button class="btn" id="bAgain">もう一度</button><button class="btn" id="bShare">結果をシェア</button><button class="btn ghost" id="bHome">タイトルへ</button></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+
+<script src="/assets/cg/kit.js"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,esc=K.esc,S=K.snd,FAST=/fast/.test(location.search);
+var save=K.store('noir_cipherroom_v1',{best:0,plays:0,snd:1,how:0,letters:0});
+K.sndButton($('bSnd'),save);
+
+/* ひらがな46文字（濁点・小さい文字なし）の環 */
+var AB='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん'.split('');
+var N=AB.length;
+function ix(ch){return AB.indexOf(ch);}
+function sh(ch,k){var i=ix(ch);if(i<0)return ch;return AB[((i+k)%N+N)%N];}
+function caesar(s,k){return s.split('').map(function(c){return sh(c,k);}).join('');}
+
+/* 手紙（すべて架空） */
+var P1=['あすのよるみなとのそうこへこい','しろいはなをもつひとにあえ','ふねはあすのよるにつく','にもつはえきのまえのみせに','つきのないよるにたつ','あかいかさのおとこをおえ','ひみつのふみはほんたなのうら'];
+var P2=['あすのあさきたのはしにこい','くろいねこのいるみせにはいれ','あめのよるにあかいかさをさせ','よあけまえにはしをわたれ','みなみのもんのまえにいろ','ふるいほんやのにかいにこい'];
+var P3=['あすのよるのふねのうしろのはこにふみをおく','まちのみなみのかわのほとりのみせにあつまれ','やまのうえのふるいいえのにかいのへやにあかりをつけよ','きたのもりのこやのまえのいしのしたをみよ'];
+var P4=['あすのよるはしのしたにこい','ほんものはふるいとけいのなか','あおいやねのみせにはいれ','にしのもんはあいている','ちかのへやにあかりをつけるな'];
+var KEYS=['つきよ','かもめ','さくら','からす','みなと','ほたる'];
+var P5=['てんきよほうあすはくもりのちあめ','てんきよほうよるからゆきになる','てんきよほうあさはこいきり','てんきよほうひるからはれる','てんきよほうみなとはなみたかし'];
+var CRIB='てんきよほう';
+
+var ERAS=[
+ {y:'紀元前400年ごろ ／ 古代ギリシャ・スパルタ',t:'スキュタレー（転置式）',d:'細長いひもを<b>棒に巻いて</b>文字を書き、ほどいて届ける。文字の<b>順番</b>がばらばらになるだけなので、同じ太さの棒に巻き直せば読める。',
+  learn:'転置式：文字はそのまま、順番を入れかえる'},
+ {y:'紀元前1世紀 ／ 古代ローマ',t:'シーザー暗号（換字式）',d:'文字を<b>決まった数だけずらして</b>別の文字に置きかえる。カエサルは3文字ずらしたと伝えられる。この手紙は何文字ずれている？',
+  learn:'換字式：文字を別の文字に置きかえる'},
+ {y:'9世紀 ／ アッバース朝の学者アル＝キンディー',t:'頻度分析（解読法）',d:'今度は円盤が使えない。でも、文章には<b>よく出る文字</b>がある。調べによると、この組織の手紙で<b>いちばん多い文字は「の」</b>。',
+  learn:'頻度分析：よく出る文字を数えて、置きかえを見破る'},
+ {y:'16世紀 ／ ルネサンスのヨーロッパ',t:'ヴィジュネル暗号（多表式）',d:'<b>鍵のことば</b>を使い、1文字ごとにずらす数を変える。頻度分析が効きにくく「解読不能の暗号」と呼ばれた。手がかりは、手紙の<b>最初の3文字</b>。',
+  learn:'多表式：鍵のことばで、1文字ごとにずらす数を変える'},
+ {y:'20世紀 ／ 第二次世界大戦',t:'エニグマとボンブ',d:'1文字打つたびに<b>ローターが回り</b>、ずらし方が変わる。解読側は機械で設定を次々に試した。暗号文は必ず「<b>てんきよほう</b>」で始まる。その瞬間に止めろ。',
+  learn:'機械式：決まり文句（クリブ）と機械で、膨大な設定を探す'}
+];
+var WHY=[
+ 'スキュタレーは、ひもを巻く<b>棒の太さ</b>そのものが鍵。文字は1つも変わっていないので、太さが合えば一目で読める。これが「転置式」の弱点でもある。',
+ 'シーザー暗号は、ずらす数が46通りしかない。全部試せば必ず読めてしまう。だから、のちの時代にはもっと複雑な置きかえが考えられた。',
+ 'いちばん多い記号は「の」。そこから<b>ずらした数</b>が分かり、全文が読めた。9世紀のアル＝キンディーは、この「文字を数える」方法を書き残したとされる。',
+ '1文字ごとにずらす数が変わるので、同じ「の」でも別の文字になる。だから頻度分析が効きにくい。19世紀に、鍵の長さを見抜く解読法が発表されるまで、強い暗号とされた。',
+ 'エニグマの設定は天文学的な数。でも、天気予報のような<b>決まり文句</b>が入ることを手がかりに、解読側は機械（ボンブ）で設定を探した。暗号の強さは、使う人の習慣で崩れることがある。'
+];
+var TITLES={S:'伝説の解読者',A:'一流の暗号官',B:'頼れる解読係',C:'見習い解読者',D:'暗号表を読み直そう'};
+
+var G=null,tick=0,holdT=0;
+function show(id){K.show(['sTitle','sHow','sRes'],id);$('game').classList.toggle('on',!id);}
+function titleStat(){$('tStat').textContent=save.plays?('ベストスコア '+save.best+'　／　解読した手紙 のべ'+save.letters+'通'):'';}
+titleStat();
+$('bStart').onclick=function(){S.init();S.click();if(!save.how){show('sHow');return;}start();};
+$('bHow').onclick=function(){S.click();show('sHow');};
+$('bHowOk').onclick=function(){S.click();save.how=1;save.save();start();};
+$('bAgain').onclick=function(){S.click();start();};
+$('bHome').onclick=function(){S.click();titleStat();show('sTitle');};
+$('hQuit').onclick=function(){S.click();K.modal('中断しますか？','<p>今回の解読は記録されません。</p>',[{t:'タイトルへ',cls:'main',fn:function(){stopAll();$('ok').classList.remove('on');$('intro').classList.remove('on');titleStat();show('sTitle');}},{t:'続ける',cls:'ghost'}]);};
+$('bShare').onclick=function(){K.share('暗号の歴史を解読するゲーム「暗号資料室」でランク'+G.rank+'（'+G.score+'点）。スパルタからエニグマまで、あなたは何通読める？ #NOIRARCADE','https://noirarcade.com/column/cipher-history/game/');};
+
+function stopAll(){clearInterval(tick);clearInterval(holdT);if(G&&G.bt){clearTimeout(G.bt);G.bt=0;}}
+function start(){
+  stopAll();
+  G={idx:0,score:0,log:[],miss:0};
+  show(null);K.ev('game_start',{game:'cipherroom'});openStage();
+}
+function openStage(){
+  stopAll();
+  var e=ERAS[G.idx];
+  $('hSt').textContent='LETTER '+(G.idx+1)+'/5';$('hPt').textContent=G.score;
+  $('eY').textContent=e.y;$('eT').textContent='第'+(G.idx+1)+'通　'+e.t;$('eD').innerHTML=e.d;
+  var it=$('intro');
+  it.innerHTML='<div class="iy">LETTER '+(G.idx+1)+' / 5</div><h3>'+e.t+'</h3><p style="color:var(--dim);font-size:12px;letter-spacing:.08em">'+e.y+'</p><p>'+e.d+'</p><div class="row"><button class="btn main" id="iGo">解読をはじめる</button></div>';
+  it.classList.add('on');
+  $('iGo').onclick=function(){S.click();it.classList.remove('on');begin();};
+  $('work').innerHTML='';$('act').innerHTML='';
+}
+function begin(){
+  G.t0=Date.now();G.wrong=0;
+  tick=setInterval(function(){$('hTm').textContent=Math.floor((Date.now()-G.t0)/1000)+'s';},500);$('hTm').textContent='0s';
+  [st1,st2,st3,st4,st5][G.idx]();
+}
+function act(html){$('act').innerHTML=html;}
+function wrong(msg){G.wrong++;G.miss++;S.bad();K.shake($('work'));K.toast(msg||'まだ意味のある文になっていない……（-25点）');}
+function hold(el,fn){
+  var go=function(e){if(e)e.preventDefault();fn();S.click();clearInterval(holdT);var n=0;holdT=setInterval(function(){n++;if(n>4){fn();S.click();}},90);};
+  var end=function(){clearInterval(holdT);};
+  el.addEventListener('pointerdown',go);['pointerup','pointerleave','pointercancel'].forEach(function(t){el.addEventListener(t,end);});
+}
+function solved(plain,cipherShown,memo){
+  stopAll();
+  var sec=(Date.now()-G.t0)/1000,tb=Math.max(0,Math.round(100-sec*100/90)),gain=Math.max(30,100+tb-25*G.wrong);
+  G.score+=gain;save.letters++;G.log.push({i:G.idx,sec:Math.round(sec),w:G.wrong});
+  $('hPt').textContent=G.score;
+  var o=$('ok');
+  o.innerHTML='<div class="sub">DECRYPTED</div><div class="stamp">解読</div>'+
+   '<div class="letter"><div class="lc">暗号文：'+esc(cipherShown)+'</div><div class="lp">'+esc(plain)+'</div>'+(memo?'<div class="lm">'+memo+'</div>':'')+'</div>'+
+   '<div class="why">'+WHY[G.idx]+'</div>'+
+   '<div class="gain">+'+gain+' 点<small>解読 100 ＋ 速さ '+tb+'（'+Math.round(sec)+'秒）'+(G.wrong?'　まちがい '+G.wrong+'回 −'+(25*G.wrong):'')+'</small></div>'+
+   '<div class="row"><button class="btn main" id="oNext">'+(G.idx<4?'次の時代へ':'結果を見る')+'</button></div>';
+  o.classList.add('on');o.scrollTop=0;
+  setTimeout(function(){S.good();},FAST?0:120);
+  $('oNext').onclick=function(){S.click();o.classList.remove('on');G.idx++;if(G.idx>=5)endGame();else openStage();};
+}
+
+/* ---------- 第1通 スキュタレー ---------- */
+function st1(){
+  var p=K.pick(P1),L=p.length,opts=[3,4,5].filter(function(k){return Math.ceil(L/k)>=3;}),n=K.pick(opts),m=Math.ceil(L/n),i,r,c;
+  var pp=p;while(pp.length<n*m)pp+='・';
+  var ct='';for(c=0;c<m;c++)for(r=0;r<n;r++)ct+=pp[r*m+c];
+  G.p=p;G.ct=ct;G.n=n;G.k=0;
+  var w=$('work');
+  w.innerHTML='<div class="lbl">届いたひも（ほどいた状態）</div><div class="tape">'+ct.split('').map(function(ch){return'<span>'+ch+'</span>';}).join('')+'</div>'+
+   '<div class="lbl">棒の太さ（1周に巻ける文字数）を選ぶ</div><div class="rods">'+[2,3,4,5,6].map(function(k){return'<button data-k="'+k+'">'+k+'<small>文字/周</small></button>';}).join('')+'</div>'+
+   '<div id="sg"></div><div class="prev"><div class="pl">解読結果</div><div class="pt2" id="pv">— 棒を選ぼう —</div></div>';
+  w.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){S.pop();G.k=+b.getAttribute('data-k');w.querySelectorAll('[data-k]').forEach(function(x){x.classList.toggle('sel',x===b);});drawSc();};});
+  act('<button class="btn main" id="aGo">読めた！</button>');
+  $('aGo').onclick=function(){S.click();if(!G.k){K.toast('まず棒の太さを選ぼう');return;}if(G.k===G.n)solved(G.p,G.ct.replace(/・/g,''),'棒の太さ：1周に'+G.n+'文字');else wrong('この太さでは文字の並びがおかしい……（-25点）');};
+}
+function scDecode(ct,k){
+  var L=ct.length,m=Math.ceil(L/k),g=[],r,c,q=0;
+  for(r=0;r<k;r++){g.push([]);}
+  for(c=0;c<m;c++)for(r=0;r<k;r++){g[r][c]=q<L?ct[q]:'';q++;}
+  return g;
+}
+function drawSc(){
+  var g=scDecode(G.ct,G.k),m=g[0].length,h='<div class="grid" style="grid-template-columns:repeat('+m+',auto)">';
+  g.forEach(function(row){row.forEach(function(ch){h+='<span class="'+(ch==='・'||!ch?'pad':'')+'">'+(ch||'')+'</span>';});});
+  $('sg').innerHTML=h+'</div>';
+  $('pv').textContent=g.map(function(r){return r.join('');}).join('').replace(/・/g,'');
+}
+
+/* ---------- 第2通 シーザー ---------- */
+function st2(){
+  var p=K.pick(P2),k=2+K.ri(N-3);
+  G.p=p;G.k=k;G.ct=caesar(p,k);G.g=0;
+  var w=$('work');
+  w.innerHTML='<div class="lbl">暗号文</div><div class="ctext">'+G.ct+'</div>'+
+   '<div class="diskw" id="dw"><canvas id="disk" width="600" height="600"></canvas></div>'+
+   '<div class="turn"><button id="tL">◀</button><span class="sv" id="sv"></span><button id="tR">▶</button></div>'+
+   '<div class="prev"><div class="pl">解読結果（内側の円で読む）</div><div class="pt2" id="pv"></div></div>';
+  hold($('tL'),function(){G.g=(G.g+N-1)%N;upd2();});
+  hold($('tR'),function(){G.g=(G.g+1)%N;upd2();});
+  var dw=$('dw'),drag=null;
+  dw.addEventListener('pointerdown',function(e){var r=dw.getBoundingClientRect();drag={a:Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2),g:G.g};try{dw.setPointerCapture(e.pointerId);}catch(_){}});
+  dw.addEventListener('pointermove',function(e){if(!drag)return;var r=dw.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2),d=a-drag.a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;var st=Math.round(-d/(2*Math.PI/N));if(st){G.g=((drag.g+st)%N+N)%N;drag.g=G.g;drag.a=a;S.click();upd2();}});
+  ['pointerup','pointercancel'].forEach(function(t){dw.addEventListener(t,function(){drag=null;});});
+  upd2();
+  act('<button class="btn main" id="aGo">読めた！</button>');
+  $('aGo').onclick=function(){S.click();if(G.g===G.k)solved(G.p,G.ct,'ずらした数：'+G.k+'文字（「あ」→「'+AB[G.k]+'」）');else wrong();};
+}
+function upd2(){
+  $('sv').textContent='ずらし '+G.g;
+  $('pv').textContent=caesar(G.ct,-G.g);
+  var cv=$('disk'),c=cv.getContext('2d'),W=600,R=290,i,a;
+  c.clearRect(0,0,W,W);c.save();c.translate(W/2,W/2);
+  c.fillStyle='#1a1712';c.beginPath();c.arc(0,0,R,0,7);c.fill();
+  c.strokeStyle='#c9a45c';c.lineWidth=4;c.beginPath();c.arc(0,0,R-2,0,7);c.stroke();
+  c.fillStyle='#e8dcc0';c.beginPath();c.arc(0,0,R-56,0,7);c.fill();
+  c.strokeStyle='#8a6a3a';c.lineWidth=2;c.beginPath();c.arc(0,0,R-56,0,7);c.stroke();
+  c.fillStyle='#2a3a33';c.beginPath();c.arc(0,0,R-112,0,7);c.fill();
+  c.textAlign='center';c.textBaseline='middle';
+  for(i=0;i<N;i++){
+    a=i*2*Math.PI/N-Math.PI/2;
+    c.save();c.rotate(a+Math.PI/2);
+    c.fillStyle=i===0?'#ffd28a':'#efe6cf';c.font='bold 24px sans-serif';c.fillText(AB[i],0,-(R-28));
+    c.fillStyle=i===0?'#8a2a1a':'#3a2a16';c.font='bold 24px sans-serif';c.fillText(AB[((i-G.g)%N+N)%N],0,-(R-84));
+    c.restore();
+    c.strokeStyle='rgba(201,164,92,.35)';c.lineWidth=1;c.beginPath();c.moveTo(Math.cos(a+Math.PI/N)*(R-112),Math.sin(a+Math.PI/N)*(R-112));c.lineTo(Math.cos(a+Math.PI/N)*(R-4),Math.sin(a+Math.PI/N)*(R-4));c.stroke();
+  }
+  c.fillStyle='#ffd28a';c.beginPath();c.moveTo(-12,-R-2);c.lineTo(12,-R-2);c.lineTo(0,-R+12);c.closePath();c.fill();
+  c.fillStyle='#8fd0b4';c.font='bold 30px Georgia,serif';c.fillText(G.g,0,-14);
+  c.fillStyle='rgba(239,230,207,.7)';c.font='18px sans-serif';c.fillText('外：暗号　内：もとの文字',0,26);
+  c.restore();
+}
+
+/* ---------- 第3通 頻度分析 ---------- */
+function st3(){
+  var p=K.pick(P3),k=1+K.ri(N-1),ct=caesar(p,k),cnt={},i;
+  for(i=0;i<ct.length;i++)cnt[ct[i]]=(cnt[ct[i]]||0)+1;
+  G.p=p;G.k=k;G.ct=ct;G.sel=null;
+  var keys=Object.keys(cnt).sort(function(a,b){return ix(a)-ix(b);}),mx=0;keys.forEach(function(x){if(cnt[x]>mx)mx=cnt[x];});
+  var w=$('work');
+  w.innerHTML='<div class="lbl">暗号文</div><div class="ctext">'+ct+'</div>'+
+   '<div class="lbl">文字の出てくる回数（タップで選ぶ）</div><div class="bars">'+keys.map(function(x){return'<button data-c="'+x+'"><small>'+cnt[x]+'</small><i style="height:'+Math.round(cnt[x]/mx*100)+'%"></i><b>'+x+'</b></button>';}).join('')+'</div>'+
+   '<div class="crib" id="q3">いちばん多い文字を選ぼう</div>'+
+   '<div class="choice" id="ch"></div>'+
+   '<div class="prev"><div class="pl">解読結果</div><div class="pt2" id="pv">— ？ —</div></div>';
+  w.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){S.pop();G.sel=b.getAttribute('data-c');w.querySelectorAll('[data-c]').forEach(function(x){x.classList.toggle('sel',x===b);});
+    $('q3').innerHTML='暗号の「<b>'+G.sel+'</b>」は、もとは何の文字？';
+    $('ch').innerHTML=['の','に','い','は'].map(function(x){return'<button data-p="'+x+'">'+x+'</button>';}).join('');
+    $('ch').querySelectorAll('[data-p]').forEach(function(q){q.onclick=function(){S.click();try3(G.sel,q.getAttribute('data-p'));};});
+  };});
+  act('');
+}
+function try3(c,pch){
+  var g=(ix(c)-ix(pch)+N)%N,txt=caesar(G.ct,-g);
+  $('pv').textContent=txt;
+  if(g===G.k){setTimeout(function(){solved(G.p,G.ct,'いちばん多い「'+c+'」＝「の」→ ずらした数：'+G.k+'文字');},FAST?0:700);}
+  else wrong('「'+c+'」＝「'+pch+'」だと、意味のない文になる……（-25点）');
+}
+
+/* ---------- 第4通 ヴィジュネル ---------- */
+function st4(){
+  var p=K.pick(P4),key=K.pick(KEYS),i;
+  var ks=key.split('').map(function(ch){return ix(ch)+1;});
+  var ct='';for(i=0;i<p.length;i++)ct+=sh(p[i],ks[i%3]);
+  G.p=p;G.key=key;G.ks=ks;G.ct=ct;G.d=[K.ri(N),K.ri(N),K.ri(N)];
+  var w=$('work');
+  w.innerHTML='<div class="lbl">暗号文</div><div class="ctext">'+ct.split('').map(function(ch,j){return'<span style="color:'+['#ffd28a','#8fd0b4','#b4b9ff'][j%3]+'">'+ch+'</span>';}).join('')+'</div>'+
+   '<div class="crib">手がかり：この手紙は「<b>'+p.slice(0,3)+'</b>」で始まる</div>'+
+   '<div class="lbl">鍵のことば（3文字のダイヤル）</div><div class="dials">'+[0,1,2].map(function(j){return'<div class="dial c'+j+'"><button data-u="'+j+'">▲</button><div class="dv" id="dv'+j+'"></div><button data-d="'+j+'">▼</button></div>';}).join('')+'</div>'+
+   '<div class="prev"><div class="pl">解読結果（同じ色＝同じダイヤル）</div><div class="pt2" id="pv"></div></div>';
+  w.querySelectorAll('[data-u]').forEach(function(b){var j=+b.getAttribute('data-u');hold(b,function(){G.d[j]=(G.d[j]+1)%N;upd4();});});
+  w.querySelectorAll('[data-d]').forEach(function(b){var j=+b.getAttribute('data-d');hold(b,function(){G.d[j]=(G.d[j]+N-1)%N;upd4();});});
+  upd4();
+  act('<button class="btn main" id="aGo">読めた！</button>');
+  $('aGo').onclick=function(){S.click();var ok=G.d.every(function(v,j){return v+1===G.ks[j];});if(ok)solved(G.p,G.ct,'鍵のことば：「'+G.key+'」');else wrong();};
+}
+function upd4(){
+  var h='',i;
+  for(i=0;i<3;i++)$('dv'+i).textContent=AB[G.d[i]];
+  for(i=0;i<G.ct.length;i++){var ch=sh(G.ct[i],-(G.d[i%3]+1));h+='<i class="c'+(i%3)+(i<3&&ch===G.p[i]?' ok':'')+'">'+ch+'</i>';}
+  $('pv').innerHTML=h;
+}
+
+/* ---------- 第5通 エニグマとボンブ ---------- */
+function enc5(p,s){var o='',i;for(i=0;i<p.length;i++)o+=sh(p[i],1+((s+i)%(N-1)));return o;}
+function st5(){
+  var p=K.pick(P5),s=K.ri(N);
+  G.p=p;G.s=s;G.ct=enc5(p,s);G.pos=K.ri(N);G.loops=0;G.speed=FAST?300:420;G.stopped=false;
+  var w=$('work');
+  w.innerHTML='<div class="lbl">暗号文</div><div class="ctext">'+G.ct+'</div>'+
+   '<div class="bombe"><div class="drum" id="d0"></div><div class="drum" id="d1"></div><div class="drum" id="d2"></div></div>'+
+   '<div class="cmp" id="cmp"></div>'+
+   '<div class="crib">エニグマは、<b>ある文字が同じ文字に暗号化されることがない</b>。<br>決まり文句（クリブ）と一致した瞬間に止めよう</div>'+
+   '<div class="prev"><div class="pl">この設定での解読結果</div><div class="pt2" id="pv"></div></div>';
+  act('<button class="btn main" id="aGo">止める！</button>');
+  $('aGo').onclick=function(){S.click();stop5();};
+  run5();
+}
+function run5(){
+  clearInterval(holdT);
+  var step=function(){
+    G.pos=(G.pos+1)%N;G.lastT=Date.now();
+    if(G.pos===G.s){/* 一周 */}
+    if(G.pos===(G.s+1)%N){G.loops++;if(G.loops===3){G.speed=FAST?300:650;K.toast('解読機の速度を落とした');clearInterval(holdT);holdT=setInterval(step,G.speed);}if(G.loops>=6){autoSolve();return;}}
+    draw5();S.tone&&S.tone(220+G.pos*6,.04,'square',.015);
+  };
+  draw5();holdT=setInterval(step,G.speed);
+}
+function draw5(){
+  var d=enc5Dec(G.ct,G.pos),h='<span class="h">クリブ</span>',i;
+  for(i=0;i<6;i++)h+='<span class="k">'+CRIB[i]+'</span>';
+  h+='<span class="h">解読</span>';
+  for(i=0;i<6;i++)h+='<span class="'+(d[i]===CRIB[i]?'m':'')+'">'+d[i]+'</span>';
+  $('cmp').innerHTML=h;
+  $('pv').textContent=d;
+  var a=Math.floor(G.pos/16)%3;$('d0').textContent=AB[G.pos];$('d1').textContent=AB[(G.pos*7)%N];$('d2').textContent=AB[(G.pos*13+5)%N];
+}
+function enc5Dec(ct,s){var o='',i;for(i=0;i<ct.length;i++)o+=sh(ct[i],-(1+((s+i)%(N-1))));return o;}
+function stop5(){
+  if(G.stopped)return;
+  var hit=G.pos===G.s||(G.pos===(G.s+1)%N&&Date.now()-G.lastT<160);
+  if(hit){G.stopped=true;clearInterval(holdT);G.pos=G.s;draw5();['d0','d1','d2'].forEach(function(x){$(x).classList.add('stop');});setTimeout(function(){solved(G.p,G.ct,'ローターの開始位置：「'+AB[G.s]+'」');},FAST?0:600);}
+  else wrong('「てんきよほう」と一致していない……（-25点）');
+}
+function autoSolve(){
+  clearInterval(holdT);G.stopped=true;G.pos=G.s;draw5();G.wrong+=2;
+  K.toast('解読機が自動で設定を見つけた');
+  setTimeout(function(){solved(G.p,G.ct,'ローターの開始位置：「'+AB[G.s]+'」（自動停止）');},FAST?0:900);
+}
+
+function endGame(){
+  stopAll();
+  var sc=G.score,r=sc>=880?'S':sc>=720?'A':sc>=540?'B':sc>=360?'C':'D';G.rank=r;
+  $('rRank').textContent=r;$('rTitle').textContent=TITLES[r];
+  $('rScore').textContent=sc+' 点';
+  var tot=G.log.reduce(function(a,l){return a+l.sec;},0);
+  $('rLine').innerHTML='5通すべて解読　合計 '+tot+'秒　まちがい '+G.miss+'回';
+  $('rList').innerHTML=G.log.map(function(l){var e=ERAS[l.i];return'<li class="ok"><b>✓</b><div>'+e.t+'　'+l.sec+'秒'+(l.w?'・ミス'+l.w:'')+'<small>'+e.learn+'</small></div></li>';}).join('');
+  save.plays++;if(sc>save.best)save.best=sc;save.save();K.ev('game_end',{game:'cipherroom',score:sc,rank:r});
+  setTimeout(function(){S.win();show('sRes');K.refreshAd();},FAST?0:300);
+}
+
+/* ---------- 背景とタイトル ---------- */
+var bgf=K.bokeh($('bg'),['#2f6a55','#8fd0b4','#24433a','#c9a45c'],{top:'#0b1412',bot:'#050807'});
+function drawArt(){
+  var cv=$('art'),c=cv.getContext('2d'),W=cv.width,H=cv.height,i,a;
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#10201b');g.addColorStop(1,'#060b09');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.font='bold 22px sans-serif';c.textAlign='center';c.textBaseline='middle';
+  for(i=0;i<70;i++){c.fillStyle='rgba(143,208,180,'+(.05+Math.random()*.15)+')';c.fillText(AB[K.ri(N)],Math.random()*W,Math.random()*H);}
+  /* 紙 */
+  c.save();c.translate(230,250);c.rotate(-.08);
+  c.fillStyle='#e6dcc2';c.fillRect(-150,-170,300,340);c.fillStyle='rgba(120,90,50,.18)';c.fillRect(-150,-170,300,26);
+  c.fillStyle='#3a2a16';c.font='bold 26px sans-serif';
+  var lines=['よさてりさふ','みもへめいね','らたりすせひ','ねりとかみえ','ろつやなをく'];
+  lines.forEach(function(l,j){c.fillText(l.split('').join(' '),0,-100+j*52);});
+  c.strokeStyle='rgba(176,58,46,.75)';c.lineWidth=4;c.strokeRect(60,110,70,44);c.fillStyle='rgba(176,58,46,.85)';c.font='bold 22px serif';c.fillText('極秘',95,133);
+  c.restore();
+  /* 円盤 */
+  var cx=630,cy=250,R=190;
+  var lg=c.createRadialGradient(cx,cy,10,cx,cy,R+80);lg.addColorStop(0,'rgba(201,164,92,.25)');lg.addColorStop(1,'rgba(201,164,92,0)');c.fillStyle=lg;c.fillRect(380,0,500,H);
+  c.fillStyle='#1a1712';c.beginPath();c.arc(cx,cy,R,0,7);c.fill();c.strokeStyle='#c9a45c';c.lineWidth=5;c.beginPath();c.arc(cx,cy,R-3,0,7);c.stroke();
+  c.fillStyle='#e8dcc0';c.beginPath();c.arc(cx,cy,R-44,0,7);c.fill();c.fillStyle='#2a3a33';c.beginPath();c.arc(cx,cy,R-88,0,7);c.fill();
+  for(i=0;i<N;i++){a=i*2*Math.PI/N;c.save();c.translate(cx,cy);c.rotate(a);c.fillStyle='#efe6cf';c.font='bold 19px sans-serif';c.fillText(AB[i],0,-(R-22));c.fillStyle='#3a2a16';c.fillText(AB[(i+3)%N],0,-(R-66));c.restore();}
+  c.fillStyle='#8fd0b4';c.font='bold 54px Georgia,serif';c.fillText('3',cx,cy-6);c.fillStyle='rgba(239,230,207,.7)';c.font='16px Georgia,serif';c.fillText('CIPHER',cx,cy+34);
+  c.fillStyle='#ffd28a';c.beginPath();c.moveTo(cx-14,cy-R-6);c.lineTo(cx+14,cy-R-6);c.lineTo(cx,cy-R+12);c.closePath();c.fill();
+}
+drawArt();
+})();
+</script>
+</body>
+</html>
