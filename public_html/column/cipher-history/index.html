@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>暗号の歴史と種類をやさしく解説。シーザー暗号からエニグマまで | NOIR ARCADE</title>
+<meta name="description" content="暗号の歴史と種類を、時代順にやさしく解説。スパルタのスキュタレー、シーザー暗号、頻度分析、ヴィジュネル暗号、エニグマ、そして今の公開鍵暗号まで。換字式と転置式のちがいや、暗号が破られてきた理由も紹介します。">
+<link rel="canonical" href="https://noirarcade.com/column/cipher-history/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="暗号の歴史と種類をやさしく解説。シーザー暗号からエニグマまで">
+<meta property="og:description" content="暗号の歴史と種類を、時代順にやさしく解説。スパルタのスキュタレー、シーザー暗号、頻度分析、ヴィジュネル暗号、エニグマ、そして今の公開鍵暗号まで。換字式と転置式のちがいや、暗号が破られてきた理由も紹介します。">
+<meta property="og:url" content="https://noirarcade.com/column/cipher-history/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/column-cipher-history.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-10T09:00:00+09:00">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://noirarcade.com/column/cipher-history/#article","headline":"暗号の歴史と種類をやさしく解説。シーザー暗号からエニグマまで","description":"暗号の歴史と種類を、時代順にやさしく解説。スパルタのスキュタレー、シーザー暗号、頻度分析、ヴィジュネル暗号、エニグマ、そして今の公開鍵暗号まで。換字式と転置式のちがいや、暗号が破られてきた理由も紹介します。","image":"https://noirarcade.com/assets/og/column-cipher-history.jpg","datePublished":"2026-12-10T09:00:00+09:00","dateModified":"2026-12-10T09:00:00+09:00","inLanguage":"ja","mainEntityOfPage":"https://noirarcade.com/column/cipher-history/","author":{"@type":"Organization","name":"NOIR ARCADE 編集部","url":"https://noirarcade.com/about.html"},"publisher":{"@id":"https://noirarcade.com/#org"}},{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"読みもの","item":"https://noirarcade.com/column/"},{"@type":"ListItem","position":3,"name":"暗号の歴史","item":"https://noirarcade.com/column/cipher-history/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"暗号の種類にはどんなものがありますか？","acceptedAnswer":{"@type":"Answer","text":"大きく分けると、文字を別の文字に置きかえる「換字式」と、文字の順番を入れかえる「転置式」があります。シーザー暗号は換字式、古代スパルタのスキュタレーは転置式の代表例です。いまのインターネットでは、数学を使った共通鍵暗号や公開鍵暗号が使われています。"}},{"@type":"Question","name":"シーザー暗号とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"文字を決まった数だけずらして別の文字に置きかえる暗号です。古代ローマのユリウス・カエサルが、アルファベットを3文字ずらして使ったと伝えられることから、この名前で呼ばれます。"}},{"@type":"Question","name":"エニグマはどうやって解読されたのですか？","acceptedAnswer":{"@type":"Answer","text":"1930年代にポーランドの数学者マリアン・レイェフスキらが仕組みを解明し、その成果がイギリスに伝えられました。イギリスのブレッチリー・パークでは、アラン・チューリングらが解読機「ボンブ」を作り、天気予報のような決まり文句を手がかりに設定を探しました。"}}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=9">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">NOIR<span>ARCADE</span></a>
+  <nav><a href="/#games">ゲーム</a><a href="/column/">読みもの</a><a href="/adult/">大人エリア</a><a href="/about.html">このサイトについて</a></nav>
+</header>
+<nav class="crumbs" aria-label="パンくずリスト"><a href="/">トップ</a><span>›</span><a href="/column/">読みもの</a><span>›</span><span>暗号の歴史</span></nav>
+<article class="post">
+  <p class="kicker">CIPHER<span>暗号</span></p>
+  <h1>暗号の歴史と種類をやさしく解説。シーザー暗号からエニグマまで</h1>
+  <p class="byline"><time datetime="2026-12-10">2026年12月10日</time>・NOIR ARCADE 編集部・約9分で読めます</p>
+  <div class="box"><p class="box-t">🎮 この記事はゲームで体験できます</p><p>スパルタの棒からエニグマの解読機まで。5つの時代の暗号文を、道具を動かして自分の手で解読してみよう。<br><a href="/column/cipher-history/game/"><b>「暗号資料室」を無料で遊ぶ ›</b></a></p></div>
+  <nav class="toc" aria-label="目次"><p>目次</p><ol><li><a href="#types">暗号の2つの基本：換字式と転置式</a></li><li><a href="#ancient">古代の暗号：スキュタレーとシーザー暗号</a></li><li><a href="#freq">頻度分析の発見：暗号は「数える」と破れる</a></li><li><a href="#vigenere">「解読不能」と呼ばれたヴィジュネル暗号</a></li><li><a href="#enigma">機械の時代：エニグマと解読者たち</a></li><li><a href="#modern">いまの暗号：公開鍵暗号とインターネット</a></li><li><a href="#lesson">暗号の歴史から分かる3つのこと</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+<p class="lead">秘密の手紙を、敵に読まれずに届けたい。<br>その願いは、2000年以上前からありました。<br>そして、それを読み解こうとする人も、同じだけ昔からいました。</p>
+
+<p>先に結論を言うと、暗号の歴史は<strong>「隠す側」と「破る側」の知恵比べ</strong>のくり返しです。新しい暗号が生まれるたびに、それを破る方法が見つかり、さらに強い暗号が考え出されてきました。</p>
+<p>この記事では、暗号の基本的な種類を押さえたうえで、古代スパルタからエニグマ、そしていまのインターネットを守る暗号までを、時代順にやさしくたどります。</p>
+
+<h2 id="types">暗号の2つの基本：換字式と転置式</h2>
+<p>昔の暗号は、大きく2つの種類に分けられます。</p>
+<ul>
+<li><strong>換字式（かえじしき）</strong>：文字を、別の文字に<strong>置きかえる</strong>。たとえば「あ」を「う」、「い」を「え」にする。</li>
+<li><strong>転置式（てんちしき）</strong>：文字はそのままで、<strong>順番を入れかえる</strong>。たとえば「よるにあう」を「うあにるよ」にする。</li>
+</ul>
+<p>どちらの場合も、正しく元に戻すためのルールが必要です。このルールを<strong>「鍵」</strong>と呼びます。「何文字ずらすか」「どんな順番で並べかえるか」が鍵にあたります。</p>
+<p>暗号文を、鍵を知っている人が元に戻すことを「復号」、鍵を知らない人が読み解くことを「解読」と呼んで区別することもあります。この記事では、わかりやすさを優先して、まとめて「解読」と書きます。</p>
+
+<h2 id="ancient">古代の暗号：スキュタレーとシーザー暗号</h2>
+<h3>スキュタレー：棒に巻いて読む転置式</h3>
+<p>古代ギリシャのスパルタでは、<strong>紀元前400年ごろ</strong>には「スキュタレー」と呼ばれる道具が軍の秘密の連絡に使われていたとされます。</p>
+<p>細長いひもを棒にらせん状に巻きつけ、棒の長い方向に沿って文字を書きます。ひもをほどくと、文字はばらばらの順番に並んだように見えます。受け取った人が<strong>同じ太さの棒</strong>に巻き直すと、もとの文が現れます。つまり、棒の太さが鍵です。</p>
+<p>文字そのものは変わらず、順番だけが入れかわるので、スキュタレーは転置式の代表例として紹介されます。</p>
+
+<h3>シーザー暗号：文字をずらす換字式</h3>
+<p>古代ローマのユリウス・カエサル（紀元前1世紀）は、アルファベットを<strong>3文字ずらす</strong>暗号を使ったと伝えられています。AをD、BをEに置きかえる方法です。この話から、文字を決まった数だけずらす暗号は「シーザー暗号」と呼ばれるようになりました。</p>
+<p>ひらがなで考えると、「あ」を「え」、「い」を「お」に置きかえるイメージです。</p>
+<p>ただし、シーザー暗号には大きな弱点があります。ずらし方の種類が少ないことです。アルファベットなら25通り、ひらがな46文字なら45通りしかありません。<strong>全部試せば、いつか必ず読めてしまう</strong>のです。</p>
+
+<h2 id="freq">頻度分析の発見：暗号は「数える」と破れる</h2>
+<p>では、ずらすのではなく、文字をばらばらの別の文字に置きかえたらどうでしょう。組み合わせの数は一気に増え、全部試すことはできなくなります。</p>
+<p>ところが、9世紀のアラブの学者<strong>アル＝キンディー</strong>は、これを破る考え方を書き残したとされます。それが<strong>「頻度分析」</strong>です。</p>
+<p>どんな言語にも、よく使われる文字とあまり使われない文字があります。英語なら「E」がとても多く出てきます。暗号文の中でいちばん多く出てくる記号は、元の文でもいちばん多い文字である可能性が高い。<strong>文字を数えるだけで、置きかえのルールが見えてくる</strong>のです。</p>
+<p>頻度分析の登場で、1つの文字を1つの記号に置きかえるだけの暗号は、十分な長さがあれば解読できるものになりました。</p>
+
+<div class="box"><p class="box-t">ゲームでためせる「数える解読」</p>
+<p>連動ゲーム「暗号資料室」の第3通では、暗号文の文字の出てくる回数をグラフで見て、いちばん多い文字から元の文を割り出します。数えるだけで暗号が崩れる感覚を、ぜひ味わってみてください。</p></div>
+
+<h2 id="vigenere">「解読不能」と呼ばれたヴィジュネル暗号</h2>
+<p>頻度分析に対抗するために考えられたのが、<strong>1文字ごとに置きかえのルールを変える</strong>方法です。こうした暗号は「多表式（たひょうしき）」と呼ばれます。15世紀後半には、イタリアのレオン・バッティスタ・アルベルティが、円盤を使った多表式の考え方を示しています。</p>
+<p>なかでも有名なのが<strong>ヴィジュネル暗号</strong>です。<strong>鍵のことば</strong>を決め、そのことばの文字に合わせて、1文字ごとにずらす数を変えます。鍵が「つきよ」なら、1文字目は「つ」の分、2文字目は「き」の分、3文字目は「よ」の分ずらし、4文字目からまたくり返します。</p>
+<p>こうすると、元の文で同じ「の」でも、暗号文では別の文字になります。頻度分析がそのままでは通用しません。そのため、この暗号はフランス語で<strong>「解読不能の暗号」</strong>と呼ばれるほど強いものと考えられました。</p>
+<ul>
+<li><strong>1553年</strong>：イタリアのジョヴァン・バッティスタ・ベラーゾが、この仕組みを本で発表。</li>
+<li><strong>1586年</strong>：フランスのブレーズ・ド・ヴィジュネルが、さらに工夫した暗号を発表。19世紀になって、ベラーゾの仕組みがヴィジュネルの名前で呼ばれるようになった。</li>
+<li><strong>1854年ごろ</strong>：イギリスのチャールズ・バベッジが解読していたが、発表はしなかった。</li>
+<li><strong>1863年</strong>：プロイセンの軍人フリードリヒ・カシスキーが、一般的な解読法を発表。</li>
+</ul>
+<p>カシスキーの方法の要点は、<strong>鍵のことばの長さを見抜く</strong>ことでした。鍵の長さが分かれば、暗号文を「同じずらし方」のグループに分けられます。グループごとなら、ただのシーザー暗号と同じなので、頻度分析で破れるのです。</p>
+
+<h2 id="enigma">機械の時代：エニグマと解読者たち</h2>
+<p>20世紀に入ると、暗号は機械で作られるようになります。その代表が、ドイツの<strong>エニグマ</strong>です。</p>
+<p>ドイツの技術者アルトゥール・シェルビウスは、<strong>1918年2月</strong>に暗号機の最初の特許を出願しました。エニグマはのちにドイツの陸軍・空軍・海軍で使われ、第二次世界大戦で大きな役割を果たします。</p>
+<p>エニグマの中には「ローター」と呼ばれる円盤があり、<strong>キーを1回押すたびにローターが回って</strong>、置きかえのルールが変わります。設定の組み合わせは、理論上およそ<strong>1万5千京通り</strong>（158,962,555,217,826,360,000通り）にもなるとされます。人の手で全部試すことは、とてもできません。</p>
+<h3>ポーランドからイギリスへ</h3>
+<p>それでも、エニグマは破られました。最初に大きな成果を上げたのは、ポーランドの数学者<strong>マリアン・レイェフスキ</strong>です。1932年12月、彼はドイツ陸軍のエニグマの内部の仕組みを数学で導き出しました。</p>
+<p>戦争が始まる直前、ポーランドの暗号研究者たちは、その成果をイギリスなどの情報機関に伝えます。イギリスでは、ロンドン郊外の<strong>ブレッチリー・パーク</strong>に解読チームが集まり、数学者<strong>アラン・チューリング</strong>らが、レイェフスキの考えをもとに解読機<strong>「ボンブ」</strong>を作りました。</p>
+<h3>決まり文句が弱点になった</h3>
+<p>解読の大きな手がかりになったのが、<strong>「クリブ」</strong>と呼ばれる、文中に入っていると予想できる決まった言葉です。たとえば天気の報告には「WETTER（ドイツ語で天気）」のような言葉が入りやすいことが知られていました。</p>
+<p>さらにエニグマには、<strong>ある文字が同じ文字に暗号化されることは決してない</strong>という性質がありました。クリブを暗号文のどこに当てはめられるかを、この性質で絞り込めたのです。ボンブは、クリブと暗号文を見比べながら、ありうる設定を機械の速さで次々に調べました。</p>
+<p>どんなに強い暗号でも、<strong>使う人の習慣</strong>がすきを作る。エニグマの解読は、そのことを教えてくれます。</p>
+
+<h2 id="modern">いまの暗号：公開鍵暗号とインターネット</h2>
+<p>昔の暗号には共通の悩みがありました。送る人と受け取る人が、<strong>同じ鍵を前もってこっそり共有</strong>しておかなければならないことです。鍵を届ける途中で盗まれたら、すべてが台無しになります。</p>
+<p>この問題を変えたのが、1970年代に登場した新しい考え方です。</p>
+<ul>
+<li><strong>1976年</strong>：ホイットフィールド・ディフィーとマーティン・ヘルマンが論文「暗号の新しい方向」を発表し、離れた相手と安全に鍵を共有する方法を示した。</li>
+<li><strong>1977年</strong>：ロナルド・リベスト、アディ・シャミア、レナード・エーデルマンが、3人の頭文字をとった<strong>RSA暗号</strong>を考案。</li>
+</ul>
+<p>公開鍵暗号では、だれに見せてもよい「公開鍵」で暗号にし、本人だけが持つ「秘密鍵」でしか元に戻せないようにします。南京錠を配っておき、鍵は自分だけが持っているようなイメージです。</p>
+<p>いま、ネット通販やネットバンキングで使われる通信の暗号化にも、こうした考え方が生かされています。ブラウザのアドレス欄に表示される「https」は、その通信が暗号で守られていることを示しています。</p>
+
+<h2 id="lesson">暗号の歴史から分かる3つのこと</h2>
+<ol>
+<li><strong>鍵の種類が少ない暗号は、全部試されて破られる</strong>：シーザー暗号の弱点。だから暗号は、組み合わせの数をどんどん増やしてきました。</li>
+<li><strong>かたよりは手がかりになる</strong>：よく出る文字、決まり文句、くり返し。頻度分析もカシスキーの方法もクリブも、元の文のかたよりを突いています。</li>
+<li><strong>弱点は仕組みより使い方に出る</strong>：毎回同じ言葉で書き始める、同じ鍵を使い回す。人の習慣が、強い暗号を崩すきっかけになってきました。</li>
+</ol>
+<p>この3つは、連動ゲーム「暗号資料室」でもそのまま体験できます。棒の太さを探し、円盤を回し、文字を数え、鍵のダイヤルを合わせ、最後は回り続ける解読機を「てんきよほう」の瞬間に止める。暗号の2000年を、4分ほどで駆け抜けてみてください。</p>
+
+<section class="faq"><h2 id="faq">よくある質問</h2><details><summary>暗号の種類にはどんなものがありますか？</summary><p>大きく分けると、文字を別の文字に置きかえる「換字式」と、文字の順番を入れかえる「転置式」があります。シーザー暗号は換字式、古代スパルタのスキュタレーは転置式の代表例です。いまのインターネットでは、数学を使った共通鍵暗号や公開鍵暗号が使われています。</p></details><details><summary>シーザー暗号とは何ですか？</summary><p>文字を決まった数だけずらして別の文字に置きかえる暗号です。古代ローマのユリウス・カエサルが、アルファベットを3文字ずらして使ったと伝えられることから、この名前で呼ばれます。</p></details><details><summary>エニグマはどうやって解読されたのですか？</summary><p>1930年代にポーランドの数学者マリアン・レイェフスキらが仕組みを解明し、その成果がイギリスに伝えられました。イギリスのブレッチリー・パークでは、アラン・チューリングらが解読機「ボンブ」を作り、天気予報のような決まり文句を手がかりに設定を探しました。</p></details></section>
+<h2 id="refs">参考にした資料</h2>
+<ul class="refs">
+<li><a href="https://www.britannica.com/topic/cryptology/History-of-cryptology" target="_blank" rel="noopener">Encyclopaedia Britannica「Cryptology - History of cryptology」</a></li>
+<li><a href="https://www.dpma.de/en/explore/milestones/computer-pioneers/enigma" target="_blank" rel="noopener">ドイツ特許商標庁（DPMA）「Cryptography and war（Enigma）」</a></li>
+<li><a href="https://en.wikipedia.org/wiki/History_of_cryptography" target="_blank" rel="noopener">Wikipedia（英語）「History of cryptography」</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher" target="_blank" rel="noopener">Wikipedia（英語）「Vigenère cipher」</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Enigma" target="_blank" rel="noopener">Wikipedia（英語）「Cryptanalysis of the Enigma」</a></li>
+</ul>
+</article>
+<aside class="gamelink"><p class="eyebrow">PLAY THIS ARTICLE</p><h2>暗号資料室</h2><p>スパルタの棒、カエサルの円盤、文字を数えるグラフ、ヴィジュネルの鍵ダイヤル、エニグマの解読機。5つの時代の暗号文を、自分の手で解読する謎解きゲーム。</p><a class="cta" href="/column/cipher-history/game/">無料で遊ぶ</a></aside>
+<div class="ad-slot" data-admax="general-column"><span class="ad-label">広告</span><div class="ad-box" style="width:240px;height:200px;overflow:hidden;position:relative;margin:0 auto;contain:paint"><div class="ad-in" style="position:absolute;left:0;top:0;width:300px;transform-origin:0 0;transform:scale(.8)"><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div></div><script>(function(){var b=document.currentScript.previousElementSibling;if(!b||b.className!=='ad-box'){b=document.currentScript.parentNode.querySelector('.ad-box');}if(!b)return;var i=b.firstElementChild;function f(){var T=innerWidth<=560?240:300,s=parseFloat((i.style.transform.match(/scale\(([\d.]+)/)||[0,1])[1])||1,r=i.getBoundingClientRect(),W=300,H=250;i.querySelectorAll('*').forEach(function(e){var q=e.getBoundingClientRect();if(!q.width||!q.height)return;W=Math.max(W,(q.right-r.left)/s);H=Math.max(H,(q.bottom-r.top)/s);});var n=Math.min(T/W,T*250/300/H);var v='scale('+n.toFixed(4)+')';if(i.style.transform!==v)i.style.transform=v;b.style.width=T+'px';b.style.height=Math.round(T*250/300)+'px';}var k=0,t=setInterval(function(){f();if(++k>40)clearInterval(t);},300);addEventListener('resize',f);addEventListener('load',f);(window.__adfit=window.__adfit||[]).push(f);try{new MutationObserver(f).observe(i,{childList:true,subtree:true})}catch(e){}f();})();</script></div>
+<section class="related"><h2 class="sec">MORE<span>ほかの読みもの</span></h2><div class="clist"><a class="ccard" href="/column/locked-room-tricks/"><img src="/assets/og/column-locked-room-tricks.jpg" alt="" width="1200" height="630" loading="lazy"><div><p class="kicker">MYSTERY<span>推理</span><span>🎮 ゲームつき</span><span>12+</span></p><h3>密室トリックの種類とは？推理小説の6つの基本パターンをやさしく解説</h3><p>密室トリックとは何か、どんな種類があるのかを、推理小説の歴史とともにやさしく解説。糸と針、時間の錯覚、室内に隠れる、外からの仕掛け、鍵のすり…</p></div></a><a class="ccard" href="/column/second-date/"><img src="/assets/og/column-second-date.jpg" alt="" width="1200" height="630" loading="lazy"><div><p class="kicker">SECOND DATE<span>デート</span><span>🎮 ゲームつき</span><span class="r18">18+</span></p><h3>2回目のデートに誘うタイミングと誘い方。脈ありサインと自然な一言</h3><p>1回目のデートのあと、2回目にいつ・どう誘えばいい？ 誘うタイミング、デート中の脈ありサイン5つ、断りやすさを残した誘い方の例文、お礼メッセ…</p></div></a></div></section>
+<footer>
+  <nav><a href="/about.html">このサイトについて</a><a href="/column/">読みもの</a><a href="/privacy.html">プライバシーポリシー</a><a href="/terms.html">利用規約</a><a href="/about.html#contact">お問い合わせ</a></nav>
+  <p>© 2026 NOIR ARCADE</p>
+</footer>
+</body>
+</html>
