@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://noirarcade.com/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/top.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/top.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/safecracker/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/safecracker.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/getaway/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/getaway.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/lastorder/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/lastorder.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/alibi/</loc><lastmod>2026-12-05</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/alibi.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/ricochet/</loc><lastmod>2026-12-05</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/ricochet.jpg</image:loc></image:image></url>
-  <url><loc>https://noirarcade.com/column/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/column/how-adults-meet/</loc><lastmod>2026-12-06</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-how-adults-meet.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/column/matching-app-safety/</loc><lastmod>2026-12-06</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-matching-app-safety.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/column/first-message/</loc><lastmod>2026-12-06</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-first-message.jpg</image:loc></image:image></url>
@@ -24,4 +24,6 @@
   <url><loc>https://noirarcade.com/column/second-date/game/</loc><lastmod>2026-12-09</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/game-secondnight.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/column/cipher-history/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-cipher-history.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/column/cipher-history/game/</loc><lastmod>2026-12-10</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/game-cipherroom.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/profile-photo/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-profile-photo.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/profile-photo/game/</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/game-portraitnoir.jpg</image:loc></image:image></url>
 </urlset>

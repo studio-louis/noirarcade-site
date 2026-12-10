@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ベスト・ショット｜マッチングアプリの写真のコツを体験する無料ゲーム | NOIR ARCADE</title>
+<meta name="description" content="夜の写真スタジオで、マッチングアプリ用のプロフィール写真を撮る無料ブラウザゲーム。光・背景・距離・加工を整え、自然な笑顔の瞬間にシャッター。写り込みと位置情報もチェックしよう。記事「マッチングアプリの写真で印象を変える5つのコツ」の実践編。">
+<link rel="canonical" href="https://noirarcade.com/column/profile-photo/game/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ベスト・ショット｜マッチングアプリの写真のコツを体験する無料ゲーム">
+<meta property="og:description" content="光・背景・距離・表情、そして写り込みと位置情報。「会ってみたい」と思われる安全な一枚を撮るブラウザゲーム。">
+<meta property="og:url" content="https://noirarcade.com/column/profile-photo/game/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/game-bestshot.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/column/profile-photo/game/#game","name":"ベスト・ショット","url":"https://noirarcade.com/column/profile-photo/game/","description":"光・背景・距離・加工を整え、自然な笑顔の瞬間にシャッターを切り、写り込みと位置情報までチェックして、マッチングアプリ用のプロフィール写真を仕上げる無料ブラウザゲーム。","image":"https://noirarcade.com/assets/og/game-bestshot.jpg","inLanguage":"ja","genre":["撮影シミュレーション","タイミング"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 18+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"読みもの","item":"https://noirarcade.com/column/"},{"@type":"ListItem","position":3,"name":"プロフィール写真のコツ","item":"https://noirarcade.com/column/profile-photo/"},{"@type":"ListItem","position":4,"name":"ベスト・ショット","item":"https://noirarcade.com/column/profile-photo/game/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<style>
+:root{--acc:#e6c27a}
+#game{position:absolute;inset:0;display:none;flex-direction:column;z-index:10;max-width:560px;margin:0 auto}
+#game.on{display:flex}
+.hud{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 2px;font-size:12px;color:var(--dim)}
+.hud .dn{font-family:Georgia,serif;letter-spacing:.14em;color:var(--ink)}
+.hud .sp{flex:1}
+.hud .pt{font-family:Georgia,serif;font-size:18px;color:var(--ink)}
+.hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
+.req{margin:4px 12px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(20,18,24,.85);font-size:13px;line-height:1.55}
+.req b{color:var(--acc)}
+.req small{display:block;color:var(--dim);font-size:11px;letter-spacing:.06em}
+.stage{position:relative;margin:4px auto 2px;height:min(36vh,330px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14px 40px rgba(0,0,0,.6);flex-shrink:0}
+.stage canvas{width:100%;height:100%;display:block}
+.stage .frame{position:absolute;inset:8px;border:1px solid rgba(255,255,255,.25);pointer-events:none}
+.stage .frame:before,.stage .frame:after{content:'';position:absolute;left:33.3%;right:33.3%;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.12);border-right:1px solid rgba(255,255,255,.12)}
+.stage .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.stage .flash.on{animation:fl .45s ease}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+.it{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 5px;border-radius:10px;background:rgba(10,10,14,.55);border:1px solid rgba(255,255,255,.25);font-size:24px;line-height:1;min-width:46px}
+.it small{font-size:9px;color:#fff;letter-spacing:0;white-space:nowrap}
+.it.on{background:repeating-linear-gradient(45deg,#555 0 6px,#777 6px 12px);border-color:var(--acc)}
+.it.on span,.it.on small{filter:blur(4px)}
+.it.on:after{content:'ぼかし';position:absolute;bottom:-14px;font-size:9px;color:var(--acc)}
+.it.miss{box-shadow:0 0 0 2px #e05a5a}
+.tmr{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;font-family:Georgia,serif;font-size:18px;color:#fff;text-shadow:0 0 8px #000}
+.ctrl{flex:1;min-height:0;overflow:auto;padding:4px 12px calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;gap:6px}
+.set{display:flex;align-items:center;gap:6px}
+.set>span{width:34px;flex-shrink:0;font-size:11px;color:var(--dim);letter-spacing:.06em}
+.seg{flex:1;display:flex;gap:4px}
+.seg button{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 2px;font-size:12px;line-height:1.2;background:rgba(20,18,24,.9);color:var(--ink)}
+.seg button.on{border-color:var(--acc);background:rgba(230,194,122,.18);color:#fff;font-weight:700}
+.go{width:100%;border-radius:16px;padding:13px 10px;font-size:16px;font-weight:700;letter-spacing:.1em;background:linear-gradient(180deg,#eccf8e,#c99b4f);color:#1b140a;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.go small{display:block;font-size:11px;font-weight:400;letter-spacing:.04em;opacity:.8;margin-top:2px}
+.go:active{transform:scale(.98)}
+.meter{position:relative;height:30px;border-radius:15px;background:#2a2730;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.meter i{position:absolute;top:0;bottom:0}
+.meter .z0{left:0;background:#3a3f4f}
+.meter .z1{background:linear-gradient(180deg,#6fcf8a,#3c9a5a)}
+.meter .z2{background:#6a5a3a}
+.meter .z3{right:0;background:#8a3a40}
+.meter .cur{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 10px #fff;border-radius:2px}
+.mlab{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);letter-spacing:.04em;padding:0 4px}
+.hint{font-size:12px;color:var(--dim);text-align:center;line-height:1.5}
+.opt{border:1px solid var(--line);border-radius:14px;padding:11px 13px;text-align:left;font-size:14px;line-height:1.55;background:rgba(20,18,24,.92)}
+.opt small{display:block;color:var(--dim);font-size:11px;margin-bottom:2px}
+.verdict{text-align:center;font-family:var(--serif);font-size:22px;letter-spacing:.12em;color:var(--acc)}
+.verdict small{display:block;font-family:var(--sans);font-size:12px;color:var(--dim);letter-spacing:.04em;margin-top:4px}
+.fb{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.5;display:flex;flex-direction:column;gap:3px}
+.fb li{display:flex;gap:6px}
+.fb li b{width:14px;flex-shrink:0}
+.fb li.ok b{color:#6fcf8a}.fb li.ng b{color:#e07a7a}
+.links{font-size:12px;color:var(--dim)}
+@media (max-height:700px){.stage{height:min(31vh,300px)}.seg button{padding:6px 2px}.req{padding:6px 10px;font-size:12px}.go{padding:10px}}
+@media (max-height:600px){.stage{height:27vh}}
+</style>
+</head>
+<body>
+<canvas class="bgc" id="bg"></canvas>
+
+<div id="game">
+  <div class="hud"><span class="dn" id="hDay">CLIENT 1/3</span><span class="sp"></span><span class="pt" id="hPt">0</span><button id="hQuit">中断</button></div>
+  <div class="req" id="req"></div>
+  <div class="stage" id="stage"><canvas id="pv" width="320" height="400"></canvas><div class="frame"></div><div class="flash" id="flash"></div></div>
+  <div class="ctrl" id="ctrl"></div>
+</div>
+
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="screen on" id="sTitle">
+  <a class="back" href="/column/profile-photo/">‹ 記事に戻る</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">A STUDIO AFTER DARK</div>
+  <h1>ベスト<br>・ショット</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495"></canvas></div>
+  <p class="tagline" style="color:var(--ink)">光と、笑顔と、写り込み。<br>「会ってみたい一枚」を撮ろう。</p>
+  <div class="row"><button class="btn main" id="bStart">スタジオを開ける</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <p id="tStat" style="font-size:12px"></p>
+  <div class="note18"><span class="rate">18+</span><span>18歳以上の方を対象としたゲームです。18歳未満の方の出会い系サイト・マッチングアプリの利用は法律で禁止されています。登場人物はすべて架空です。</span></div>
+  <p class="fromart">このゲームは記事<a href="/column/profile-photo/">「マッチングアプリの写真で印象を変える5つのコツ。光・背景・表情と身バレ対策」</a>の実践編です。</p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>ベスト・ショットの遊び方</h2>
+    <ol><li>夜の写真スタジオに、マッチングアプリ用の写真を撮りたいお客さんが来ます。「メイン写真」か「趣味が伝わるサブ写真」か、注文をよく読みましょう。</li><li><b>光・背景・距離・加工</b>を選ぶと、プレビューがその場で変わります。顔が明るく、本人らしく写る組み合わせを探しましょう。</li><li>表情メーターが緑の<b>「自然な笑顔」</b>に来た瞬間にシャッター。作り笑いやまばたきに注意。</li><li>最後は安全チェック。駅名の看板や郵便物など、<b>場所や身元が分かる写り込みをタップしてぼかし</b>、位置情報を消して保存します。</li></ol>
+    <p>お客さんは3人。合計点でランクが決まり、ベスト記録が残ります。写り込みの品物と位置は毎回変わります。</p>
+    <p>ジャンル：撮影シミュレーション・タイミング ／ プレイ時間：約3〜4分 ／ 対象年齢：18+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/column/">ほかの読みものを見る</a> ・ <a href="/">NOIR ARCADEのゲーム一覧</a></p>
+  </details>
+</div>
+
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+   <div class="st"><i>💡</i><div><b>1. 光と背景を整える</b><span>顔に影が落ちない光と、すっきりした背景を。<em>プレビューを見ながら</em>選ぼう。</span></div></div>
+   <div class="st"><i>📐</i><div><b>2. 距離と加工</b><span>メイン写真は<em>胸から上</em>、趣味のサブ写真は<em>全身で雰囲気</em>を。加工は控えめに。</span></div></div>
+   <div class="st"><i>📸</i><div><b>3. 自然な笑顔でシャッター</b><span>メーターが<em>緑</em>のときに押す。作り笑い・まばたきは減点。</span></div></div>
+   <div class="st"><i>🛡</i><div><b>4. 写り込みをぼかす</b><span>駅名・郵便物・社員証など<em>場所や身元が分かるもの</em>だけをタップ。最後に位置情報も消そう。</span></div></div>
+  </div>
+  <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
+</div>
+
+<div class="screen" id="sRes">
+  <div class="sub">DARKROOM REPORT</div>
+  <div class="rank" id="rRank">A</div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rScore">0</div>
+  <p id="rLine" style="margin-top:-6px"></p>
+  <ul class="learn" id="rList"></ul>
+  <a class="artlink" href="/column/profile-photo/"><small>READ</small>光・背景・表情の5つのコツと、身バレ対策のチェックリスト ›</a>
+  <div class="row"><button class="btn" id="bAgain">もう一度</button><button class="btn" id="bShare">結果をシェア</button><button class="btn ghost" id="bHome">タイトルへ</button></div>
+  <p class="links"><a href="/column/">ほかの読みもの</a> ・ <a href="/column/first-message/game/">最初のメッセージのゲーム「ファースト・メッセージ」</a></p>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+
+<script src="/assets/cg/kit.js"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,esc=K.esc,S=K.snd;
+var FAST=/fast/.test(location.search);
+var save=K.store('noir_portraitnoir_v1',{best:0,plays:0,snd:1,how:0});
+K.sndButton($('bSnd'),save);
+function show(id){K.show(['sTitle','sHow','sRes'],id);$('game').classList.toggle('on',id===null);}
+
+/* ---------- data ---------- */
+var NF=['ミサキ','ハルカ','サオリ','マユ','チアキ','リエ','カナ','ユウコ','アカリ','ナツミ'];
+var NM=['ケンジ','ショウタ','リョウ','タクヤ','ユウスケ','ヒロ','マサト','カズキ','ジュン','ナオキ'];
+var JOBS=['会社員','看護師','エンジニア','営業','公務員','デザイナー','薬剤師','研究職','経理','編集者'];
+var HOBBY=[{n:'カフェ巡り',bg:'cafe'},{n:'朝のランニング',bg:'park'},{n:'喫茶店で読書',bg:'cafe'},{n:'公園で写真散歩',bg:'park'},{n:'パン屋めぐり',bg:'cafe'},{n:'週末の山歩き',bg:'park'}];
+var SET={
+ light:{n:'光',o:[['win','窓際の光'],['top','真上の照明'],['back','逆光']]},
+ bg:{n:'背景',o:[['wall','無地の壁'],['cafe','カフェ'],['park','公園'],['messy','散らかった部屋']]},
+ dist:{n:'距離',o:[['up','顔アップ'],['chest','胸から上'],['full','全身']]},
+ edit:{n:'加工',o:[['none','なし'],['soft','明るさだけ'],['heavy','盛りすぎ']]}
+};
+var RISK=[{e:'🚉',n:'駅名の看板'},{e:'📮',n:'宛名の郵便物'},{e:'🪪',n:'社員証'},{e:'🚗',n:'車のナンバー'},{e:'🏢',n:'自宅の外観'},{e:'🏷️',n:'表札'},{e:'🧾',n:'宅配の伝票'}];
+var SAFE=[{e:'☕',n:'コーヒー'},{e:'🪴',n:'観葉植物'},{e:'📚',n:'本'},{e:'🕯️',n:'キャンドル'},{e:'🎧',n:'ヘッドホン'},{e:'🌙',n:'月'},{e:'🖼️',n:'絵'}];
+var SLOTS=[[14,14],[86,12],[12,46],[88,44],[14,82],[86,80]];
+
+/* ---------- scoring ---------- */
+function scoreSet(cl,cfg){
+  var r={};
+  r.light={win:20,top:6,back:4}[cfg.light];
+  if(cl.shot==='main'){r.bg={wall:15,cafe:15,park:12,messy:0}[cfg.bg];r.dist={chest:15,full:5,up:3}[cfg.dist];}
+  else{r.bg=cfg.bg===cl.hobby.bg?15:cfg.bg==='messy'?0:8;r.dist={full:15,chest:10,up:3}[cfg.dist];}
+  r.edit={none:12,soft:15,heavy:0}[cfg.edit];
+  return r;
+}
+
+/* ---------- state ---------- */
+var G=null,GEN=0,timers=[];
+function later(fn,ms){var g=GEN;var t=setTimeout(function(){if(g===GEN)fn();},ms);timers.push(t);return t;}
+function makeClient(i){
+  var f=K.ri(2),P=K.look(f,{bg:'studio'});P.smile=0;
+  var shot=i===0?'main':i===1?'sub':(K.ri(2)?'main':'sub');
+  return {P:P,f:f,name:K.pick(f?NF:NM),job:K.pick(JOBS),shot:shot,hobby:K.pick(HOBBY)};
+}
+function start(){
+  S.init();GEN++;
+  G={i:0,total:0,res:[],cls:[0,1,2].map(makeClient)};
+  show(null);K.ev('game_start',{game:'portraitnoir'});startClient();
+}
+function startClient(){
+  GEN++;var cl=G.cls[G.i];G.cl=cl;G.phase='setup';G.expr='neutral';
+  G.cfg={light:K.pick(['top','back']),bg:K.pick(['messy','park','wall']),dist:K.pick(['up','full']),edit:K.pick(['heavy','none'])};
+  $('hDay').textContent='CLIENT '+(G.i+1)+'/3';$('hPt').textContent=G.total;
+  var want=cl.shot==='main'?'<b>メイン写真</b>をお願いします。一覧で顔がちゃんと分かるように。':'<b>サブ写真</b>をお願いします。趣味の<b>'+esc(cl.hobby.n)+'</b>が伝わる一枚がいいな。';
+  $('req').innerHTML='<small>'+esc(cl.name)+'さん（'+esc(cl.job)+'）の注文</small>「'+want+'」';
+  clearItems();draw();setupUI();
+}
+function setupUI(){
+  var c=$('ctrl');c.innerHTML='';
+  Object.keys(SET).forEach(function(k){
+    var row=document.createElement('div');row.className='set';row.innerHTML='<span>'+SET[k].n+'</span><div class="seg"></div>';
+    SET[k].o.forEach(function(o){var b=document.createElement('button');b.textContent=o[1];if(G.cfg[k]===o[0])b.className='on';
+      b.onclick=function(){if(G.phase!=='setup')return;S.click();G.cfg[k]=o[0];row.querySelectorAll('button').forEach(function(x){x.className='';});b.className='on';draw();};
+      row.lastChild.appendChild(b);});
+    c.appendChild(row);
+  });
+  var g=document.createElement('button');g.className='go';g.id='bSetOk';g.innerHTML='この設定で撮る<small>次は、自然な笑顔の瞬間を待とう</small>';
+  g.onclick=function(){if(G.phase!=='setup')return;S.pop();shootUI();};c.appendChild(g);
+}
+
+/* ---------- shoot (timing) ---------- */
+function shootUI(){
+  G.phase='shoot';
+  var gs=36+K.ri(22),gw=FAST?22:13;
+  G.zone={g0:gs,g1:gs+gw,b0:90};G.pos=0;G.dir=1;G.spd=FAST?40:(48+K.ri(28)+G.i*8);
+  var c=$('ctrl');
+  c.innerHTML='<div class="hint">メーターが<b style="color:#6fcf8a">緑（自然な笑顔）</b>のときにシャッター</div>'+
+   '<div class="meter" id="meter"><i class="z0" style="width:'+gs+'%"></i><i class="z1" style="left:'+gs+'%;width:'+gw+'%"></i><i class="z2" style="left:'+(gs+gw)+'%;width:'+(90-gs-gw)+'%"></i><i class="z3" style="width:10%"></i><div class="cur" id="cur"></div></div>'+
+   '<div class="mlab"><span>真顔</span><span>自然な笑顔</span><span>作り笑い</span><span>まばたき</span></div>'+
+   '<button class="go" id="bShot">📸 シャッター</button>';
+  $('bShot').onclick=shutter;
+  $('req').innerHTML='<small>'+esc(G.cl.name)+'さん</small>「'+esc(K.pick(['ちょっと緊張しますね…','笑顔、苦手なんですよ','最近あった楽しい話でもしましょうか','どこを見ればいいですか？']))+'」';
+}
+function exprAt(p){var z=G.zone;return p>=z.b0?'blink':p>=z.g1?'forced':p>=z.g0?'smile':'neutral';}
+function shutter(){
+  if(G.phase!=='shoot')return;G.phase='shot';
+  var e=exprAt(G.pos);G.expr=e;G.shotExpr=e;draw();
+  S.send();var fl=$('flash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
+  G.tim={smile:15,forced:7,neutral:5,blink:0}[e];
+  var msg={smile:'いい表情！ 自然な笑顔',forced:'ちょっと作り笑いになった',neutral:'真顔で少しかたい印象',blink:'まばたきの瞬間だった…'}[e];
+  K.toast(msg,1400);(e==='smile'?S.good:e==='blink'?S.bad:S.pop)();
+  later(checkUI,FAST?300:1300);
+}
+
+/* ---------- safety check ---------- */
+function clearItems(){[].slice.call($('stage').querySelectorAll('.it,.tmr')).forEach(function(e){e.remove();});}
+function checkUI(){
+  G.phase='check';
+  var nr=2+K.ri(2),items=K.shuf(RISK).slice(0,nr).map(function(x){return {e:x.e,n:x.n,risk:1};}).concat(K.shuf(SAFE).slice(0,6-nr).map(function(x){return {e:x.e,n:x.n,risk:0};}));
+  items=K.shuf(items);G.items=items;
+  var st=$('stage');
+  items.forEach(function(it,i){var b=document.createElement('button');b.className='it';b.setAttribute('data-pick','1');b.innerHTML='<span>'+it.e+'</span><small>'+esc(it.n)+'</small>';
+    b.style.left=SLOTS[i][0]+'%';b.style.top=SLOTS[i][1]+'%';it.el=b;
+    b.onclick=function(){if(G.phase!=='check')return;it.on=!it.on;b.classList.toggle('on',it.on);(it.on?S.flag:S.click)();};
+    st.appendChild(b);});
+  var t=document.createElement('div');t.className='tmr';st.appendChild(t);G.left=FAST?4:12;t.textContent=G.left;
+  $('req').innerHTML='<small>安全チェック</small>写真に写り込んだもののうち、<b>場所や身元が分かるもの</b>だけをタップしてぼかそう。';
+  $('ctrl').innerHTML='<div class="hint">ぼかしすぎると、写真の雰囲気が消えてしまいます。</div><button class="go" id="bChk">チェック完了</button>';
+  $('bChk').onclick=checkDone;
+  (function tick(){later(function(){if(G.phase!=='check')return;G.left--;t.textContent=G.left;if(G.left<=3)S.click();if(G.left<=0)checkDone();else tick();},1000);})();
+}
+function checkDone(){
+  if(G.phase!=='check')return;G.phase='geo';
+  var good=0,bad=0,miss=[],tot=0;
+  G.items.forEach(function(it){if(it.risk){tot++;if(it.on)good++;else{miss.push(it.n);it.el.classList.add('miss');}}else if(it.on)bad++;});
+  G.safe=Math.max(0,Math.round(15*good/tot)-3*bad);G.miss=miss;G.over=bad;
+  if(miss.length){S.bad();K.toast('見落とし：'+miss.join('・'),1600);}else if(!bad){S.good();K.toast('写り込みチェック、完璧！',1200);}else S.pop();
+  later(geoUI,FAST?300:1400);
+}
+function geoUI(){
+  $('req').innerHTML='<small>保存の前に</small>スマホの写真には、撮影場所の<b>位置情報</b>が付くことがあります。';
+  var o=K.shuf([{t:'位置情報を消して保存する',s:'撮影場所のデータは残さない',ok:1},{t:'そのまま保存してアップする',s:'いつもの設定のまま',ok:0}]);
+  var c=$('ctrl');c.innerHTML='<div class="hint">📱 プロフィール写真の保存</div>';
+  o.forEach(function(x){var b=document.createElement('button');b.className='opt';b.innerHTML='<small>'+esc(x.s)+'</small>'+esc(x.t);
+    b.onclick=function(){if(G.phase!=='geo')return;G.phase='review';G.geo=x.ok;(x.ok?S.good:S.bad)();review();};c.appendChild(b);});
+}
+
+/* ---------- review ---------- */
+var FB={
+ light:{win:['ok','窓際のやわらかい光で、顔が明るい'],top:['ng','真上の照明は目の下に影ができ、疲れて見える'],back:['ng','逆光で顔が暗い。窓のほうを向いて撮ろう']},
+ edit:{none:['ok','加工なしでも本人らしさは十分'],soft:['ok','明るさ・色味の調整だけ。ちょうどいい'],heavy:['ng','盛りすぎ加工は「写真と違う」のもと']},
+ tim:{smile:['ok','話の途中の、自然な笑顔'],forced:['ng','作り笑いは目が笑っていない'],neutral:['ng','真顔は少しかたい印象。笑顔の瞬間を'],blink:['ng','まばたきの瞬間。連写して選ぼう']}
+};
+function review(){
+  clearItems();
+  var cl=G.cl,r=scoreSet(cl,G.cfg),sc=r.light+r.bg+r.dist+r.edit+G.tim+G.safe+(G.geo?5:0);
+  sc=K.clamp(sc,0,100);G.total+=sc;$('hPt').textContent=G.total;
+  var likes=Math.max(0,Math.round(sc*sc/70+K.ri(9)));
+  var L=[];L.push(FB.light[G.cfg.light]);
+  var bgOk=r.bg>=12,dOk=r.dist>=15;
+  L.push(G.cfg.bg==='messy'?['ng','散らかった部屋は生活感が出すぎる']:bgOk?['ok',cl.shot==='sub'?'背景から趣味の「'+cl.hobby.n+'」が伝わる':'すっきりした背景で顔が引き立つ']:['ng',cl.shot==='sub'?'趣味の「'+cl.hobby.n+'」が伝わる背景だとなおよかった':'メインはもっとすっきりした背景で']);
+  L.push(dOk?['ok',cl.shot==='main'?'胸から上で、顔がはっきり分かる':'全身で、休日の雰囲気が伝わる']:G.cfg.dist==='up'?['ng','顔アップの自撮り距離は、ゆがんで写りやすい']:['ng',cl.shot==='main'?'メインは胸から上。全身だと顔が小さい':'サブ写真は少し引いて雰囲気を見せよう']);
+  L.push(FB.edit[G.cfg.edit]);L.push(FB.tim[G.shotExpr]);
+  L.push(G.miss.length?['ng','写り込みの見落とし：'+G.miss.join('・')]:G.over?['ng','関係ないものまでぼかしすぎた']:['ok','場所や身元が分かる写り込みを、全部ぼかした']);
+  L.push(G.geo?['ok','位置情報を消して保存']:['ng','位置情報つきのまま。自宅が特定されるおそれ']);
+  G.res.push({name:cl.name,sc:sc,L:L,likes:likes});
+  var title=sc>=85?'会ってみたい一枚':sc>=65?'いい写真':sc>=45?'もうひと工夫':'撮り直したい';
+  var c=$('ctrl');
+  c.innerHTML='<div class="verdict">'+esc(title)+'<small>'+sc+' 点 ／ 1週間のいいね予想 <b id="lk">0</b></small></div><ul class="fb">'+L.map(function(v){return '<li class="'+v[0]+'"><b>'+(v[0]==='ok'?'✓':'✗')+'</b><span>'+esc(v[1])+'</span></li>';}).join('')+'</ul><button class="go" id="bNext">'+(G.i<2?'次のお客さんへ':'結果を見る')+'</button>';
+  (sc>=65?S.win:sc>=45?S.pop:S.lose)();
+  var n=0,st=Math.max(1,Math.ceil(likes/20));(function up(){n=Math.min(likes,n+st);var e=$('lk');if(e)e.textContent=n;if(n<likes)later(up,40);})();
+  $('req').innerHTML='<small>'+esc(cl.name)+'さん</small>「'+esc(sc>=85?'これ、本当に自分ですか？ でもちゃんと自分だ。ありがとう！':sc>=65?'いい感じ！ これで出してみます':sc>=45?'うーん、悪くはないけど…':'これだと、ちょっと会ってもらえなさそう…')+'」';
+  $('bNext').onclick=function(){S.click();G.i++;if(G.i<3)startClient();else result();};
+}
+function result(){
+  GEN++;G.phase='end';
+  var t=G.total,r=t>=270?'S':t>=225?'A':t>=165?'B':'C';
+  var T={S:'ノワールの名写真家',A:'信頼される写真家',B:'見習いカメラマン',C:'ピンぼけの夜'};
+  $('rRank').textContent=r;$('rTitle').textContent=T[r];$('rScore').textContent=t+' / 300';
+  var likes=G.res.reduce(function(a,x){return a+x.likes;},0);
+  $('rLine').textContent='いいね予想 合計 '+likes+' ／ ベスト '+Math.max(save.best,t);
+  var Lst=$('rList');Lst.innerHTML='';
+  G.res.forEach(function(x){
+    var ng=x.L.filter(function(v){return v[0]==='ng';});
+    var pick=ng.length?ng.slice(0,2):[['ok','すべてのポイントをクリア']];
+    pick.forEach(function(v){var li=document.createElement('li');li.className=v[0];li.innerHTML='<b>'+(v[0]==='ok'?'✓':'✗')+'</b><span>'+esc(x.name)+'さん（'+x.sc+'点）<small>'+esc(v[1])+'</small></span>';Lst.appendChild(li);});
+  });
+  save.plays++;if(t>save.best)save.best=t;save.save();G.rank=r;
+  K.ev('game_end',{game:'portraitnoir',score:t,rank:r});
+  show('sRes');K.refreshAd();titleStat();
+}
+function titleStat(){$('tStat').textContent=save.plays?('ベスト '+save.best+' 点 ／ プレイ '+save.plays+' 回'):'';}
+
+/* ---------- drawing ---------- */
+function rs(seed){var r=seed;return function(){r=(r*9301+49297)%233280;return r/233280;};}
+function paintBg(c,bg,seed){
+  var g,i,R=rs(seed);
+  if(bg==='wall'){g=c.createRadialGradient(50,50,10,60,75,110);g.addColorStop(0,'#cfc8bd');g.addColorStop(1,'#7d776e');c.fillStyle=g;c.fillRect(0,0,120,150);return;}
+  if(bg==='cafe'){g=c.createLinearGradient(0,0,0,150);g.addColorStop(0,'#6a4a30');g.addColorStop(1,'#2a1a10');c.fillStyle=g;c.fillRect(0,0,120,150);
+    c.fillStyle='rgba(255,230,180,.22)';c.fillRect(8,10,34,46);c.fillRect(46,10,34,46);c.strokeStyle='#3a2616';c.lineWidth=2;c.strokeRect(8,10,72,46);
+    for(i=0;i<10;i++){var x=R()*120,y=R()*70,r=3+R()*7;var rg=c.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,'rgba(255,207,138,.6)');rg.addColorStop(1,'rgba(255,207,138,0)');c.fillStyle=rg;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
+    c.fillStyle='#4a3020';c.fillRect(0,118,120,32);return;}
+  if(bg==='park'){g=c.createLinearGradient(0,0,0,150);g.addColorStop(0,'#7fa8d4');g.addColorStop(.6,'#cfe0ea');g.addColorStop(1,'#e8e0cc');c.fillStyle=g;c.fillRect(0,0,120,150);
+    for(i=0;i<6;i++){c.fillStyle=i%2?'#5f8a4a':'#4a7a3c';c.beginPath();c.arc(i*24+R()*8,78+R()*8,16+R()*8,0,7);c.fill();}
+    c.fillStyle='#6d8a5a';c.fillRect(0,92,120,58);c.fillStyle='#d8c8a0';c.beginPath();c.moveTo(50,150);c.lineTo(58,92);c.lineTo(64,92);c.lineTo(80,150);c.fill();return;}
+  /* messy room */
+  g=c.createLinearGradient(0,0,0,150);g.addColorStop(0,'#b8ad9c');g.addColorStop(1,'#6c6256');c.fillStyle=g;c.fillRect(0,0,120,150);
+  var cols=['#8a4a4a','#4a6a8a','#c9b04a','#5a8a5a','#7a5a8a','#d08a5a','#eee'];
+  for(i=0;i<16;i++){c.save();c.translate(R()*120,40+R()*110);c.rotate(R()*1.4-.7);c.fillStyle=cols[i%cols.length];c.fillRect(-8,-4,10+R()*14,5+R()*8);c.restore();}
+  c.fillStyle='#e8e2d8';c.fillRect(88,10,26,40);c.fillStyle='#5a4a3a';for(i=0;i<5;i++)c.fillRect(90+i*5,14,3,10+R()*16);
+}
+var tmp=document.createElement('canvas');
+function drawPhoto(cv,cl,cfg,expr){
+  var W=cv.width,H=cv.height,c=cv.getContext('2d');
+  c.save();c.setTransform(1,0,0,1,0,0);c.filter='none';c.clearRect(0,0,W,H);
+  c.setTransform(W/120,0,0,H/150,0,0);
+  paintBg(c,cfg.bg,cl.P.seed||5);
+  if(cfg.light==='back'){var bl=c.createRadialGradient(60,60,10,60,60,90);bl.addColorStop(0,'rgba(255,255,245,.85)');bl.addColorStop(1,'rgba(255,255,240,.35)');c.fillStyle=bl;c.fillRect(0,0,120,150);}
+  c.restore();
+  /* figure */
+  tmp.width=W;tmp.height=H;var t=tmp.getContext('2d');t.clearRect(0,0,W,H);
+  var P={};for(var k in cl.P)P[k]=cl.P[k];P.bg='none';P.smile=(expr==='smile'||expr==='forced')?1:0;
+  var z={up:1.85,chest:1.14,full:.6}[cfg.dist];
+  if(cfg.dist==='full'){t.save();t.setTransform(W/120,0,0,H/150,0,0);var pc=K.mix(P.col||'#445','#000000',.55);t.fillStyle=pc;t.fillRect(37,123,21,27);t.fillRect(62,123,21,27);t.restore();}
+  K.por(tmp,P,{nobg:1,zoom:z});
+  t.save();t.setTransform(W/120,0,0,H/150,0,0);t.translate(60,84);t.scale(z,z);t.translate(-60,-84);
+  var hy=64,ey=hy+1;
+  if(expr==='blink'){t.fillStyle=P.skin;t.beginPath();t.ellipse(51,ey,4.6,3.4,0,0,7);t.fill();t.beginPath();t.ellipse(69,ey,4.6,3.4,0,0,7);t.fill();t.strokeStyle='#1d120c';t.lineWidth=1.3;t.beginPath();t.moveTo(47,ey+.5);t.quadraticCurveTo(51,ey+2.5,55,ey+.5);t.moveTo(65,ey+.5);t.quadraticCurveTo(69,ey+2.5,73,ey+.5);t.stroke();}
+  if(expr==='forced'){t.fillStyle='rgba(150,200,255,.85)';t.beginPath();t.moveTo(80,hy-14);t.quadraticCurveTo(84,hy-8,80,hy-6);t.quadraticCurveTo(76,hy-8,80,hy-14);t.fill();t.strokeStyle='rgba(0,0,0,.3)';t.lineWidth=.8;t.beginPath();t.moveTo(46,ey-9);t.lineTo(55,ey-6.5);t.moveTo(74,ey-9);t.lineTo(65,ey-6.5);t.stroke();}
+  t.restore();
+  /* light on figure */
+  t.save();t.globalCompositeOperation='source-atop';t.setTransform(W/120,0,0,H/150,0,0);
+  if(cfg.light==='back'){t.fillStyle='rgba(10,8,12,.62)';t.fillRect(0,0,120,150);}
+  else if(cfg.light==='top'){var tg=t.createLinearGradient(0,0,0,150);tg.addColorStop(0,'rgba(255,255,235,.22)');tg.addColorStop(.42,'rgba(0,0,0,.08)');tg.addColorStop(.6,'rgba(0,0,0,.42)');tg.addColorStop(1,'rgba(0,0,0,.55)');t.fillStyle=tg;t.fillRect(0,0,120,150);}
+  else{var wg=t.createLinearGradient(0,0,120,0);wg.addColorStop(0,'rgba(255,244,220,.2)');wg.addColorStop(1,'rgba(0,0,0,.08)');t.fillStyle=wg;t.fillRect(0,0,120,150);}
+  t.restore();
+  c.save();
+  if(cfg.edit==='heavy'){c.filter='saturate(1.7) brightness(1.15) contrast(.9)';c.translate(W/2,0);c.scale(.84,1.04);c.translate(-W/2,0);}
+  else if(cfg.edit==='soft')c.filter='brightness(1.07) saturate(1.06)';
+  c.drawImage(tmp,0,0);c.restore();
+  if(cfg.light==='back'){c.save();c.globalCompositeOperation='lighter';c.shadowColor='rgba(255,250,230,.9)';c.shadowBlur=W*.03;c.globalAlpha=.25;c.drawImage(tmp,0,0);c.restore();}
+  if(cfg.edit==='soft'){c.save();c.fillStyle='rgba(255,240,220,.05)';c.fillRect(0,0,W,H);c.restore();}
+  if(cfg.edit==='heavy'){c.save();c.fillStyle='rgba(255,200,230,.16)';c.fillRect(0,0,W,H);c.font=(W*.08)+'px sans-serif';c.textAlign='center';c.fillText('✨',W*.2,H*.2);c.fillText('✨',W*.82,H*.3);c.fillText('💖',W*.8,H*.85);c.restore();}
+  if(cfg.light==='win'){c.save();var lg=c.createLinearGradient(0,0,W,0);lg.addColorStop(0,'rgba(255,250,235,.16)');lg.addColorStop(.4,'rgba(255,250,235,0)');c.fillStyle=lg;c.fillRect(0,0,W,H);c.restore();}
+}
+function draw(){drawPhoto($('pv'),G.cl,G.cfg,G.expr);}
+
+$('bStart').onclick=function(){S.click();if(!save.how){save.how=1;save.save();show('sHow');}else start();};
+$('bHow').onclick=function(){S.click();show('sHow');};
+$('bHowOk').onclick=function(){S.click();start();};
+$('bAgain').onclick=function(){S.click();start();};
+$('bHome').onclick=function(){S.click();show('sTitle');};
+$('bShare').onclick=function(){K.share('プロフィール写真を撮るゲーム「ベスト・ショット」で '+G.total+'点（ランク'+G.rank+'）。光・笑顔・写り込み、あなたは全部気づける？ #NOIRARCADE','https://noirarcade.com/column/profile-photo/game/');};
+$('hQuit').onclick=function(){
+  K.modal('中断しますか？','<p>いまの撮影の記録は残りません。</p>',[{t:'タイトルへ戻る',cls:'red',fn:function(){GEN++;G.phase='end';clearItems();show('sTitle');}},{t:'続ける'}]);};
+
+/* ---------- loop: background & meter ---------- */
+var tick=K.bokeh($('bg'),['#e6c27a','#b0607a','#6a7ab0','#f3e6c0'],{n:22,top:'#15121a',bot:'#060509'});
+var lastE='';
+K.loop(function(dt){
+  tick(dt);
+  if(G&&G.phase==='shoot'){
+    G.pos+=G.dir*G.spd*dt;if(G.pos>=100){G.pos=100;G.dir=-1;}if(G.pos<=0){G.pos=0;G.dir=1;}
+    var cu=$('cur');if(cu)cu.style.left=G.pos+'%';
+    var e=exprAt(G.pos);if(e!==lastE){lastE=e;G.expr=e;draw();}
+  }
+});
+function drawArt(){
+  var cv=$('art'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d1820');g.addColorStop(1,'#08070a');c.fillStyle=g;c.fillRect(0,0,W,H);
+  /* softbox light */
+  var sg=c.createRadialGradient(W*.16,H*.3,10,W*.16,H*.3,W*.3);sg.addColorStop(0,'rgba(255,245,220,.55)');sg.addColorStop(1,'rgba(255,245,220,0)');c.fillStyle=sg;c.fillRect(0,0,W,H);
+  c.fillStyle='#f6eedc';c.fillRect(W*.08,H*.14,W*.14,H*.3);c.strokeStyle='#333';c.lineWidth=4;c.beginPath();c.moveTo(W*.15,H*.44);c.lineTo(W*.15,H*.95);c.stroke();
+  /* photo */
+  var pc=document.createElement('canvas');pc.width=320;pc.height=400;
+  var P={f:1,hair:'lwave',hc:'#2a1c14',top:'blazer',col:'#2f3640',seed:4,smile:1,skin:K.SKINS[1],acc:'earring'};
+  drawPhoto(pc,{P:P},{light:'win',bg:'cafe',dist:'chest',edit:'soft'},'smile');
+  var px=W*.36,py=H*.08,pw=H*.84*.8,ph=H*.84;
+  c.fillStyle='#f4f0e6';c.fillRect(px-12,py-12,pw+24,ph+24);c.drawImage(pc,px,py,pw,ph);
+  c.strokeStyle='rgba(230,194,122,.9)';c.lineWidth=3;var m=26;
+  [[px,py,1,1],[px+pw,py,-1,1],[px,py+ph,1,-1],[px+pw,py+ph,-1,-1]].forEach(function(q){c.beginPath();c.moveTo(q[0]+q[2]*m,q[1]+q[3]*6);c.lineTo(q[0]+q[2]*6,q[1]+q[3]*6);c.lineTo(q[0]+q[2]*6,q[1]+q[3]*m);c.stroke();});
+  c.font='60px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('📸',W*.86,H*.3);
+  c.fillStyle='#e6c27a';c.font='bold 30px sans-serif';c.fillText('♥ 128',W*.86,H*.62);
+  c.fillStyle='rgba(255,255,255,.6)';c.font='20px sans-serif';c.fillText('LIKES',W*.86,H*.7);
+}
+drawArt();titleStat();
+})();
+</script>
+</body>
+</html>
