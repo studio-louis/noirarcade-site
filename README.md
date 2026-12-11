@@ -25,6 +25,7 @@
 | `public_html/column/*/game/` | 記事ごとの連動ゲーム（18+）：how-adults-meet＝コンシェルジュ・ノワール、matching-app-safety＝レッドフラッグ、first-message＝ファースト・メッセージ、bar-date＝ワン・モア・グラス |
 | `public_html/assets/cg/` | 連動ゲームの共通部品（kit.js：人物イラスト・音・画面、kit.css） |
 | `public_html/assets/site.css` | サイト共通の見た目（本文はゴシック体、英字見出しは Oswald）。変えたら全ページの `site.css?v=` の番号を上げる |
+| `public_html/assets/game-skin.css` | 全ゲーム画面の共通仕上げ（ゴシック体・丸いボタン・タイトルの光と動き）。各ゲームの `<style>` の後に読み込む |
 | `public_html/assets/fonts/` | 英字見出し用フォント Oswald（自前配信、OFLライセンス） |
 | `public_html/assets/og/` | SNSや検索で使う共有画像（1200x630）。ゲームを足したら1枚作る |
 | `daily/` | 毎日の自動制作：手順書 `PLAYBOOK.md`、ネタ帳 `topics.md`、記事の台帳 `articles.json`（一覧・サイトマップはここから作る） |

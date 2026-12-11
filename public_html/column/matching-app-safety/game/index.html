@@ -33,10 +33,10 @@
 .phone{position:relative;width:min(460px,100%);height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(18,15,22,.92),rgba(10,9,13,.96));box-shadow:0 0 0 1px rgba(255,255,255,.05),0 0 80px rgba(0,0,0,.6)}
 @media (min-width:700px){.phone{height:calc(100% - 40px);margin-top:20px;border-radius:28px;overflow:hidden}}
 .hud{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 6px;font-size:12px;color:var(--dim)}
-.hud .case{font-family:Georgia,serif;letter-spacing:.15em;color:var(--ink)}
+.hud .case{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;letter-spacing:.15em;color:var(--ink)}
 .hud .sp{flex:1}
-.hud .pt{font-family:Georgia,serif;color:var(--ink);font-size:14px}
-.hud .prot{color:var(--ok);font-family:Georgia,serif}
+.hud .pt{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;color:var(--ink);font-size:14px}
+.hud .prot{color:var(--ok);font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif}
 .hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
 .chead{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
 .chead canvas{width:42px;height:52px;border-radius:12px;cursor:pointer;flex-shrink:0;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
@@ -127,6 +127,7 @@
 /* title art */
 .tagline{font-size:15px!important;color:var(--ink)!important}
 </style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
 </head>
 <body>
 <canvas class="bgc" id="bg"></canvas>
@@ -496,7 +497,7 @@ function resolve(kind,amt){
   var miss=c.missed.filter(function(v,i,a){return a.indexOf(v)===i;});
   if(miss.length)body+='<p style="font-size:12px;color:#f3a196">見逃したサイン：'+miss.map(function(s){return SIGN[s].n;}).join('、')+'</p>';
   setTimeout(function(){
-    K.modal((good?'✅ ':'❌ ')+title,body+'<p style="text-align:center;font-family:Georgia,serif;font-size:20px;margin-top:8px">'+(pts>0?'+':'')+pts+'</p>',[{t:G.idx+1<G.cases.length?'次の相手へ':'結果を見る',cls:'main',fn:nextCase}]);
+    K.modal((good?'✅ ':'❌ ')+title,body+'<p style="text-align:center;font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;font-size:20px;margin-top:8px">'+(pts>0?'+':'')+pts+'</p>',[{t:G.idx+1<G.cases.length?'次の相手へ':'結果を見る',cls:'main',fn:nextCase}]);
   },kind==='block'||kind==='meet'?300:100);
 }
 function nextCase(){G.idx++;if(G.idx>=G.cases.length)finish();else startCase();}

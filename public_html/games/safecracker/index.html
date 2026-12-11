@@ -28,7 +28,7 @@
 <style>
 :root{--bg:#0b0b0f;--ink:#e9e4d8;--dim:#8a8578;--gold:#c9a45c;--red:#c0392b;--line:#2a2830}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{position:fixed;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;user-select:none;-webkit-user-select:none}
+html,body{position:fixed;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,Yu Gothic UI,Meiryo,sans-serif;user-select:none;-webkit-user-select:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;font-size:14px;letter-spacing:.06em}
@@ -72,6 +72,7 @@ var m=d.querySelector('meta[name=viewport]'),base=m?m.getAttribute('content'):''
 function reset(){var v=window.visualViewport;if(!m||!v||v.scale<=1.01)return;m.setAttribute('content','width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover');setTimeout(function(){m.setAttribute('content',base);window.scrollTo(0,0);},80);}
 if(window.visualViewport){visualViewport.addEventListener('resize',reset);visualViewport.addEventListener('scroll',reset);}
 window.addEventListener('orientationchange',function(){setTimeout(reset,300);});})();</script>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -418,7 +419,7 @@ function draw(dt){
   [[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1],[-1,0],[1,0]].forEach(function(p){var bx2=p[0]*(door-26),by2=p[1]*(door-26);if(p[0]===0&&p[1]===0)return;var rg=c.createRadialGradient(bx2-2,by2-2,1,bx2,by2,7);rg.addColorStop(0,'#c8c4bc');rg.addColorStop(1,'#3a3840');c.fillStyle=rg;c.beginPath();c.arc(bx2,by2,6,0,7);c.fill();});
   // brass plate
   var pw=door*0.9;var pg=c.createLinearGradient(0,door-58,0,door-30);pg.addColorStop(0,'#e8c77a');pg.addColorStop(1,'#8a6a2e');c.fillStyle=pg;roundRect(c,-pw/2,door-13,pw,18,3);c.fill();
-  c.fillStyle='#3a2a10';c.font='600 11px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillText('NOIR & SONS  ·  EST. 1931',0,door-4);
+  c.fillStyle='#3a2a10';c.font='600 11px Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('NOIR & SONS  ·  EST. 1931',0,door-4);
   // dial ring
   c.beginPath();c.arc(0,0,g.r*1.12,0,7);c.fillStyle='#0f0e11';c.fill();
   c.lineWidth=3;c.strokeStyle='#5a4a2c';c.stroke();
@@ -434,7 +435,7 @@ function draw(dt){
     c.beginPath();c.moveTo(Math.cos(a)*r1,Math.sin(a)*r1);c.lineTo(Math.cos(a)*g.r*0.96,Math.sin(a)*g.r*0.96);
     c.strokeStyle=big?'#e9e4d8':'#8a8578';c.lineWidth=big?2:1;c.stroke();
     if(big){c.save();c.translate(Math.cos(a)*g.r*0.68,Math.sin(a)*g.r*0.68);c.rotate(a+Math.PI/2);
-      c.fillStyle='#e9e4d8';c.font='600 '+Math.round(g.r*0.12)+'px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillText(i,0,0);c.restore();}
+      c.fillStyle='#e9e4d8';c.font='600 '+Math.round(g.r*0.12)+'px Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(i,0,0);c.restore();}
   }
   // knob
   c.beginPath();c.arc(0,0,g.r*0.42,0,7);var kg=c.createRadialGradient(-g.r*0.12,-g.r*0.12,2,0,0,g.r*0.42);kg.addColorStop(0,'#f0d79a');kg.addColorStop(0.5,'#a8874a');kg.addColorStop(1,'#3a2a10');c.fillStyle=kg;c.fill();
@@ -444,7 +445,7 @@ function draw(dt){
   c.fillStyle='#c9a45c';c.beginPath();c.moveTo(0,-g.r*1.02);c.lineTo(-9,-g.r*1.16);c.lineTo(9,-g.r*1.16);c.closePath();c.fill();
   // current number in knob
   c.fillStyle='#1a1208';
-  c.font='600 '+Math.round(g.r*0.22)+'px Georgia,serif';c.textAlign='center';c.textBaseline='middle';
+  c.font='600 '+Math.round(g.r*0.22)+'px Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif';c.textAlign='center';c.textBaseline='middle';
   c.fillText(String(curNum()).padStart(2,'0'),0,2);
   c.restore();
   // signal gauge (stethoscope)
@@ -458,19 +459,19 @@ function draw(dt){
   c.beginPath();c.arc(0,30,gw*0.6,Math.PI*1.73,Math.PI*1.85);c.strokeStyle='#b0102a';c.lineWidth=4;c.stroke();
   var na=Math.PI*(1.15+0.7*S.needle);c.beginPath();c.moveTo(0,30);c.lineTo(Math.cos(na)*gw*0.62,30+Math.sin(na)*gw*0.62);c.strokeStyle='#1a1208';c.lineWidth=2;c.stroke();
   c.fillStyle='#3a2a10';c.beginPath();c.arc(0,30,5,0,7);c.fill();
-  c.fillStyle='#5a4320';c.font='600 11px Georgia,serif';c.textAlign='center';c.fillText('手応え  TENSION',0,4);
+  c.fillStyle='#5a4320';c.font='600 11px Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif';c.textAlign='center';c.fillText('手応え  TENSION',0,4);
   c.restore();
   // wheels indicator
   var n=s.wheels.length,bw=34,gap=8,tw=n*bw+(n-1)*gap,bx=W/2-tw/2,by=g.y+g.r*1.3+10;
   for(var w=0;w<n;w++){var wx=bx+w*(bw+gap),wh=s.wheels[w];
     c.strokeStyle=w===s.cur?'#c9a45c':'#3a3740';c.lineWidth=w===s.cur?2:1;roundRect(c,wx,by,bw,26,3);c.stroke();
-    c.fillStyle=wh.open?'#e8c77a':'#55515c';c.font='600 13px Georgia,serif';c.textAlign='center';c.textBaseline='middle';
+    c.fillStyle=wh.open?'#e8c77a':'#55515c';c.font='600 13px Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif';c.textAlign='center';c.textBaseline='middle';
     c.fillText(wh.open?String(wh.t).padStart(2,'0'):'--',wx+bw/2,by+13);}
   // alarm bar
   var aw=Math.min(W*0.84,440),ax=W/2-aw/2,ay=by+56;
   c.fillStyle='#1a191d';c.fillRect(ax,ay,aw,6);
   var ag=c.createLinearGradient(ax,0,ax+aw,0);ag.addColorStop(0,'#6b6458');ag.addColorStop(0.6,'#b7792f');ag.addColorStop(1,'#c0392b');c.fillStyle=ag;c.fillRect(ax,ay,aw*al/100,6);c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,220,150,.5)';c.beginPath();c.arc(ax+aw*al/100,ay+3,6,0,7);c.fill();c.globalCompositeOperation='source-over';
-  c.fillStyle='#8a8578';c.font='11px serif';c.textAlign='left';c.textBaseline='bottom';c.fillText('🔦 見張りが戻るまで',ax,ay-3);
+  c.fillStyle='#8a8578';c.font='11px Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,Yu Gothic UI,Meiryo,sans-serif';c.textAlign='left';c.textBaseline='bottom';c.fillText('🔦 見張りが戻るまで',ax,ay-3);
 }
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 
