@@ -31,15 +31,15 @@
 #game{position:absolute;inset:0;display:none;flex-direction:column;z-index:10;max-width:620px;margin:0 auto}
 #game.on{display:flex}
 .hud{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 4px;font-size:12px;color:var(--dim)}
-.hud .sh{font-family:Georgia,serif;letter-spacing:.14em;color:var(--ink)}
+.hud .sh{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;letter-spacing:.14em;color:var(--ink)}
 .hud .stars{color:var(--acc);letter-spacing:2px;font-size:14px}
 .hud .stars i{font-style:normal;opacity:.2}.hud .stars i.on{opacity:1}
 .hud .sp{flex:1}
-.hud .pt{font-family:Georgia,serif;font-size:18px;color:var(--ink)}
+.hud .pt{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;font-size:18px;color:var(--ink)}
 .hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
 .tbar{height:5px;margin:2px 12px 0;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
 .tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c9894a,var(--acc));transform-origin:left;border-radius:3px}
-.combo{height:20px;text-align:center;font-family:Georgia,serif;color:var(--acc);font-size:14px;letter-spacing:.1em;opacity:0;transition:.2s}
+.combo{height:20px;text-align:center;font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;color:var(--acc);font-size:14px;letter-spacing:.1em;opacity:0;transition:.2s}
 .combo.on{opacity:1}
 .stage{flex:1;position:relative;z-index:3;display:flex;align-items:center;justify-content:center;min-height:0}
 .queue{position:absolute;right:10px;top:6px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:9px;color:var(--dim);letter-spacing:.1em}
@@ -89,6 +89,7 @@
 .quiz button{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font-size:14px;line-height:1.55;background:rgba(255,255,255,.03)}
 .diag{display:flex;flex-direction:column;gap:8px}
 </style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
 </head>
 <body>
 <canvas class="bgc" id="bg"></canvas>

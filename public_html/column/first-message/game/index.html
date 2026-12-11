@@ -33,9 +33,9 @@
 .phone{position:relative;width:min(460px,100%);height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(20,16,28,.93),rgba(10,9,14,.97));box-shadow:0 0 0 1px rgba(255,255,255,.05),0 0 80px rgba(0,0,0,.6)}
 @media (min-width:700px){.phone{height:calc(100% - 40px);margin-top:20px;border-radius:28px;overflow:hidden}}
 .hud{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 6px;font-size:12px;color:var(--dim)}
-.hud .mt{font-family:Georgia,serif;letter-spacing:.14em;color:var(--ink)}
+.hud .mt{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;letter-spacing:.14em;color:var(--ink)}
 .hud .sp{flex:1}
-.hud .pt{font-family:Georgia,serif;color:var(--ink);font-size:15px}
+.hud .pt{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;color:var(--ink);font-size:15px}
 .hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
 .chead{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
 .chead canvas{width:42px;height:52px;border-radius:12px;flex-shrink:0}
@@ -107,6 +107,7 @@
 .seg button{border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px}
 .seg button.on{border-color:var(--acc);background:rgba(182,156,255,.2)}
 </style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
 </head>
 <body>
 <canvas class="bgc" id="bg"></canvas>
@@ -352,21 +353,21 @@ function doBlock(stage){
   if(m.p.scam){
     var pts=stage>=1?[0,300,200,100][stage]:150;G.score+=pts;m.res='blocked';G.log.push({p:m.p,res:'blocked',stage:stage});
     sys('⛔ '+esc(m.p.n)+'さんをブロックして通報しました','good');S.win();
-    setTimeout(function(){K.modal('✅ 詐欺を回避','<p>'+esc(m.p.n)+'さんは、恋愛感情につけこんで投資へ誘う「ロマンス詐欺」のアカウントでした。</p><p>'+(stage===1?'お金の話が出たその場で立ち止まれた。完璧。':stage>1?'深入りする前に止まれた。次は、最初にお金の話が出た時点で。':'')+'</p><p style="font-size:12px;color:var(--dim)">楽しくやり取りが続いていても、投資やお金の話が出たら、デートの前に立ち止まる。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">+'+pts+'</p>',[{t:'次の相手へ',cls:'main',fn:nextMatch}]);},600);
+    setTimeout(function(){K.modal('✅ 詐欺を回避','<p>'+esc(m.p.n)+'さんは、恋愛感情につけこんで投資へ誘う「ロマンス詐欺」のアカウントでした。</p><p>'+(stage===1?'お金の話が出たその場で立ち止まれた。完璧。':stage>1?'深入りする前に止まれた。次は、最初にお金の話が出た時点で。':'')+'</p><p style="font-size:12px;color:var(--dim)">楽しくやり取りが続いていても、投資やお金の話が出たら、デートの前に立ち止まる。</p><p style="text-align:center;font-size:20px;font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif">+'+pts+'</p>',[{t:'次の相手へ',cls:'main',fn:nextMatch}]);},600);
   }else{
     G.score=Math.max(0,G.score-150);m.res='blockedgood';G.log.push({p:m.p,res:'blockedgood'});S.bad();
-    K.modal('誠実な相手だった…','<p>'+esc(m.p.n)+'さんは、ふつうに出会いを探している人でした。お金の話も、怪しいところもなかった。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">−150</p>',[{t:'次の相手へ',cls:'main',fn:nextMatch}]);
+    K.modal('誠実な相手だった…','<p>'+esc(m.p.n)+'さんは、ふつうに出会いを探している人でした。お金の話も、怪しいところもなかった。</p><p style="text-align:center;font-size:20px;font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif">−150</p>',[{t:'次の相手へ',cls:'main',fn:nextMatch}]);
   }
   updHud();
 }
 function scamLost(){
   var m=cur();clearTimeout(timer);m.state='done';G.score=Math.max(0,G.score-200);m.res='scammed';G.log.push({p:m.p,res:'scammed'});S.lose();updHud();
-  K.modal('❌ 投資アプリに登録してしまった','<p>'+esc(m.p.n)+'さんは、ロマンス詐欺のアカウントでした。最初は少額でも、「出金に税金が必要」などと追加の入金を求められるのがよくある流れです。</p><p style="font-size:12px;color:var(--dim)">お金を送ってしまったら、それ以上は送らず、すぐに銀行と警察（#9110）へ。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">−200</p>',[{t:'次の相手へ',cls:'main',fn:nextMatch}]);
+  K.modal('❌ 投資アプリに登録してしまった','<p>'+esc(m.p.n)+'さんは、ロマンス詐欺のアカウントでした。最初は少額でも、「出金に税金が必要」などと追加の入金を求められるのがよくある流れです。</p><p style="font-size:12px;color:var(--dim)">お金を送ってしまったら、それ以上は送らず、すぐに銀行と警察（#9110）へ。</p><p style="text-align:center;font-size:20px;font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif">−200</p>',[{t:'次の相手へ',cls:'main',fn:nextMatch}]);
 }
 function fade(){
   var m=cur();if(m.state==='done')return;clearTimeout(timer);m.state='done';$('opts').innerHTML='';
   if(m.p.scam){m.res='blocked';G.log.push({p:m.p,res:'blocked'});G.score+=100;S.good();sys('……'+esc(m.p.n)+'さんから連絡が来なくなった','good');
-    setTimeout(function(){K.modal('断り切った','<p>'+esc(m.p.n)+'さんは、ロマンス詐欺のアカウントでした。お金の話をきっぱり断れたのは正解。</p><p style="font-size:12px;color:var(--dim)">同じ手口の被害を防ぐため、ブロックと通報までできれば、なお良し。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">+100</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},700);return;}m.res='fade';G.log.push({p:m.p,res:'fade'});S.lose();
+    setTimeout(function(){K.modal('断り切った','<p>'+esc(m.p.n)+'さんは、ロマンス詐欺のアカウントでした。お金の話をきっぱり断れたのは正解。</p><p style="font-size:12px;color:var(--dim)">同じ手口の被害を防ぐため、ブロックと通報までできれば、なお良し。</p><p style="text-align:center;font-size:20px;font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif">+100</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},700);return;}m.res='fade';G.log.push({p:m.p,res:'fade'});S.lose();
   sys('……返信が途切れた。メッセージだけが続いて、自然消滅してしまった','bad');
   setTimeout(function(){K.modal('自然消滅','<p>会話の温度が下がりきってしまった。メッセージだけが何週間も続くと、熱は冷めていきます。</p><p style="font-size:12px;color:var(--dim)">目安は10往復前後、日数なら1〜2週間。会話が弾んでいるうちに誘うのがコツ。</p>',[{t:'次の相手へ',cls:'main',fn:nextMatch}]);},900);
 }
@@ -403,9 +404,9 @@ function sendInvite(sel){
     var ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';$('chat').appendChild(ty);scrollEnd();
     setTimeout(function(){ty.remove();
       if(score>=70&&q>0){them(K.pick(['ぜひ！楽しみにしてます😊','いいですね、行きましょう！','ぜひぜひ。じゃあ土曜の13時に駅で！']));S.win();G.dates++;var pts=300+Math.round(m.heat)*2;G.score+=pts;m.res='date';G.log.push({p:p,res:'date',why:why});updHud();
-        setTimeout(function(){K.modal('🎉 デートの約束ができた','<ul class="fb">'+why.map(function(w){return'<li><b class="y">✓</b> '+esc(w)+'</li>';}).join('')+'</ul><p style="font-size:12px;color:var(--dim);margin-top:8px">初めて会う日は、行き先と相手の名前を友人にひと言伝えておくと安心。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">+'+pts+'</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},700);}
+        setTimeout(function(){K.modal('🎉 デートの約束ができた','<ul class="fb">'+why.map(function(w){return'<li><b class="y">✓</b> '+esc(w)+'</li>';}).join('')+'</ul><p style="font-size:12px;color:var(--dim);margin-top:8px">初めて会う日は、行き先と相手の名前を友人にひと言伝えておくと安心。</p><p style="text-align:center;font-size:20px;font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif">+'+pts+'</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},700);}
       else if(score>=45&&q>0){them(K.pick(['今週はちょっと難しいかも…ごめんなさい🙏','うーん、今はまだ少し早いかもです…']));
-        K.modal('断られた…','<p>でも、それで終わりとは限りません。どう返す？</p>',[{t:'「了解です！また気が向いたら声かけてください」',fn:function(){me('了解です！また気が向いたら声かけてください');G.score+=120;m.res='later';G.log.push({p:p,res:'later',why:why});setTimeout(function(){them('ありがとうございます。また話しましょうね');S.good();K.modal('関係はつながった','<p>軽く引いたので、関係は続いています。'+esc(why.join('。'))+'。</p><p style="text-align:center;font-size:20px;font-family:Georgia,serif">+120</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},900);}},
+        K.modal('断られた…','<p>でも、それで終わりとは限りません。どう返す？</p>',[{t:'「了解です！また気が向いたら声かけてください」',fn:function(){me('了解です！また気が向いたら声かけてください');G.score+=120;m.res='later';G.log.push({p:p,res:'later',why:why});setTimeout(function(){them('ありがとうございます。また話しましょうね');S.good();K.modal('関係はつながった','<p>軽く引いたので、関係は続いています。'+esc(why.join('。'))+'。</p><p style="text-align:center;font-size:20px;font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif">+120</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},900);}},
           {t:'「どうしてですか？いつなら空いてますか？」',fn:function(){me('どうしてですか？いつなら空いてますか？');m.res='pushy';G.log.push({p:p,res:'pushy',why:why});G.ngs['断られたあとの、しつこい誘い']=1;setTimeout(function(){them('……');sys('既読のまま、返事が来なくなった。断られたあとのしつこい誘いは控えよう','bad');S.lose();setTimeout(function(){K.modal('しつこく思われた','<p>相手の気持ちとペースを尊重するのが大人のルール。「また気が向いたら」と軽く引けば、関係は続いたかもしれません。</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},900);},900);}}]);}
       else{them(q<=0?'ごめんなさい、それはちょっと…':'ごめんなさい、今はまだ…');S.lose();m.res='no';G.log.push({p:p,res:'no',why:why});G.ngs['誘い方：'+why.join('／')]=1;
         setTimeout(function(){K.modal('お誘いは失敗','<ul class="fb">'+why.map(function(w){return'<li><b class="'+(/安心|弾んで/.test(w)?'y':'n')+'">'+(/安心|弾んで/.test(w)?'✓':'✗')+'</b> '+esc(w)+'</li>';}).join('')+'</ul><p style="font-size:12px;color:var(--dim);margin-top:8px">ポイントは「短い時間」「昼か夕方」「人の多い場所」。相手も安心でき、自分の身を守ることにもつながります。</p>',[{t:G.idx<2?'次の相手へ':'結果を見る',cls:'main',fn:nextMatch}]);},800);}

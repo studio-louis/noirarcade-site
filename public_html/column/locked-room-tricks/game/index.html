@@ -33,9 +33,9 @@
 #game{position:absolute;inset:0;display:none;flex-direction:column;z-index:10;max-width:620px;margin:0 auto;padding-bottom:env(safe-area-inset-bottom)}
 #game.on{display:flex}
 .hud{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 4px;font-size:12px;color:var(--dim)}
-.hud .cs{font-family:Georgia,serif;letter-spacing:.14em;color:var(--ink)}
+.hud .cs{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;letter-spacing:.14em;color:var(--ink)}
 .hud .sp{flex:1}
-.hud .pt{font-family:Georgia,serif;font-size:18px;color:var(--ink)}
+.hud .pt{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;font-size:18px;color:var(--ink)}
 .hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
 .chead{padding:4px 14px 6px;text-align:left}
 .chead h2{font-family:var(--serif);font-size:18px;color:var(--acc);letter-spacing:.06em;font-weight:600}
@@ -80,9 +80,10 @@
 .vrow{font-size:13px;line-height:1.7;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .vrow b.o{color:var(--ok)}.vrow b.x{color:var(--red)}
 .why{font-size:13.5px;line-height:1.85;color:var(--ink);background:rgba(140,192,228,.07);border-left:3px solid var(--acc);padding:8px 12px;border-radius:4px}
-.gain{align-self:center;font-family:Georgia,serif;font-size:22px;color:var(--acc)}
+.gain{align-self:center;font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;font-size:22px;color:var(--acc)}
 @media (max-height:700px){.chead p{font-size:11.5px;line-height:1.5}.spot i{width:36px;height:36px;font-size:19px}.chead h2{font-size:16px}}
 </style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
 </head>
 <body>
 <canvas class="bgc" id="bg"></canvas>
@@ -363,8 +364,8 @@ function drawPlan(cv,c,seed){
   /* furniture shadows */
   c.sp.forEach(function(s){var px=s.x*W,py=s.y*H;if(/ドア|窓|口|ベランダ/.test(s.n))return;x.fillStyle='rgba(140,192,228,.07)';x.strokeStyle='rgba(140,192,228,.3)';x.lineWidth=1.5;x.beginPath();x.rect(px-46,py-34,92,68);x.fill();x.stroke();});
   /* lock mark */
-  x.fillStyle='rgba(224,96,79,.9)';x.font='bold 16px Georgia,serif';x.textAlign='right';x.fillText('LOCKED',W-m-12,H-m-14);
-  x.fillStyle='rgba(207,228,243,.5)';x.font='13px Georgia,serif';x.textAlign='left';x.fillText('PLAN No.'+(seed+1),m+12,m+24);
+  x.fillStyle='rgba(224,96,79,.9)';x.font='bold 16px Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif';x.textAlign='right';x.fillText('LOCKED',W-m-12,H-m-14);
+  x.fillStyle='rgba(207,228,243,.5)';x.font='13px Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif';x.textAlign='left';x.fillText('PLAN No.'+(seed+1),m+12,m+24);
 }
 
 var bgf=K.bokeh($('bg'),['#3a6a9a','#8cc0e4','#2a4a6a','#c9a45c'],{rain:60,top:'#0d1420',bot:'#05070b'});
@@ -378,7 +379,7 @@ function drawArt(){
   c.lineWidth=2;c.beginPath();c.moveTo(250,430);c.lineTo(250,360);c.arc(250,430,70,-Math.PI/2,0);c.stroke();
   c.beginPath();c.moveTo(330,56);c.lineTo(430,56);c.moveTo(330,64);c.lineTo(430,64);c.stroke();
   c.fillStyle='rgba(140,192,228,.08)';c.strokeStyle='rgba(140,192,228,.4)';[[120,110,110,70],[360,240,120,80],[130,280,80,90]].forEach(function(r){c.fillRect(r[0],r[1],r[2],r[3]);c.strokeRect(r[0],r[1],r[2],r[3]);});
-  c.fillStyle='rgba(224,96,79,.95)';c.font='bold 22px Georgia,serif';c.fillText('LOCKED',400,410);
+  c.fillStyle='rgba(224,96,79,.95)';c.font='bold 22px Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif';c.fillText('LOCKED',400,410);
   /* keyhole */
   var kx=680,ky=230;var kg=c.createRadialGradient(kx,ky,10,kx,ky,190);kg.addColorStop(0,'rgba(201,164,92,.35)');kg.addColorStop(1,'rgba(201,164,92,0)');c.fillStyle=kg;c.fillRect(480,0,400,H);
   c.fillStyle='#c9a45c';c.beginPath();c.arc(kx,ky,105,0,7);c.fill();c.fillStyle='#0b0b0f';c.beginPath();c.arc(kx,ky-20,32,0,7);c.fill();c.beginPath();c.moveTo(kx-20,ky);c.lineTo(kx+20,ky);c.lineTo(kx+34,ky+70);c.lineTo(kx-34,ky+70);c.closePath();c.fill();

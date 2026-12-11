@@ -19,7 +19,7 @@
 <style>
 :root{--bg:#0b0708;--ink:#efe6d6;--dim:#94887a;--gold:#d9b066;--crim:#d23a4f;--red:#c0392b;--line:#2e2628}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{position:fixed;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{position:fixed;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,Yu Gothic UI,Meiryo,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;background:none;border:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #game{position:absolute;inset:0;display:none}
@@ -27,7 +27,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 12px 0;display:flex;justify-content:space-between;align-items:flex-start;z-index:3;text-shadow:0 1px 6px #000;pointer-events:none}
 .hud b{display:block;font-size:15px;letter-spacing:.1em;font-weight:600;color:var(--gold)}
 .hud small{font-size:12px;color:var(--dim);letter-spacing:.06em}
-.hud .sc{font-family:Georgia,serif;font-size:20px;text-align:right;color:var(--ink)}
+.hud .sc{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;font-size:20px;text-align:right;color:var(--ink)}
 .pas{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11px;color:#f0b6c0}
 .pas i{display:block;width:min(36vw,170px);height:7px;border:1px solid rgba(255,140,160,.4);background:rgba(0,0,0,.4);position:relative;overflow:hidden}
 .pas i u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#7a1a2a,#ff5c7a);text-decoration:none;transition:width .2s}
@@ -53,13 +53,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (max-height:700px){.keyart{width:min(300px,60vw)}}
 .back{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 10px);font-size:12px;color:var(--dim);text-decoration:none;letter-spacing:.1em;z-index:11}
 .snd{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:11}
-.rate{display:inline-block;border:1px solid var(--red);color:#e46b5d;font-size:11px;padding:2px 6px;letter-spacing:.1em;font-family:Georgia,serif}
+.rate{display:inline-block;border:1px solid var(--red);color:#e46b5d;font-size:11px;padding:2px 6px;letter-spacing:.1em;font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif}
 .songs{display:grid;gap:8px;width:min(480px,100%)}
 .song{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border:1px solid #3a2a2c;background:rgba(0,0,0,.35);padding:7px;text-align:left}
 .song img{width:64px;height:84px;object-fit:cover;display:block;border:1px solid #4a3030}
 .song b{display:block;font-size:15px;letter-spacing:.06em}
 .song small{display:block;font-size:12px;color:var(--dim);line-height:1.6}
-.song .rk{font-family:Georgia,serif;font-size:26px;color:var(--gold);min-width:34px;text-align:center}
+.song .rk{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;font-size:26px;color:var(--gold);min-width:34px;text-align:center}
 .song.lock{opacity:.35}
 .song.lock img{filter:grayscale(1) brightness(.4)}
 .how{display:grid;gap:9px;width:min(520px,100%);text-align:left}
@@ -70,11 +70,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .how .st em{font-style:normal;color:var(--gold)}
 .cal{font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center;justify-content:center}
 .cal button{border:1px solid var(--line);width:34px;height:30px}
-.cal b{font-family:Georgia,serif;color:var(--ink);min-width:70px;display:inline-block}
-.rank{font-family:Georgia,serif;font-size:72px;color:var(--gold);line-height:1;text-shadow:0 0 30px rgba(217,176,102,.6)}
+.cal b{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;color:var(--ink);min-width:70px;display:inline-block}
+.rank{font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;font-size:72px;color:var(--gold);line-height:1;text-shadow:0 0 30px rgba(217,176,102,.6)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(420px,100%);font-size:12px;color:var(--dim)}
 .stats div{border:1px solid #3a2a2c;padding:6px 0;background:rgba(0,0,0,.3)}
-.stats b{display:block;font-family:Georgia,serif;font-size:18px;color:var(--ink)}
+.stats b{display:block;font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;font-size:18px;color:var(--ink)}
 .pt{width:min(200px,46vw);aspect-ratio:3/4;border:1px solid #4a2228;overflow:hidden;flex-shrink:0;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 .pt img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
@@ -82,6 +82,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){d.addEventListener(t,stop,o);});
 d.addEventListener('touchmove',function(e){if(e.touches.length>1||(e.scale!==undefined&&e.scale!==1))stop(e);},o);
 d.addEventListener('dblclick',stop,o);})();</script>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
 </head>
 <body>
 <div id="game">
@@ -121,7 +122,7 @@ d.addEventListener('dblclick',stop,o);})();</script>
     <div class="st"><svg viewBox="0 0 96 64"><rect width="96" height="64" fill="#1a0c0e"/><path d="M30 6L14 58M66 6l16 52" stroke="#5a3030" stroke-width="1"/><circle cx="28" cy="20" r="5" fill="#d23a4f"/><circle cx="68" cy="30" r="6" fill="#d9b066"/><ellipse cx="22" cy="54" rx="10" ry="4" fill="none" stroke="#fff"/><ellipse cx="74" cy="54" rx="10" ry="4" fill="none" stroke="#fff"/></svg><div><b>1. 落ちてくるバラに合わせてタップ</b><span>バラが足元の輪に重なった瞬間に、<em>画面の左半分／右半分</em>をタップ。PCは<em>F・J</em>キー（←→も可）。</span></div></div>
     <div class="st"><svg viewBox="0 0 96 64"><rect width="96" height="64" fill="#1a0c0e"/><rect x="22" y="8" width="10" height="40" fill="#d23a4f" opacity=".6"/><circle cx="27" cy="48" r="6" fill="#d23a4f"/><circle cx="64" cy="30" r="6" fill="#d9b066"/><circle cx="74" cy="30" r="6" fill="#d23a4f"/><path d="M64 30h10" stroke="#fff"/></svg><div><b>2. 帯は押したまま、つながったバラは同時に</b><span>赤い帯が付いたバラは<em>押しっぱなし</em>で帯の終わりまで。線でつながった2つは<em>左右同時</em>に。</span></div></div>
     <div class="st"><svg viewBox="0 0 96 64"><rect width="96" height="64" fill="#1a0c0e"/><rect x="8" y="26" width="80" height="10" fill="#2a0a10" stroke="#ff5c7a"/><rect x="8" y="26" width="52" height="10" fill="#ff5c7a"/><text x="10" y="54" font-size="10" fill="#ede6d6">情熱</text></svg><div><b>3. 情熱を切らさない</b><span>うまく踏むと<em>情熱</em>が上がり、相手との距離が縮まる。外し続けて0になると、相手はフロアを去ってしまう。</span></div></div>
-    <div class="st"><svg viewBox="0 0 96 64"><rect width="96" height="64" fill="#1a0c0e"/><text x="48" y="40" text-anchor="middle" font-size="26" fill="#d9b066" font-family="Georgia">S</text></svg><div><b>4. 評価C以上で、次の相手が現れる</b><span>ずれを感じたら、タイトルの<em>タイミング調整</em>で直せる（判定が遅いと感じたら＋）。</span></div></div>
+    <div class="st"><svg viewBox="0 0 96 64"><rect width="96" height="64" fill="#1a0c0e"/><text x="48" y="40" text-anchor="middle" font-size="26" fill="#d9b066" font-family="Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif">S</text></svg><div><b>4. 評価C以上で、次の相手が現れる</b><span>ずれを感じたら、タイトルの<em>タイミング調整</em>で直せる（判定が遅いと感じたら＋）。</span></div></div>
   </div>
   <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
 </div>
@@ -129,7 +130,7 @@ d.addEventListener('dblclick',stop,o);})();</script>
 <div class="screen" id="sOver">
   <div class="sub" id="oSub">RESULT</div>
   <h2 id="oTitle">—</h2>
-  <div class="row" style="gap:18px"><div class="pt"><img id="oImg" alt=""></div><div><div class="rank" id="oRank">S</div><div style="font-family:Georgia,serif;font-size:22px;margin-top:6px" id="oScore">0</div><small style="color:var(--dim)" id="oCombo"></small></div></div>
+  <div class="row" style="gap:18px"><div class="pt"><img id="oImg" alt=""></div><div><div class="rank" id="oRank">S</div><div style="font-family:Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif;font-size:22px;margin-top:6px" id="oScore">0</div><small style="color:var(--dim)" id="oCombo"></small></div></div>
   <div class="stats" id="oStats"></div>
   <p id="oText"></p>
   <div class="row"><button class="btn main" id="oNext">次の相手へ</button><button class="btn" id="oRetry">もう一曲</button><button class="btn ghost" id="oHome">タイトルへ</button></div>
@@ -369,7 +370,7 @@ function frame(){
     c.strokeStyle='rgba('+c2+','+(.5+pulse*.4)+')';c.lineWidth=1;c.beginPath();c.ellipse(X,g.y1,g.gap*.5+pulse*6,g.gap*.16+pulse*2,0,0,7);c.stroke();
     if(fl>0){c.fillStyle='rgba('+c2+','+fl*.5+')';c.beginPath();c.ellipse(X,g.y1,g.gap*.42,g.gap*.13,0,0,7);c.fill();}
     // 案内
-    if(G.tutor&&t<song.intro+song.bar*4){c.fillStyle='rgba(255,255,255,.85)';c.font='600 '+Math.round(Math.min(18,W*.045))+'px "Hiragino Mincho ProN",serif';c.textAlign='center';c.fillText(l?'右をタップ':'左をタップ',X,g.y1+g.gap*.42);c.font=Math.round(Math.min(13,W*.034))+'px sans-serif';c.fillStyle='rgba(255,255,255,.5)';c.fillText(l?'J / →':'F / ←',X,g.y1+g.gap*.42+18);}
+    if(G.tutor&&t<song.intro+song.bar*4){c.fillStyle='rgba(255,255,255,.85)';c.font='600 '+Math.round(Math.min(18,W*.045))+'px Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,Yu Gothic UI,Meiryo,sans-serif';c.textAlign='center';c.fillText(l?'右をタップ':'左をタップ',X,g.y1+g.gap*.42);c.font=Math.round(Math.min(13,W*.034))+'px sans-serif';c.fillStyle='rgba(255,255,255,.5)';c.fillText(l?'J / →':'F / ←',X,g.y1+g.gap*.42+18);}
   });
   // ノーツ（奥から）
   var vis=[];for(var i=0;i<G.notes.length;i++){var n=G.notes[i];if(n.t>t+LEAD+.1)break;if(n.done&&!(n.hold===1))continue;if(n.j&&!n.len)continue;if(n.j==='m')continue;if(n.t+n.len<t-.2)continue;vis.push(n);}
@@ -384,10 +385,10 @@ function frame(){
   }
   // 判定
   var nowp=performance.now();G.judge.forEach(function(j){var age=(nowp-j.t)/600;if(age>1)return;var X=g.cx+(j.lane?1:-1)*g.gap,lab={p:'完璧',g:'見事',o:'まずまず',m:'ずれた',b:'途切れた'}[j.k],col={p:'#ffe2a0',g:'#ffb8c4',o:'#d8d0c0',m:'#8a8a9a',b:'#8a8a9a'}[j.k];
-    c.globalAlpha=1-age;c.fillStyle=col;c.font='600 '+Math.round(Math.min(24,W*.06))+'px "Hiragino Mincho ProN",serif';c.textAlign='center';c.fillText(lab,X,g.y1-g.gap*.45-age*24);c.globalAlpha=1;});
-  if(G.combo>=5){c.fillStyle='rgba(255,230,190,.9)';c.font='600 '+Math.round(Math.min(30,W*.075))+'px Georgia,serif';c.textAlign='center';c.fillText(G.combo,W/2,g.y1-g.gap*.05);c.font='11px serif';c.fillStyle='rgba(255,230,190,.6)';c.fillText('COMBO',W/2,g.y1+14);}
+    c.globalAlpha=1-age;c.fillStyle=col;c.font='600 '+Math.round(Math.min(24,W*.06))+'px Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,Yu Gothic UI,Meiryo,sans-serif';c.textAlign='center';c.fillText(lab,X,g.y1-g.gap*.45-age*24);c.globalAlpha=1;});
+  if(G.combo>=5){c.fillStyle='rgba(255,230,190,.9)';c.font='600 '+Math.round(Math.min(30,W*.075))+'px Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif';c.textAlign='center';c.fillText(G.combo,W/2,g.y1-g.gap*.05);c.font='11px Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,Yu Gothic UI,Meiryo,sans-serif';c.fillStyle='rgba(255,230,190,.6)';c.fillText('COMBO',W/2,g.y1+14);}
   // カウント
-  if(t<song.intro&&t>-0.5){var bt=Math.floor(t/song.beat)%4,show2=t>=song.intro-song.bar;c.fillStyle='rgba(255,230,190,'+(.9*Math.pow(1-beatPh,.5))+')';c.font='600 '+Math.round(Math.min(64,W*.16))+'px Georgia,serif';c.textAlign='center';if(t>=0)c.fillText(show2?['1','2','3','4'][bt]:'♩',W/2,H*.62);
+  if(t<song.intro&&t>-0.5){var bt=Math.floor(t/song.beat)%4,show2=t>=song.intro-song.bar;c.fillStyle='rgba(255,230,190,'+(.9*Math.pow(1-beatPh,.5))+')';c.font='600 '+Math.round(Math.min(64,W*.16))+'px Oswald,Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif';c.textAlign='center';if(t>=0)c.fillText(show2?['1','2','3','4'][bt]:'♩',W/2,H*.62);
     c.font=Math.round(Math.min(16,W*.04))+'px serif';c.fillStyle='rgba(255,255,255,.7)';c.fillText(show2?'次の小節から始まる':'音を聴いて、拍を感じて',W/2,H*.62+30);}
   // ほこり
   c.fillStyle='rgba(255,220,180,.35)';dust.forEach(function(d){d.y-=d.v/60;if(d.y<0)d.y=1;c.fillRect(d.x*W+Math.sin(t+d.y*9)*8,d.y*H*.8,d.s,d.s);});

@@ -1,0 +1,41 @@
+/* NOIR ARCADE ゲーム画面の共通仕上げ（読みやすいゴシック体＋動き）。各ゲームの <style> の後に読み込む */
+@font-face{font-family:"Oswald";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/oswald-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2191,U+2193,U+2212}
+:root{
+  --ink:#f4efe6;--dim:#b3ada0;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --serif:var(--sans);
+  --disp:Oswald,var(--sans);
+  --pink:#ff4f7b;--cyan:#46d9ff;--gold2:#ff9d4d;
+}
+html,body{font-family:var(--sans);letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+
+/* ボタン：丸く、押すと沈む。メインは光るグラデーション */
+.btn{border-radius:999px!important;font-family:var(--sans)!important;font-weight:700;letter-spacing:.08em!important;transition:transform .12s,background .2s,box-shadow .2s,border-color .2s}
+.btn:not(:disabled):active{transform:scale(.95)}
+.btn.main{position:relative;overflow:hidden;border-color:transparent!important;color:#15110a!important;font-weight:800;background:linear-gradient(100deg,var(--acc,var(--gold)),var(--gold2))!important;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 22px rgba(255,157,77,.35);animation:gsPulse 2.4s ease-out infinite}
+.btn.main::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:gsSweep 3.4s ease-in-out infinite;pointer-events:none}
+.btn.main:disabled{animation:none}
+.btn.main:disabled::after{display:none}
+.btn.red{box-shadow:0 0 18px rgba(255,90,74,.35)}
+.btn.ghost{border-width:1.5px;color:var(--ink)!important;background:rgba(255,255,255,.04)}
+.btn.ghost:hover{border-color:var(--acc,var(--gold))!important}
+@keyframes gsPulse{0%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 0 rgba(240,194,94,.55)}70%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 14px rgba(240,194,94,0)}100%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 0 rgba(240,194,94,0)}}
+@keyframes gsSweep{0%,55%{left:-60%}100%{left:130%}}
+
+/* タイトル・見出し：太く、光をまとって弾むように出る */
+.screen h1{font-family:var(--sans)!important;font-weight:900!important;letter-spacing:.06em!important;text-shadow:none!important;background:linear-gradient(100deg,var(--acc,var(--gold)) 0%,var(--acc,var(--gold)) 38%,#fff 50%,var(--acc,var(--gold)) 62%,var(--acc,var(--gold)) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(255,79,123,.35)) drop-shadow(0 3px 10px rgba(0,0,0,.6));animation:gsPop .7s cubic-bezier(.2,1.4,.4,1) backwards,gsShine 4.5s ease-in-out 1s infinite}
+@keyframes gsShine{0%{background-position:120% 0}60%,100%{background-position:-30% 0}}
+.screen h2{font-family:var(--sans)!important;font-weight:800!important;letter-spacing:.06em!important}
+.screen p{line-height:1.85}
+.screen.on>*{animation:gsRise .5s cubic-bezier(.2,.8,.2,1) backwards}
+.screen.on>:nth-child(2){animation-delay:.06s}.screen.on>:nth-child(3){animation-delay:.12s}.screen.on>:nth-child(4){animation-delay:.18s}.screen.on>:nth-child(5){animation-delay:.24s}.screen.on>:nth-child(n+6){animation-delay:.3s}
+.screen.on>h1{animation:gsPop .7s cubic-bezier(.2,1.4,.4,1) backwards,gsShine 4.5s ease-in-out 1s infinite}
+@keyframes gsRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes gsPop{0%{opacity:0;transform:scale(.86) translateY(10px)}100%{opacity:1;transform:none}}
+
+/* 年齢表示などのバッジ */
+.rate{border-radius:999px!important;font-family:var(--disp)!important;font-weight:600;letter-spacing:.06em!important;padding:1px 9px!important}
+
+@media (prefers-reduced-motion:reduce){
+  .btn.main,.btn.main::after,.screen h1,.screen.on>*{animation:none!important}
+}
