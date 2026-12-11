@@ -64,11 +64,15 @@ jobs:
         run: gh pr merge "$PR" --repo "$REPO" --squash --delete-branch
       - name: サーバーへの反映を待つ（Cron 10分ごと）
         run: |
-          gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename' \
+          # 新しく追加されたページを先に（反映待ちはその1ページ目で判定する）
+          gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[]|select(.status=="added")|.filename' > added.txt
+          gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[]|select(.status!="added")|.filename' > changed.txt
+          cat added.txt changed.txt \
             | grep -E '^public_html/column/[^/]+/(game/)?index\.html$' \
-            | sed -E 's#^public_html#https://noirarcade.com#; s#index\.html$##' > urls.txt
+            | sed -E 's#^public_html#https://noirarcade.com#; s#index\.html$##' > urls.txt || true
           echo "https://noirarcade.com/column/" >> urls.txt
           echo "https://noirarcade.com/" >> urls.txt
+          echo "https://noirarcade.com/sitemap.xml" >> urls.txt
           cat urls.txt
           first=$(head -1 urls.txt)
           for i in $(seq 1 25); do
@@ -80,7 +84,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, urllib.request
-          urls=[u.strip() for u in open('urls.txt') if u.strip()]
+          urls=[u.strip() for u in open('urls.txt') if u.strip() and not u.strip().endswith('.xml')]
           body=json.dumps({"host":"noirarcade.com","key":"537d9fea886da2d21434156fe993a23a","keyLocation":"https://noirarcade.com/537d9fea886da2d21434156fe993a23a.txt","urlList":urls}).encode()
           req=urllib.request.Request("https://api.indexnow.org/indexnow",data=body,headers={"Content-Type":"application/json; charset=utf-8"})
           try:
