@@ -24,6 +24,8 @@
 | `public_html/column/` | 読みもの（検索対象）。大人路線（出会い・夜、18+注意書き）と一般路線（ミステリー・雑学）を毎日交互に1本ずつ追加 |
 | `public_html/column/*/game/` | 記事ごとの連動ゲーム（18+）：how-adults-meet＝コンシェルジュ・ノワール、matching-app-safety＝レッドフラッグ、first-message＝ファースト・メッセージ、bar-date＝ワン・モア・グラス |
 | `public_html/assets/cg/` | 連動ゲームの共通部品（kit.js：人物イラスト・音・画面、kit.css） |
+| `public_html/assets/site.css` | サイト共通の見た目（本文はゴシック体、英字見出しは Oswald）。変えたら全ページの `site.css?v=` の番号を上げる |
+| `public_html/assets/fonts/` | 英字見出し用フォント Oswald（自前配信、OFLライセンス） |
 | `public_html/assets/og/` | SNSや検索で使う共有画像（1200x630）。ゲームを足したら1枚作る |
 | `daily/` | 毎日の自動制作：手順書 `PLAYBOOK.md`、ネタ帳 `topics.md`、記事の台帳 `articles.json`（一覧・サイトマップはここから作る） |
 | `tools/` | `build-lists.mjs`（一覧・トップ新着・関連記事・sitemap を台帳から作り直す）、`og.mjs`（共有画像）、`check-site.mjs`（公開前の品質チェック） |

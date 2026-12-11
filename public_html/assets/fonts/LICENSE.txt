@@ -1,0 +1,3 @@
+Oswald (latin subset, variable 400-700) by The Oswald Project Authors
+https://github.com/googlefonts/OswaldFont
+Licensed under the SIL Open Font License 1.1: https://openfontlicense.org
