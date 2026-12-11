@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>推理ボード｜演繹・帰納・アブダクションを使い分ける無料推理ゲーム | NOIR ARCADE</title>
+<meta name="description" content="手がかりカードを読み、正しい結論を選んで、その推理が演繹・帰納・アブダクションのどれかを見きわめる無料ブラウザ推理ゲーム。4つの事件を3段階の推理で解く。記事「演繹法と帰納法の違いとは？」の実践編。">
+<link rel="canonical" href="https://noirarcade.com/column/deduction-induction/game/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="推理ボード｜演繹・帰納・アブダクションを使い分ける無料推理ゲーム">
+<meta property="og:description" content="手がかりカードから結論を選び、推理の型を見きわめる。演繹・帰納・アブダクションの推理ブラウザゲーム。">
+<meta property="og:url" content="https://noirarcade.com/column/deduction-induction/game/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/game-reasonboard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/column/deduction-induction/game/#game","name":"推理ボード","url":"https://noirarcade.com/column/deduction-induction/game/","description":"手がかりカードを読んで正しい結論を選び、その推理が演繹・帰納・アブダクションのどれかを見きわめる無料ブラウザ推理ゲーム。","image":"https://noirarcade.com/assets/og/game-reasonboard.jpg","inLanguage":"ja","genre":["推理","パズル"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 12+","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"読みもの","item":"https://noirarcade.com/column/"},{"@type":"ListItem","position":3,"name":"演繹法と帰納法の違い","item":"https://noirarcade.com/column/deduction-induction/"},{"@type":"ListItem","position":4,"name":"推理ボード","item":"https://noirarcade.com/column/deduction-induction/game/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<style>
+:root{--acc:#7fb4d9;--kd:#e0b85c;--ki:#6fcf97;--ka:#e07a9a}
+.btn{background:rgba(127,180,217,.08)}
+.rate{border-color:var(--acc);color:var(--acc)}
+#game{position:absolute;inset:0;display:none;flex-direction:column;z-index:10;max-width:640px;margin:0 auto;padding-bottom:env(safe-area-inset-bottom)}
+#game.on{display:flex}
+.hud{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 4px;font-size:12px;color:var(--dim)}
+.hud .cs{font-family:var(--disp,Oswald),Hiragino Sans,Noto Sans JP,sans-serif;letter-spacing:.14em;color:var(--ink)}
+.hud .sp{flex:1}
+.hud .pt{font-family:var(--disp,Oswald),Hiragino Sans,Noto Sans JP,sans-serif;font-size:18px;color:var(--ink)}
+.hud button{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;color:var(--dim)}
+.steps{display:flex;gap:5px;justify-content:center;padding:2px 0 4px}
+.steps i{width:26px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
+.steps i.on{background:var(--acc)}.steps i.ok{background:var(--ok)}.steps i.ng{background:var(--red)}
+.chead{padding:2px 14px 6px;text-align:left}
+.chead h2{font-family:var(--sans);font-size:17px;color:var(--acc);letter-spacing:.04em;font-weight:700}
+.chead p{font-size:12.5px;line-height:1.6;color:var(--ink);margin-top:2px}
+.board{position:relative;margin:0 10px;flex:1;min-height:0;overflow-y:auto;border-radius:14px;padding:12px 10px 10px;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.06),transparent 60%),repeating-radial-gradient(circle at 20% 30%,rgba(0,0,0,.08) 0 2px,transparent 2px 6px),linear-gradient(160deg,#5a4330,#3f2e21);box-shadow:inset 0 0 0 3px #2a1e15,inset 0 0 30px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.5);-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.board{display:flex;flex-direction:column}
+.cards{margin:auto 0;display:flex;flex-wrap:wrap;gap:10px 8px;justify-content:center}
+.card{position:relative;width:calc(50% - 6px);min-height:64px;background:linear-gradient(180deg,#f3ecda,#e4dac2);color:#2a241a;border-radius:4px;padding:14px 9px 8px;font-size:12.5px;line-height:1.55;text-align:left;box-shadow:0 4px 10px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));animation:pin .45s cubic-bezier(.2,1.4,.4,1) both}
+.card.wide{width:100%}
+.card:before{content:"";position:absolute;top:4px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8f8f,#b8312f);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.card em{font-style:normal;margin-right:3px}
+@keyframes pin{from{opacity:0;transform:translateY(-24px) rotate(var(--r,0deg)) scale(1.1)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+.timer{height:4px;margin:8px 12px 0;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.timer b{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),#c9e3f3);transform-origin:left}
+.ask{padding:8px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;flex-direction:column;gap:7px}
+.ask .q{font-size:13px;color:var(--acc);font-weight:700;text-align:left;padding:0 2px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts button{border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;background:rgba(255,255,255,.04);font-size:13.5px;line-height:1.5;color:var(--ink);transition:transform .1s,border-color .2s}
+.opts button:active{transform:scale(.97)}
+.opts button.sel{border-color:var(--acc);background:rgba(127,180,217,.14)}
+.opts button.ok{border-color:var(--ok);background:rgba(111,207,151,.14)}
+.opts button.ng{border-color:var(--red);background:rgba(224,96,79,.12)}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.stamps button{border:2px solid var(--c);border-radius:14px;padding:9px 4px 8px;background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3}
+.stamps button:active{transform:scale(.95)}
+.stamps b{font-size:clamp(12px,3.4vw,15px);color:var(--c);white-space:nowrap}
+.stamps small{font-size:10px;color:var(--dim)}
+.stamps i{font-style:normal;font-size:20px;color:var(--c)}
+.chosen{font-size:12.5px;color:var(--dim);text-align:left;padding:0 2px;line-height:1.5}
+.chosen b{color:var(--ink);font-weight:500}
+#fb{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 18px) 14px calc(env(safe-area-inset-bottom) + 18px);background:rgba(6,9,14,.96);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;text-align:center}
+#fb.on{display:flex;animation:fin .25s}
+#fb:before,#fb:after{content:"";margin:auto}
+.verdict{width:min(520px,100%);text-align:left;display:flex;flex-direction:column;gap:8px}
+.stamp{align-self:center;font-family:var(--sans);font-weight:900;font-size:28px;letter-spacing:.2em;padding:4px 18px;border:3px solid;border-radius:8px;transform:rotate(-6deg);animation:stp .4s cubic-bezier(.2,1.6,.4,1)}
+.stamp.ok{color:var(--ok);border-color:var(--ok)}.stamp.ng{color:var(--red);border-color:var(--red)}.stamp.mid{color:var(--kd);border-color:var(--kd)}
+@keyframes stp{from{transform:rotate(-6deg) scale(2.2);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+.vrow{font-size:13px;line-height:1.7;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.vrow b.o{color:var(--ok)}.vrow b.x{color:var(--red)}
+.why{font-size:13.5px;line-height:1.85;color:var(--ink);background:rgba(127,180,217,.07);border-left:3px solid var(--acc);padding:8px 12px;border-radius:4px}
+.form{font-size:12px;color:var(--dim);text-align:center}
+.gain{align-self:center;font-family:var(--disp,Oswald),Hiragino Sans,Noto Sans JP,sans-serif;font-size:22px;color:var(--acc)}
+.solved{align-self:center;font-size:13px;color:var(--ok);border:1px dashed var(--ok);border-radius:8px;padding:6px 12px;line-height:1.6}
+.typebars{width:min(460px,100%);display:flex;flex-direction:column;gap:6px;text-align:left}
+.typebars div{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink)}
+.typebars span{width:128px;flex-shrink:0;white-space:nowrap}
+.typebars em{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;font-style:normal}
+.typebars em i{display:block;height:100%;background:var(--c)}
+.typebars small{width:34px;text-align:right;color:var(--dim)}
+@media (max-height:700px){.chead p{font-size:11.5px;line-height:1.45}.card{font-size:11.5px;padding:12px 8px 6px;min-height:54px}.opts button{padding:8px 10px;font-size:12.5px}.stamps button{padding:6px 3px}}
+</style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
+</head>
+<body>
+<canvas class="bgc" id="bg"></canvas>
+
+<div id="game">
+  <div class="hud"><span class="cs" id="hCase">CASE 1/4</span><span class="sp"></span><span class="pt" id="hPt">0</span><button id="hQuit">中断</button></div>
+  <div class="steps" id="steps"></div>
+  <div class="chead"><h2 id="cTitle"></h2><p id="cIntro"></p></div>
+  <div class="board" id="board"><div class="cards" id="cards"></div></div>
+  <div class="timer"><b id="tbar"></b></div>
+  <div class="ask" id="ask"></div>
+</div>
+
+<div id="fb"></div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="screen on" id="sTitle">
+  <a class="back" href="/column/deduction-induction/">‹ 記事に戻る</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">THE REASONING BOARD</div>
+  <h1>推理ボード</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495"></canvas></div>
+  <p class="tagline" style="color:var(--ink)">ルールから導くか、例から見つけるか、驚きから仮説を立てるか。<br>手がかりカードを読んで、3つの推理を使い分けろ。</p>
+  <div class="row"><button class="btn main" id="bStart">捜査をはじめる</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <p id="tStat" style="font-size:12px"></p>
+  <div class="note18"><span class="rate">12+</span><span>推理小説風の謎解きゲームです。事件は盗難やいたずらなどで、こわい表現はありません。登場する場所・人物はすべて架空です。</span></div>
+  <p class="fromart">このゲームは記事<a href="/column/deduction-induction/">「演繹法と帰納法の違いとは？アブダクションまで推理の3つの型を解説」</a>の実践編です。</p>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>推理ボードの遊び方</h2>
+    <ol><li>事件のあらましと、ボードに貼られた手がかりカードを読みます。</li><li>カードから言える、いちばん正しい結論を3つの中から選びます（正解で+60点）。言いすぎの結論や、カードと矛盾する結論はまちがいです。</li><li>いま自分がした推理が「演繹」「帰納」「アブダクション」のどれかを、スタンプで答えます（正解で+40点）。</li><li>両方正解なら、残り時間に応じて最大+20点のボーナス。1つの事件は3段階、全部で4つの事件を解きます。</li></ol>
+    <p>事件ファイルは6件。毎回ランダムに4件が出題され、推理の順番も事件ごとにちがいます。</p>
+    <p>ジャンル：推理・論理パズル ／ プレイ時間：約4分 ／ 対象年齢：12+ ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/column/">ほかの読みものを見る</a> ・ <a href="/">NOIR ARCADEのゲーム一覧</a></p>
+  </details>
+</div>
+
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+   <div class="st"><i>📌</i><div><b>1. カードを読む</b><span>ボードに貼られた<em>手がかりカード</em>を読む。</span></div></div>
+   <div class="st"><i>🧠</i><div><b>2. 結論を選ぶ</b><span>カードから言える<em>いちばん正しい結論</em>を選ぶ。言いすぎや矛盾はアウト。</span></div></div>
+   <div class="st"><i>🔖</i><div><b>3. 推理の型を当てる</b><span>いまの推理は<em>演繹・帰納・アブダクション</em>のどれ？スタンプで答える。</span></div></div>
+   <div class="st"><i>⭐</i><div><b>4. 4つの事件で採点</b><span>1事件3段階。両方正解なら<em>早いほどボーナス</em>。</span></div></div>
+  </div>
+  <div class="vrow" style="text-align:left;width:min(480px,100%)"><b style="color:var(--kd)">▲ 演繹</b>　ルール＋ケース → 必ず言える答え<br><b style="color:var(--ki)">■ 帰納</b>　いくつもの例 → だいたい言えるルール<br><b style="color:var(--ka)">● アブダクション</b>　驚きの事実 → いちばんうまく説明する仮説</div>
+  <div class="row"><button class="btn main" id="bHowOk">わかった</button></div>
+</div>
+
+<div class="screen" id="sRes">
+  <div class="sub">CASE CLOSED</div>
+  <div class="rank" id="rRank">A</div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rScore">0</div>
+  <p id="rLine" style="margin-top:-6px"></p>
+  <div class="typebars" id="rBars"></div>
+  <ul class="learn" id="rList"></ul>
+  <a class="artlink" href="/column/deduction-induction/"><small>READ</small>演繹・帰納・アブダクションのちがいと、使い分けのコツを記事で読む ›</a>
+  <a class="artlink" href="/column/"><small>MORE</small>ほかの読みものを見る ›</a>
+  <div class="row"><button class="btn" id="bAgain">もう一度</button><button class="btn" id="bShare">結果をシェア</button><button class="btn ghost" id="bHome">タイトルへ</button></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+
+<script src="/assets/cg/kit.js"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,esc=K.esc,S=K.snd,FAST=/fast/.test(location.search);
+var save=K.store('noir_reasonboard_v1',{best:0,plays:0,snd:1,how:0,solved:0});
+K.sndButton($('bSnd'),save);
+var LIMIT=FAST?6:30;
+
+var TY={
+ ded:{i:'▲',n:'演繹',f:'ルール＋ケース → 必ず言える答え',c:'var(--kd)'},
+ ind:{i:'■',n:'帰納',f:'いくつもの例 → だいたい言えるルール',c:'var(--ki)'},
+ abd:{i:'●',n:'アブダクション',f:'驚きの事実 → いちばんうまい説明',c:'var(--ka)'}
+};
+var TORD=['ded','ind','abd'];
+/* 各ステップ: k=推理の型, c=カード, o=選択肢(最初が正解), w=解説 */
+var CASES=[
+ {t:'雨の夜の画廊',in:'雨の夜、小さな画廊から版画が1枚消えた。閉店まぎわに来た常連客の話を、順にたどっていく。',fin:'常連客はホテルの送迎車でいつもの時刻に来ていた。版画の行方は、送迎車の記録から追えそうだ。',
+  st:[
+  {k:'abd',c:[['🌧️','雨は夜9時から朝まで、ずっと降り続いた。'],['🧥','10時に来た客のコートは、ほとんど濡れていなかった。'],['🗣️','客は「いま着いたところだ」と言った。']],
+   o:['客は、店の前まで車で送ってもらったのだろう','客は、夕方から店の中にずっといたのだろう','客が来たころには、雨はもうやんでいたのだろう'],
+   w:'乾いたコートという「驚きの事実」を、すべてのカードと矛盾なく説明できるのは「車で送ってもらった」。夕方からいたなら「いま着いた」と矛盾し、雨がやんでいたなら1枚目と矛盾する。'},
+  {k:'ded',c:[['🚗','この通りで夜10時に店の前へ車を停められるのは、ホテルの送迎車だけ。'],['🛎️','ドアマン「その客は、店の前で車から降りた」。']],
+   o:['客は、ホテルの送迎車で来た','客は、そのホテルに泊まっている','客が、版画を盗んだ'],
+   w:'2つのカードが正しければ「送迎車で来た」は必ず言える。泊まっているかどうかや、盗んだかどうかは、カードからは決まらない。'},
+  {k:'ind',c:[['📒','送迎記録：月曜、客はホテルから画廊へ。'],['📒','火曜も同じ。'],['📒','水曜も同じ。'],['⏰','どの日も、着いたのは閉店の30分前。']],
+   o:['客は、閉店30分前に来ることが多い。今夜もそうだった可能性が高い','客は、これからも毎日かならず閉店30分前に来る','客は、送迎車の運転手だ'],
+   w:'3日分の例から「〜ことが多い」と言うのが帰納。「これからも必ず」は言いすぎで、1日でも例外があれば崩れる。'}]},
+ {t:'時計塔の40分',in:'町の時計塔の時計が、40分遅れて止まった。管理人は「ただの故障だ」と言うが……。',fin:'機械室に入ったのは修理工だった。止まった時刻の40分で、誰かのアリバイが作られていたのかもしれない。',
+  st:[
+  {k:'ind',c:[['🕰️','先週の月曜、時計は夕方に5分遅れた。'],['🕰️','火曜も5分。'],['🕰️','水曜も5分。'],['☀️','どの日も、遅れたのは強い西日が当たったあと。']],
+   o:['西日で温まると、時計は5分ほど遅れやすいらしい','時計は毎日、かならずちょうど5分遅れる','時計の針は、誰かが毎日こっそり動かしている'],
+   w:'いくつもの観察から共通のルールを見つける帰納。ただし「毎日かならず」は言いすぎ。くもりの日はどうか、まだ確かめていない。'},
+  {k:'abd',c:[['☁️','今日は一日くもりで、西日はなかった。'],['⏱️','それなのに時計は40分も遅れて止まった。'],['🛢️','機械室の床に、まだ新しい油のしみ。']],
+   o:['今日、誰かが機械室に入って時計に手を加えたのだろう','いつものように、西日のせいで遅れたのだろう','この時計は、もともと40分遅れる癖があるのだろう'],
+   w:'いつものルールでは説明できない「驚きの事実」から、新しい油のしみまで説明できる仮説を立てるのがアブダクション。西日説はくもりと、癖の説は先週の記録と矛盾する。'},
+  {k:'ded',c:[['🗝️','機械室の鍵を持つのは、管理人と修理工の2人だけ。'],['🧳','管理人は今日一日、旅行で町にいなかった。'],['🚪','機械室は、鍵を使って開けられていた。']],
+   o:['カードが正しければ、鍵を使ったのは修理工だ','修理工は、時計を壊したかったのだ','管理人が、こっそり合鍵を作っていたのだ'],
+   w:'「2人だけ」「1人は不在」「鍵で開いた」の3つから、必ず導けるのは「修理工の鍵」。動機や合鍵の話は、カードに書かれていない。前提が崩れれば結論も崩れるのが演繹。'}]},
+ {t:'ジャズクラブのサックス',in:'閉店後のジャズクラブ。楽屋に置いてあった看板奏者のサックスが、ケースごと消えた。',fin:'サックスを運び出したのは見習い職人だった。工房に修理を頼まれたと思いこんでいたらしい。',
+  st:[
+  {k:'abd',c:[['🎷','閉店後、楽屋からサックスがケースごと消えた。'],['🪵','楽屋の床に、細かい木くずが点々と落ちていた。'],['🔨','同じ木くずは、裏の楽器工房の床にもある。']],
+   o:['工房に出入りする誰かが、楽屋に来たのだろう','客席にいた客の誰かが、楽屋に忍びこんだのだろう','サックスは、誰かが練習のために持ち帰っただけだろう'],
+   w:'見なれない木くずという手がかりを、いちばんうまく説明する仮説を選ぶのがアブダクション。客や練習の説では、木くずが説明できない。'},
+  {k:'ind',c:[['👞','職人Aの靴底を調べた：木くずあり。'],['👞','職人B：木くずあり。'],['👞','職人C：木くずあり。'],['❔','見習いD：まだ調べていない。']],
+   o:['工房の人の靴には、木くずがつきやすい。ただしDも同じとは言い切れない','Dの靴にも、かならず木くずがついている','靴に木くずがある人が、犯人だ'],
+   w:'3人の例から「つきやすい」と言うのが帰納。まだ調べていないDについて「かならず」とは言えない。帰納の結論は、いつも「いまのところ」。'},
+  {k:'ded',c:[['🚪','ケースを持って外に出るには、裏口を通るしかない。'],['📹','裏口のカメラは一晩中動いていて、通ったのは見習いDだけ。'],['🎷','サックスは、ケースごと外に運び出された。']],
+   o:['カードが正しければ、運び出したのは見習いDだ','見習いDは、サックスが吹ける','職人A〜Cも、共犯にちがいない'],
+   w:'「出口は裏口だけ」「通ったのはDだけ」「外に運び出された」がそろえば、結論は1つに決まる。これが演繹の強さ。'}]},
+ {t:'古書店のすり替え',in:'古書店の棚から、高価な初版本が消えた。かわりに、そっくりな背表紙の安い本が差してあった。',fin:'下見の客は、ほかの古書店でも同じ手口を使っていた。次の店で待ちぶせができそうだ。',
+  st:[
+  {k:'ded',c:[['📕','店の決まり：売約済みの本には、かならず赤い札をはさむ。'],['📗','棚に残っていた本には、赤い札がない。']],
+   o:['決まりが守られているなら、この本は売約済みではない','この本は、誰も欲しがらない本だ','この本は、盗まれた本の代わりに置かれた'],
+   w:'「売約済みなら赤い札」というルールと「札がない」から、「売約済みではない」が必ず言える。うらから攻める演繹。ほかの2つはカードからは決まらない。'},
+  {k:'abd',c:[['📚','初版本が消え、同じ背表紙の安い本が入っていた。'],['📏','すり替えの本は、初版本とぴったり同じ厚さ。'],['🧾','先週「初版本の厚さを測らせて」と頼んだ客がいた。']],
+   o:['その客が、前もって厚さを測り、すり替え用の本を用意したのだろう','店主が、本を並べまちがえただけだろう','初版本は、もともと店になかったのだろう'],
+   w:'「ぴったり同じ厚さ」という驚きの一致を、いちばんうまく説明するのは「前もって測った」という仮説。並べまちがいでは、厚さの一致が説明できない。'},
+  {k:'ind',c:[['🏪','近くの3軒の古書店でも、この半年に同じ手口のすり替え。'],['📏','どの店でも、事前に「厚さを測りたい」という客が来ていた。'],['☔','どの客も、来たのは雨の日だった。']],
+   o:['「厚さを測りたい」という客は、すり替えの下見をしている可能性が高い','雨の日に来る客は、みんな怪しい','4軒目の店でも、かならず同じことが起きる'],
+   w:'いくつもの例から傾向を見つける帰納。ただし、たまたま重なった「雨」のような共通点に飛びつくのは危険。「かならず起きる」も言いすぎ。'}]},
+ {t:'ホテルの夜のドア',in:'ホテルの空き部屋のドアが、夜中に開いた。フロントには、なくなったルームキーの記録がある。',fin:'清掃用のマスターキーが、夕方から行方不明になっていた。鍵の保管場所が見直されることになった。',
+  st:[
+  {k:'ind',c:[['🗂️','この1か月で、なくなったルームキーは12本。'],['🛋️','そのうち11本は、ホテルのバーのソファの下から見つかった。']],
+   o:['なくなった鍵は、まずバーのソファの下を探すのがよさそうだ','なくなった鍵は、100%バーのソファの下にある','バーテンダーが、鍵を隠している'],
+   w:'12本中11本という例から「たいていはそこ」と見当をつけるのが帰納。1本は別の場所だったように、100%とは言えない。'},
+  {k:'ded',c:[['💳','ルームキーは、チェックアウトから1時間で使えなくなる。'],['🕒','見つかった鍵の客は、3時間前にチェックアウトした。']],
+   o:['その鍵では、もう部屋は開かない','その客は、まだ部屋にいる','その鍵は、こわれている'],
+   w:'ルールにケースを当てはめれば「もう開かない」は必ず言える。演繹は、新しい事実を作るのではなく、前提の中身をはっきりさせる推理。'},
+  {k:'abd',c:[['🚪','それなのに、その部屋のドアが夜中に開いた記録がある。'],['🔢','開けたのは、清掃用マスターキーの番号。'],['🧹','清掃の仕事は、夕方に終わっている。']],
+   o:['誰かがマスターキーを持ち出して使ったのだろう','古いルームキーが、まだ使えたのだろう','部屋の客が、忘れ物を取りに戻ったのだろう'],
+   w:'夜中にドアが開いたという驚きの事実を、すべてのカードと矛盾なく説明できる仮説はこれ。古い鍵説は記録と、客が戻った説は「鍵は使えない」と矛盾する。'}]},
+ {t:'港の倉庫の灯り',in:'港のはずれの無人の倉庫。夜になると、窓が一瞬だけ光るといううわさがある。',fin:'倉庫の灯りは、許可なく荷を降ろすための合図だった。港の見回りが強化された。',
+  st:[
+  {k:'abd',c:[['💡','無人のはずの倉庫の窓が、夜中に一瞬だけ光る。'],['🚢','光るのは、決まって沖の船が港に入る時刻。'],['🧭','その窓は、海と反対の陸側を向いている。']],
+   o:['倉庫の中から、誰かが陸の仲間に合図を送っているのだろう','船の灯りが、窓に映っているだけだろう','月の光が、ガラスに反射しているのだろう'],
+   w:'「船の時刻に光る」という驚きを説明する仮説を比べる。窓が陸側なので船の灯りは映らず、月の光では船の時刻と重なる理由にならない。'},
+  {k:'ind',c:[['1️⃣','1日目の夜：光は3回。'],['2️⃣','2日目の夜：3回。'],['3️⃣','3日目の夜：3回。'],['⏲️','どの夜も、光と光の間はちょうど10秒。']],
+   o:['光は「10秒おきに3回」という、決まった合図らしい','4日目の夜は、かならず4回光る','光の回数は、毎晩ばらばらだ'],
+   w:'くり返しの観察から「決まった合図らしい」というルールを見つけるのが帰納。3日分のデータと合わない結論は選べない。'},
+  {k:'ded',c:[['📜','港の規則：夜の入港は、前もって届け出た船だけ。'],['📋','今夜の届け出は、貨物船「しろかもめ号」1隻だけ。'],['⚓','今夜、合図のすぐあとで入港した船がある。']],
+   o:['規則が守られているなら、その船は「しろかもめ号」だ','「しろかもめ号」は、密輸をしている','合図を送ったのは、船長本人だ'],
+   w:'規則と届け出の記録から、入港した船は1隻に決まる。ただし「規則が守られているなら」という前提つき。演繹は前提が正しいときだけ確実。'}]}
+];
+
+var G=null,tick=null;
+function show(id){K.show(['sTitle','sHow','sRes'],id);$('game').classList.toggle('on',!id);}
+function titleStat(){$('tStat').textContent=save.plays?('ベストスコア '+save.best+'　／　解決した事件 のべ'+save.solved+'件'):'';}
+titleStat();
+$('bStart').onclick=function(){S.init();S.click();if(!save.how){show('sHow');return;}start();};
+$('bHow').onclick=function(){S.click();show('sHow');};
+$('bHowOk').onclick=function(){S.click();save.how=1;save.save();start();};
+$('bAgain').onclick=function(){S.click();start();};
+$('bHome').onclick=function(){S.click();titleStat();show('sTitle');};
+$('hQuit').onclick=function(){S.click();K.modal('中断しますか？','<p>今回の捜査は記録されません。</p>',[{t:'タイトルへ',cls:'main',fn:function(){stopT();$('fb').classList.remove('on');titleStat();show('sTitle');}},{t:'続ける',cls:'ghost'}]);};
+$('bShare').onclick=function(){K.share('推理ゲーム「推理ボード」でランク'+G.rank+'（'+G.score+'点）。演繹・帰納・アブダクション、あなたは使い分けられる？ #NOIRARCADE','https://noirarcade.com/column/deduction-induction/game/');};
+
+function start(){
+  G={list:K.shuf(CASES).slice(0,4),ci:0,si:0,score:0,solved:0,log:[],hit:{ded:[0,0],ind:[0,0],abd:[0,0]},ans:0};
+  show(null);K.ev('game_start',{game:'reasonboard'});openCase();
+}
+function openCase(){
+  var c=G.list[G.ci];G.c=c;G.si=0;G.caseOk=0;
+  $('cTitle').textContent='FILE '+(G.ci+1)+'　'+c.t;$('cIntro').textContent=c.in;
+  openStep();
+}
+function renderSteps(){var h='';for(var i=0;i<3;i++){var r=G.stepRes&&G.stepRes[i];h+='<i class="'+(r===1?'ok':r===0?'ng':i===G.si?'on':'')+'"></i>';}$('steps').innerHTML=h;}
+function openStep(){
+  if(G.si===0)G.stepRes=[];
+  var s=G.c.st[G.si];G.s=s;G.pick=-1;
+  $('hCase').textContent='CASE '+(G.ci+1)+'/4 · STEP '+(G.si+1)+'/3';$('hPt').textContent=G.score;renderSteps();
+  var h='';s.c.forEach(function(cd,i){var r=(K.ri(7)-3)*.8;h+='<div class="card'+(s.c.length===3&&i===2||s.c.length===1?' wide':'')+'" style="--r:'+r+'deg;animation-delay:'+(FAST?0:i*.12)+'s"><em>'+cd[0]+'</em>'+esc(cd[1])+'</div>';});
+  $('cards').innerHTML=h;$('board').scrollTop=0;S.pop();
+  G.ord=K.shuf([0,1,2]);
+  $('ask').innerHTML='<p class="q">Q. カードから言える、いちばん正しい結論は？</p><div class="opts">'+G.ord.map(function(oi){return'<button data-o="'+oi+'">'+esc(s.o[oi])+'</button>';}).join('')+'</div>';
+  $('ask').querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){S.click();pickO(+b.getAttribute('data-o'));};});
+  startT();
+}
+function startT(){stopT();G.t0=performance.now();G.left=LIMIT;var bar=$('tbar');bar.style.transform='scaleX(1)';tick=setInterval(function(){G.left=Math.max(0,LIMIT-(performance.now()-G.t0)/1000);bar.style.transform='scaleX('+(G.left/LIMIT)+')';if(!G.left)stopT();},100);}
+function stopT(){if(tick){clearInterval(tick);tick=null;}}
+function pickO(oi){
+  G.pick=oi;
+  $('ask').innerHTML='<p class="chosen">あなたの結論：<b>'+esc(G.s.o[oi])+'</b></p><p class="q">Q. いまの推理は、どの型？</p><div class="stamps">'+
+   TORD.map(function(k){var t=TY[k];return'<button data-k="'+k+'" style="--c:'+t.c+'"><i>'+t.i+'</i><b>'+t.n+'</b><small>'+t.f+'</small></button>';}).join('')+'</div>';
+  $('ask').querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){S.flag();judge(b.getAttribute('data-k'));};});
+}
+function judge(k){
+  stopT();
+  var s=G.s,okO=G.pick===0,okK=k===s.k,gain=0,bonus=0;
+  if(okO)gain+=60;if(okK)gain+=40;
+  if(okO&&okK)bonus=Math.round(20*G.left/LIMIT);gain+=bonus;
+  G.score+=gain;G.hit[s.k][1]++;if(okK)G.hit[s.k][0]++;if(okO)G.ans++;
+  G.stepRes[G.si]=okO&&okK?1:0;if(G.si===2&&okO)G.caseOk=1;
+  G.log.push({t:G.c.t,k:s.k,okO:okO,okK:okK});
+  var last=G.si===2;
+  var stamp=okO&&okK?'<div class="stamp ok">名推理</div>':okO||okK?'<div class="stamp mid">あと一歩</div>':'<div class="stamp ng">迷推理</div>';
+  var t=TY[s.k];
+  $('fb').innerHTML='<div class="sub">STEP '+(G.si+1)+'/3</div><div class="verdict">'+stamp+
+   '<div class="vrow">結論：'+(okO?'<b class="o">◎ '+esc(s.o[0])+'</b>':'<b class="x">✗ '+esc(s.o[G.pick])+'</b><br>正しい結論は <b class="o">'+esc(s.o[0])+'</b>')+'</div>'+
+   '<div class="vrow">推理の型：'+(okK?'<b class="o">◎ ':'<b class="x">✗ '+TY[k].i+' '+TY[k].n+'</b>　正解は <b class="o">')+'<span style="color:'+t.c+'">'+t.i+' '+t.n+'</span></b><br><small style="color:var(--dim)">'+t.f+'</small></div>'+
+   '<div class="why">'+esc(s.w)+'</div>'+
+   '<div class="gain">+'+gain+' 点'+(bonus?'<small style="font-size:12px;color:var(--dim)">（スピード +'+bonus+'）</small>':'')+'</div>'+
+   (last?(G.caseOk?'<div class="solved">✓ 事件解決<br>'+esc(G.c.fin)+'</div>':'<div class="solved" style="color:var(--red);border-color:var(--red)">最後の結論をまちがえた……事件は迷宮入り</div>'):'')+
+   '</div><div class="row"><button class="btn main" id="fNext">'+(last?(G.ci<3?'次の事件へ':'結果を見る'):'次の推理へ')+'</button></div>';
+  $('fb').classList.add('on');$('fb').scrollTop=0;$('hPt').textContent=G.score;renderSteps();
+  setTimeout(function(){okO&&okK?S.good():(okO||okK)?S.pop():S.bad();},FAST?0:150);
+  $('fNext').onclick=function(){S.click();$('fb').classList.remove('on');
+    if(!last){G.si++;openStep();return;}
+    if(G.caseOk){G.solved++;save.solved++;}
+    G.ci++;if(G.ci>=4)endGame();else openCase();};
+}
+function endGame(){
+  var sc=G.score,r=sc>=1250?'S':sc>=1000?'A':sc>=750?'B':sc>=500?'C':'D';G.rank=r;
+  $('rRank').textContent=r;$('rTitle').textContent={S:'論理の名探偵',A:'切れ者の推理家',B:'頼れる相棒',C:'見習い探偵',D:'ボードを読み直そう'}[r];
+  $('rScore').textContent=sc+' 点';
+  $('rLine').innerHTML='解決 '+G.solved+'/4件　正しい結論 '+G.ans+'/12';
+  $('rBars').innerHTML=TORD.map(function(k){var h=G.hit[k],p=h[1]?h[0]/h[1]:0;return'<div style="--c:'+TY[k].c+'"><span style="color:'+TY[k].c+'">'+TY[k].i+' '+TY[k].n+'</span><em><i style="width:'+Math.round(p*100)+'%"></i></em><small>'+h[0]+'/'+h[1]+'</small></div>';}).join('');
+  var weak=TORD.slice().sort(function(a,b){var A=G.hit[a],B=G.hit[b];return(A[0]/(A[1]||1))-(B[0]/(B[1]||1));})[0];
+  var tip={ded:'演繹は「前提が正しければ必ず言える」ことだけ。カードに書いていない動機や事情を足したら、それはもう演繹ではない。',ind:'帰納は「いくつもの例 → だいたい言えるルール」。「かならず」「100%」と言い切る結論は言いすぎ。',abd:'アブダクションは「驚きの事実をいちばんうまく説明する仮説」。カードの1枚とでも矛盾する説明は選ばない。'};
+  $('rList').innerHTML=TORD.map(function(k){var h=G.hit[k],ok=h[0]===h[1];return'<li class="'+(ok?'ok':'ng')+'"><b>'+(ok?'✓':'!')+'</b><div>'+TY[k].i+' '+TY[k].n+'：'+TY[k].f+(k===weak&&!ok?'<small>'+tip[k]+'</small>':'')+'</div></li>';}).join('');
+  save.plays++;if(sc>save.best)save.best=sc;save.save();K.ev('game_end',{game:'reasonboard',score:sc,rank:r});
+  setTimeout(function(){S.win();show('sRes');K.refreshAd();},FAST?0:300);
+}
+
+var bgf=K.bokeh($('bg'),['#3a6a9a','#7fb4d9','#e0b85c','#e07a9a'],{rain:40,top:'#0d1420',bot:'#05070b'});
+K.loop(function(dt){bgf(dt);});
+
+function drawArt(){
+  var cv=$('art'),c=cv.getContext('2d'),W=cv.width,H=cv.height,i;
+  var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#5e4632');g.addColorStop(1,'#33251a');c.fillStyle=g;c.fillRect(0,0,W,H);
+  for(i=0;i<900;i++){c.fillStyle='rgba(0,0,0,'+(Math.random()*.18)+')';c.fillRect(Math.random()*W,Math.random()*H,2,2);}
+  c.strokeStyle='#2a1e15';c.lineWidth=16;c.strokeRect(8,8,W-16,H-16);
+  var P=[[170,150,'▲','演繹','#e0b85c',-4],[440,320,'●','アブダクション','#e07a9a',3],[710,150,'■','帰納','#6fcf97',-2]];
+  c.strokeStyle='rgba(200,40,40,.9)';c.lineWidth=3;c.beginPath();c.moveTo(170,110);c.lineTo(440,280);c.lineTo(710,110);c.lineTo(170,110);c.stroke();
+  P.forEach(function(p){c.save();c.translate(p[0],p[1]);c.rotate(p[5]*Math.PI/180);
+    c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=14;c.shadowOffsetY=6;c.fillStyle='#efe6d0';c.fillRect(-110,-70,220,140);c.shadowColor='transparent';
+    c.fillStyle=p[4];c.font='bold 54px Oswald,Hiragino Sans,Noto Sans JP,sans-serif';c.textAlign='center';c.fillText(p[2],0,8);
+    c.fillStyle='#2a241a';c.font='bold '+(p[3].length>4?24:30)+'px Hiragino Sans,Noto Sans JP,sans-serif';c.fillText(p[3],0,52);
+    c.fillStyle='#b8312f';c.beginPath();c.arc(0,-56,9,0,7);c.fill();c.restore();});
+  c.font='70px sans-serif';c.textAlign='center';c.fillText('🔍',770,420);
+  c.fillStyle='rgba(239,230,208,.75)';c.font='bold 22px Oswald,Hiragino Sans,Noto Sans JP,sans-serif';c.textAlign='left';c.fillText('CASE FILE · REASONING',40,460);
+}
+drawArt();
+})();
+</script>
+</body>
+</html>
