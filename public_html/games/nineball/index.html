@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ナインボール・ノワール｜無料で遊べる本格ビリヤードゲーム | NOIR ARCADE</title>
+<meta name="description" content="無料で遊べる本格的なナインボールのビリヤードゲーム。球のころがり、クッション、ひねりまで計算し、狙いの線で初心者も安心。4人の対戦相手と、1人で練習できるモードつき。スマホとPCのブラウザで遊べます。">
+<link rel="canonical" href="https://noirarcade.com/games/nineball/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ナインボール・ノワール｜無料で遊べる本格ビリヤードゲーム">
+<meta property="og:description" content="球のころがりとひねりまで再現した無料のナインボール。4人の名手に挑む対戦と、球を取り切る練習モードつき。">
+<meta property="og:url" content="https://noirarcade.com/games/nineball/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/nineball.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/games/nineball/#game","name":"ナインボール・ノワール","url":"https://noirarcade.com/games/nineball/","description":"球のころがりとひねりまで再現した無料のナインボール。4人の名手に挑む対戦と、球を取り切る練習モードつき。","image":"https://noirarcade.com/assets/og/nineball.jpg","inLanguage":"ja","genre":["スポーツ","ビリヤード"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 全年齢","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"author":{"@id":"https://noirarcade.com/#org"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png","email":"contact@noirarcade.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"ナインボール・ノワール","item":"https://noirarcade.com/games/nineball/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<link rel="stylesheet" href="/assets/ng/ng.css?v=1">
+<style>
+:root{--acc:#4fd1a5}
+#pw{position:absolute;right:8px;z-index:12;display:none;width:46px;border-radius:23px;border:1.5px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(79,209,165,.25),rgba(255,210,80,.28) 55%,rgba(255,70,70,.45));touch-action:none;overflow:hidden}
+.playing #pw{display:block}#pw i{position:absolute;left:3px;right:3px;top:4px;height:46px;border-radius:20px;background:linear-gradient(180deg,#f8f2e4,#b8a888);display:grid;place-items:center;font-style:normal;font-size:16px;color:#4a3a20;box-shadow:0 3px 10px rgba(0,0,0,.6);pointer-events:none}
+#pw.off{opacity:.3}#pw small{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:10px;color:#fff;pointer-events:none;font-weight:700}
+#sp{position:absolute;left:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);width:62px;height:62px;border-radius:50%;z-index:12;display:none;background:radial-gradient(circle at 38% 32%,#fff,#cfc8b8 75%,#8a8474);box-shadow:0 4px 14px rgba(0,0,0,.6);touch-action:none}
+.playing #sp{display:block}#sp i{position:absolute;width:13px;height:13px;border-radius:50%;background:#e0303a;left:50%;top:50%;margin:-6.5px;pointer-events:none}
+#sp.big{width:190px;height:190px;box-shadow:0 0 0 2000px rgba(0,0,0,.45),0 4px 20px #000;z-index:14}#sp.big i{width:26px;height:26px;margin:-13px}
+#msg{position:absolute;left:90px;right:66px;bottom:calc(env(safe-area-inset-bottom) + 24px);text-align:center;font-size:13.5px;font-weight:700;z-index:12;display:none;line-height:1.5;text-shadow:0 1px 6px #000}.playing #msg{display:block}
+#msg small{display:block;font-weight:400;color:var(--dim)}
+#rack{display:flex;gap:3px;justify-content:center;margin-top:3px}#rack i{width:15px;height:15px;border-radius:50%;font:700 8px/15px var(--disp);text-align:center;color:#111;font-style:normal}#rack i.x{opacity:.18}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(460px,100%)}
+.op button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:14px;padding:8px;background:rgba(255,255,255,.035)}.op img{width:46px;height:58px;border-radius:8px;object-fit:cover}
+.op b{display:block;font-size:13px}.op small{font-size:11px;color:var(--dim);line-height:1.4;display:block}.op button.lk{opacity:.42}.op .so{grid-column:1/-1;justify-content:center;text-align:center;border-color:var(--acc)}
+#hN{white-space:nowrap;letter-spacing:0;font-size:11px}#hud{gap:6px}
+</style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="hud" id="hud">
+  <div class="c" style="flex:1"><small>あなた</small><b id="hA">0</b></div>
+  <div class="c" style="text-align:center"><small id="hM">次に当てる球</small><div id="rack"></div></div>
+  <div class="c r" style="flex:1"><small id="hN"></small><b id="hB">0</b></div>
+  <button class="pz" id="bPause" aria-label="一時停止">II</button>
+</div>
+<div class="ban" id="ban"></div>
+<div id="pw"><i>≡</i><small>強さ</small></div><div id="sp" aria-label="突く場所"><i></i></div><div id="msg"></div>
+<div class="screen" id="sTitle">
+  <a class="back" href="/">‹ NOIR ARCADE</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">RACK 'EM UP</div>
+  <h1>ナインボール・<br>ノワール</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495" role="img" aria-label="照明の下のビリヤード台と、9つの球"></canvas></div>
+  <p>いちばん小さい番号から当て、9番を落とせば勝ち。<br>紫煙の消えた玉突き場で、4人の名手が待っている。</p>
+  <div class="row"><button class="btn main" id="bStart">ブレイクする</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <div class="stat" id="tStat"></div>
+  <div class="op" id="op"></div>
+  <p class="ageline"><span class="rate">全年齢</span>　お金を賭ける要素はありません</p>
+  <a class="artlink" href="/column/nine-ball-rules/"><small>READ</small>読みもの「ナインボールのルール」</a>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>ナインボール・ノワールの遊び方</h2>
+    <ol><li>台をなぞって狙いを決めます。線は、手球の道すじと当たったあとの方向です。</li><li>右のゲージを下へ引き、離すと打ちます。引くほど強く打てます。</li><li>左下の白い球で、突く場所（ひねり）を変えられます。下を突くと戻り、上を突くと前へ進みます。</li><li>台の上でいちばん小さい番号の球に、最初に当てなければなりません。</li><li>正しく当てたうえで9番を落とした人の勝ちです。手球を落とすと、相手は好きな場所から打てます。</li></ol>
+    <p>PC：マウスで狙い、右のゲージを引いて離す ／ Pで一時停止</p>
+    <p>ジャンル：スポーツ・ビリヤード ／ プレイ時間：1ゲーム3〜5分 ／ 対象年齢：全年齢 ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/">NOIR ARCADEのほかのゲームを見る</a></p>
+  </details>
+</div>
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+    <div class="st"><i>👆</i><div><b>なぞって狙う</b><span>台をなぞると<em>狙いの線</em>が回る。遠くをなぞるほど細かく動く。タップでその方向を向く。</span></div></div>
+    <div class="st"><i>⬇️</i><div><b>引いて離す</b><span>右のゲージを<em>下に引いて離す</em>と打つ。引くほど強い。上に戻せば取り消し。</span></div></div>
+    <div class="st"><i>🎱</i><div><b>小さい番号から</b><span>台に残る<em>いちばん小さい番号</em>に最初に当てる。そのうえで9番を落とせば勝ち。</span></div></div>
+    <div class="st"><i>🌀</i><div><b>ひねりを使う</b><span>左下の白球で突く場所を変える。<em>下</em>で戻り、<em>上</em>で前へ、<em>横</em>でクッションの角度が変わる。</span></div></div>
+  </div>
+  <button class="btn main" id="bHowOk">わかった</button>
+</div>
+<div class="screen" id="sPause">
+  <div class="sub">PAUSED</div>
+  <h2>一時停止</h2>
+  <button class="btn main" id="bRes">続ける</button>
+  <div class="row"><button class="btn ghost" id="bRe">最初から</button><button class="btn ghost" id="bQuit">タイトルへ</button></div>
+</div>
+<div class="screen" id="sRes">
+  <div class="rank" id="rRank"></div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rBig"></div>
+  <p id="rText"></p>
+  <div class="rows" id="rRows"></div>
+  <div class="row"><button class="btn main" id="bNext"></button><button class="btn main" id="bAgain">もう一度</button></div>
+  <div class="row"><button class="btn ghost" id="bShare">結果をシェア</button><button class="btn ghost" id="bTitle">タイトルへ</button></div>
+  <a class="artlink" href="/column/nine-ball-rules/"><small>READ</small>読みもの「ナインボールのルール」</a>
+  <div class="nx"><a href="/games/royal/">ロイヤル・ノワール<small>ポーカーの役で戦うカードバトル</small></a><a href="/games/jewel/">ジュエル・フォール<small>落として合わせる宝石合体パズル</small></a></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<script src="/assets/cg/kit.js"></script>
+<script src="/assets/ng/ng.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,A=NG.snd,P=new NG.Parts(200),W=0,H=0,S=null,L=K.clamp;
+var TW=500,TH=1000,R=13,PK=[[-4,-4,27],[504,-4,27],[-12,500,25],[512,500,25],[-4,1004,27],[504,1004,27]];
+var CL=['#f6f0e2','#f2c21a','#1d4fc0','#d8262e','#5a2a8a','#f07818','#177a48','#7a1a22','#1a1a1e','#f2c21a'];
+var OP=[{n:'新人のトム',t:'よく狙いを外す',er:.03,ft:1,P:{skin:'#eac3a2',hc:'#7a5634',hair:'short',top:'shirt',col:'#4a7a6a',smile:1,bg:'bar'}},{n:'マダム・ルージュ',t:'短い球は外さない',er:.014,ft:2,P:{f:1,skin:'#f3d2b8',hc:'#5a1a14',hair:'bob',top:'dress',col:'#a02038',acc:'earring',smile:1,bg:'bar'}},{n:'神父のサイラス',t:'静かに取り切る',er:.007,ft:2,P:{skin:'#c8946c',hc:'#8a8a90',hair:'slick',top:'blazer',col:'#1a1a22',acc:'glasses',smile:0,bg:'bar'}},{n:'黒球のジョー',t:'この街でいちばんの腕',er:.0028,ft:3,P:{skin:'#a8744e',hc:'#101010',hair:'buzz',top:'blazer',col:'#5a3a14',beard:1,smile:1,bg:'bar'}}];
+/* クッション：ポケットの口をあけた線分 */
+var RL=[],JW=[];(function(){var a=34,m=27;function s(x1,y1,x2,y2){RL.push([x1,y1,x2,y2]);}
+ s(a,0,TW-a,0);s(a,TH,TW-a,TH);s(0,a,0,TH/2-m);s(0,TH/2+m,0,TH-a);s(TW,a,TW,TH/2-m);s(TW,TH/2+m,TW,TH-a);
+ var j=22;s(a,0,a-j,-j);s(TW-a,0,TW-a+j,-j);s(a,TH,a-j,TH+j);s(TW-a,TH,TW-a+j,TH+j);s(0,a,-j,a-j);s(TW,a,TW+j,a-j);s(0,TH-a,-j,TH-a+j);s(TW,TH-a,TW+j,TH-a+j);
+ [[0,-1],[TW,1]].forEach(function(q){s(q[0],TH/2-m,q[0]+q[1]*j,TH/2-m+7);s(q[0],TH/2+m,q[0]+q[1]*j,TH/2+m-7);});})();
+var MS=780,MR=62;
+function ball(n,x,y){return{n:n,x:x,y:y,vx:0,vy:0,rx:0,ry:0,s:0,on:1,m:[1,0,0,0,1,0,0,0,1],dr:0};}
+/* 1/1000秒ぶん進める。ev があれば出来事を記録 */
+function sub(B,dt,ev){
+  var i,j,n=B.length,mv=false,a,b;
+  for(i=0;i<n;i++){a=B[i];if(!a.on)continue;var v2=a.vx*a.vx+a.vy*a.vy,ux=a.vx-a.rx,uy=a.vy-a.ry,u=Math.sqrt(ux*ux+uy*uy);if(v2<1&&u<4){a.vx=a.vy=a.rx=a.ry=0;a.s*=.99;continue;}mv=true;
+    if(u>6){var k=Math.min(MS*dt,u/3.5);a.vx-=ux/u*k;a.vy-=uy/u*k;a.rx+=ux/u*k*2.5;a.ry+=uy/u*k*2.5;}
+    else{var v=Math.sqrt(v2),k2=Math.max(0,1-MR*dt/(v||1));a.vx*=k2;a.vy*=k2;a.rx=a.vx;a.ry=a.vy;}
+    a.s*=1-.55*dt;a.x+=a.vx*dt;a.y+=a.vy*dt;if(ev)roll(a,dt);}
+  if(!mv)return false;
+  for(i=0;i<n;i++){a=B[i];if(!a.on)continue;for(j=i+1;j<n;j++){b=B[j];if(!b.on)continue;var dx=b.x-a.x,dy=b.y-a.y;if(dx>2*R||dx<-2*R||dy>2*R||dy<-2*R)continue;var d2=dx*dx+dy*dy;if(d2>=4*R*R||d2===0)continue;var d=Math.sqrt(d2),nx=dx/d,ny=dy/d,pe=(2*R-d)/2;a.x-=nx*pe;a.y-=ny*pe;b.x+=nx*pe;b.y+=ny*pe;var vn=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(vn<=0)continue;var q=vn*.975;a.vx-=q*nx;a.vy-=q*ny;b.vx+=q*nx;b.vy+=q*ny;
+      if(B.first===undefined&&(a.n===0||b.n===0))B.first=a.n||b.n;if(ev&&vn>8)ev('c',(a.x+b.x)/2,(a.y+b.y)/2,vn);}}
+  for(i=0;i<n;i++){a=B[i];if(!a.on)continue;
+    if(a.x>R+1&&a.x<TW-R-1&&a.y>R+1&&a.y<TH-R-1)continue;
+    for(j=0;j<6;j++){var p=PK[j],px=a.x-p[0],py=a.y-p[1];if(px*px+py*py<p[2]*p[2]){a.on=0;a.pk=j;(B.pot=B.pot||[]).push(a.n);if(ev)ev('p',p[0],p[1],Math.hypot(a.vx,a.vy),a);break;}}
+    if(!a.on)continue;if(a.x<-40||a.y<-40||a.x>TW+40||a.y>TH+40){a.on=0;(B.pot=B.pot||[]).push(a.n);continue;}
+    for(j=0;j<RL.length;j++){var r=RL[j],ex=r[2]-r[0],ey=r[3]-r[1],l2=ex*ex+ey*ey,t=((a.x-r[0])*ex+(a.y-r[1])*ey)/l2;t=t<0?0:t>1?1:t;var cx=a.x-(r[0]+ex*t),cy=a.y-(r[1]+ey*t),c2=cx*cx+cy*cy;if(c2>=R*R||c2===0)continue;var c=Math.sqrt(c2),mx=cx/c,my=cy/c;a.x+=mx*(R-c);a.y+=my*(R-c);var vn2=a.vx*mx+a.vy*my;if(vn2>=0)continue;
+      var tx=-my,ty=mx,vt=a.vx*tx+a.vy*ty,e=.8-Math.min(.12,-vn2/14000);a.vx-=(1+e)*vn2*mx;a.vy-=(1+e)*vn2*my;var ds=(-a.s*.32-vt*.09);ds=Math.max(vn2*.45,Math.min(-vn2*.45,ds));a.vx+=ds*tx;a.vy+=ds*ty;a.s*=.55;a.rx=a.rx*.35;a.ry=a.ry*.35;if(j<6&&B.first!==undefined)B.rail=1;if(ev&&vn2<-12)ev('r',a.x,a.y,-vn2);}}
+  return true;}
+function roll(a,dt){var w=Math.hypot(a.rx,a.ry)/R*dt;if(w<1e-6)return;var ax=-a.ry,ay=a.rx,l=Math.hypot(ax,ay);ax/=l;ay/=l;/* 進む向きに転がる */ax=-ax;ay=-ay;var c=Math.cos(w),s=Math.sin(w),t=1-c,m=a.m,r=[c+ax*ax*t,ax*ay*t,ay*s,ax*ay*t,c+ay*ay*t,-ax*s,-ay*s,ax*s,c],o=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++)o[i*3+j]=r[i*3]*m[j]+r[i*3+1]*m[3+j]+r[i*3+2]*m[6+j];a.m=o;}
+function copy(B){return B.map(function(b){return{n:b.n,x:b.x,y:b.y,vx:0,vy:0,rx:0,ry:0,s:0,on:b.on};});}
+function strike(B,an,pw,sx,sy){var c=B[0],v=pw*2900+40;c.vx=Math.cos(an)*v;c.vy=Math.sin(an)*v;var k=.15+sy*1.15;c.rx=c.vx*k;c.ry=c.vy*k;c.s=sx*v*.85;B.first=undefined;B.pot=[];B.rail=0;}
+function rack(){var B=[ball(0,TW/2,770)],d=2*R+.35,o=[1,2,3,9,4,5,6,7,8],rest=K.shuf([2,3,4,5,6,7,8]),pos=[[0,0],[-.5,1],[.5,1],[-1,2],[0,2],[1,2],[-.5,3],[.5,3],[0,4]],ix=0;for(var n=1;n<10;n++)B.push(null);pos.forEach(function(p,i){var num=i===0?1:i===4?9:rest[ix++];B[num]=ball(num,TW/2+p[0]*d+NG.rnd(-.12,.12),250-p[1]*d*.868);});for(n=1;n<10;n++)for(var z=0;z<6;z++)B[n].m=[1,0,0,0,1,0,0,0,1];B.forEach(function(b){var q=Math.random()*3;b.rx=q*400;b.ry=(Math.random()-.5)*900;roll(b,.02);b.rx=b.ry=0;});return B;}
+function low(B){for(var i=1;i<10;i++)if(B[i].on)return i;return 0;}
+/* ---- 進行 ---- */
+function start(m){if(m===undefined)m=last;last=m;S={mode:m,B:rack(),turn:0,st:'aim',an:-Math.PI/2,pw:0,sx:0,sy:0,sc:[0,0],fo:[0,0],hand:0,shots:0,brk:1,run:0,best:0,T:0,pock:[],hw:0,fouls:0,rk:0,cue:0,ai:null,maxr:0};if(m>=0){S.turn=0;NG.ban('BREAK','先に'+OP[m].ft+'ゲーム取れば勝ち',1.6);}else NG.ban('PRACTICE','少ない手数で9番まで取り切ろう',1.6);S.B[0].x=TW/2;setTurn();hud();pin(0,0);}
+var last=0;
+function setTurn(){S.st=S.turn===0?(S.hand?'hand':'aim'):'ai';S.pw=0;S.aiT=NG.FAST?.05:.7;S.ai=null;if(S.turn===0){aimAt(S.B[low(S.B)]);}msg();}
+function msg(){var l=low(S.B),t='';if(S.st==='hand')t='白い球を置く場所を選ぶ<small>なぞって動かし、離すと決定</small>';else if(S.st==='aim')t=S.brk?'思いきりブレイク！<small>右のゲージを下まで引いて離す</small>':l+'番に当てよう<small>'+(S.fo[0]===2?'次のファウルで負けになります':'なぞって狙い、右のゲージで打つ')+'</small>';else if(S.st==='ai')t=OP[S.mode].n+'が狙っている…';NG.set('msg',t);$('pw').className=S.st==='aim'?'':'off';}
+function aimAt(b){if(b)S.an=Math.atan2(b.y-S.B[0].y,b.x-S.B[0].x);}
+function shoot(){var B=S.B;S.low=low(B);S.n0=B.filter(function(b){return b.on;}).length;strike(B,S.an,S.pw,S.sx,S.sy);S.st='roll';S.cue=1;S.shots+=S.turn===0?1:0;A.noise(.05,.35*S.pw+.06,2200,1);A.tone(520,.05,'triangle',.2*S.pw+.04);if(S.brk||S.pw>.8)NG.shake(S.pw*7);S.po=S.pw;S.pw=0;msg();S.rt=0;}
+var ct=0;function ev(k,x,y,v,b){var q=scr(x,y);if(k==='c'){if(S.T-ct>.012){ct=S.T;A.tone(1900+Math.random()*500,.045,'sine',Math.min(.3,v/3200));A.noise(.03,Math.min(.22,v/4200),4200,1.5);}if(v>1100)P.burst(q.x,q.y,6,'#ffffff',{sp:120,life:.25,r:1.6});}
+  if(k==='r')A.noise(.08,Math.min(.2,v/6000),320,.8,'lowpass');if(k==='p'){A.tone(170,.2,'sine',.25,0,80);A.noise(.25,.14,500,.8,'lowpass',.05);P.burst(q.x,q.y,b.n===0?8:18,b.n?CL[b.n]:'#ff5a5a',{sp:170,life:.6});b.fall=.35;b.fx=PK[b.pk][0];b.fy=PK[b.pk][1];if(b.n===9)P.ring(q.x,q.y,6,90,'#ffd24a',.7);}}
+function settle(){
+  var B=S.B,w=S.turn,o=1-w,pot=B.pot||[],sc=pot.indexOf(0)>=0||!B[0].on,hit=B.first,legal=!sc&&hit===S.low&&(B.rail||pot.length>0),good=pot.filter(function(n){return n>0;}),nine=pot.indexOf(9)>=0,why='';
+  if(!legal)why=sc?'手球が落ちた':hit===undefined?'どの球にも当たらなかった':hit!==S.low?S.low+'番に先に当たらなかった':'クッションに届かなかった';
+  if(S.brk&&!sc&&hit===1)legal=true;
+  if(nine&&legal){win(w);return;}
+  if(nine){spot(9);}if(S.brk)S.brk=0;
+  if(!legal){S.fo[w]++;if(w===0)S.fouls++;S.run=0;if(!B[0].on){B[0].on=1;B[0].x=TW/2;B[0].y=770;B[0].vx=B[0].vy=B[0].rx=B[0].ry=B[0].s=0;while(!free(B[0].x,B[0].y))B[0].y-=4;}
+    NG.ban('FOUL',why,1.6);A.bad();if(S.mode>=0&&S.fo[w]>=3){NG.after(1.4,function(){win(o,'3連続ファウル');});S.st='wait';return;}
+    if(S.mode>=0)S.turn=o;S.hand=1;}
+  else{S.fo[w]=0;S.hand=0;if(good.length){S.run+=good.length;if(w===0){S.maxr=Math.max(S.maxr,S.run);if(S.run>1)K.toast(S.run+'球つづけて成功');}}else{S.run=0;if(S.mode>=0)S.turn=o;}}
+  hud();S.st='wait';NG.after(legal?.35:1.2,setTurn);}
+function spot(n){var b=S.B[n];b.on=1;b.fall=0;b.x=TW/2;b.y=250;b.vx=b.vy=b.rx=b.ry=0;while(!free(b.x,b.y,n)&&b.y>30)b.y-=4;}
+function free(x,y,n){n=n||0;if(x<R+1||y<R+1||x>TW-R-1||y>TH-R-1)return false;for(var i=0;i<S.B.length;i++)if(i!==n&&S.B[i].on&&Math.hypot(S.B[i].x-x,S.B[i].y-y)<2*R+.6)return false;return true;}
+function win(w,why){
+  if(S.mode<0){S.st='over';A.win();NG.ban('CLEAR','9番まで取り切った',1.8);NG.after(1.9,function(){var s=NG.store,n=S.shots+S.fouls,rec=!s.solo||n<s.solo;if(rec)s.solo=n;s.save();NG.result({rank:n<=10?'S':n<=14?'A':n<=20?'B':n<=28?'C':'D',title:'取り切り完了',big:n+' 打',rec:rec,rows:[['ショット',S.shots+'回'],['ファウル',S.fouls+'回（+1打）'],['続けて落とした数',S.maxr+'球'],['最少記録',s.solo+'打']],text:'9打で取り切れば、もう一流です。',score:n,share:'ナインボール・ノワールの練習で'+n+'打で取り切った！'});});return;}
+  S.sc[w]++;hud();S.st='over';var f=OP[S.mode].ft,q=scr(TW/2,TH/2);if(w===0){A.win();P.burst(q.x,q.y,70,['#ffd24a','#4fd1a5','#ffffff'],{sp:420,life:1.2});}else A.lose();NG.ban(w===0?'9 BALL!':'LOST',why||(w===0?'あなたの勝ち':OP[S.mode].n+'が9番を落とした'),1.9);
+  NG.after(2.1,function(){if(S.sc[w]>=f){var s=NG.store,ok=w===0;s.w=s.w||{};if(ok){s.w[S.mode]=(s.w[S.mode]||0)+1;s.un=Math.max(s.un,Math.min(3,S.mode+1));}s.save();var m=S.mode;NG.result({rank:ok?'勝':'敗',title:OP[m].n+(ok?'に勝利':'に敗れた'),big:S.sc[0]+' − '+S.sc[1],rows:[['ショット',S.shots+'回'],['ファウル',S.fouls+'回'],['続けて落とした数',S.maxr+'球']],text:ok?(m<3?'次の相手「'+OP[m+1].n+'」に挑戦できます。':'もう、この街に相手はいない。'):'強さをおさえて、次に狙いやすい所へ手球を残すのがコツです。',score:ok?1:0,next:ok&&m<3?{t:'次の相手へ',fn:function(){NG.play(m+1);}}:null,share:'ナインボール・ノワールで'+OP[m].n+(ok?'に勝った！':'に挑戦中！')});return;}
+    S.B=rack();S.brk=1;S.hand=0;S.fo=[0,0];S.run=0;S.turn=w;setTurn();hud();if(w===1)S.B[0].x=TW/2+NG.rnd(-60,60);});}
+/* ---- 相手の考え方：候補を並べ、実際に転がしてみて良いものを選ぶ ---- */
+function clear(B,x1,y1,x2,y2,ig){var dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy);dx/=l;dy/=l;for(var i=0;i<B.length;i++){var b=B[i];if(!b.on||ig.indexOf(i)>=0)continue;var t=(b.x-x1)*dx+(b.y-y1)*dy;if(t<0||t>l)continue;if(Math.abs((b.x-x1)*dy-(b.y-y1)*dx)<2*R-.5)return false;}return true;}
+function think(){
+  var B=S.B,o=OP[S.mode],c=B[0],l=low(B),t=B[l],cand=[],i;
+  if(S.brk)return{an:Math.atan2(t.y-c.y,t.x-c.x)+NG.rnd(-.004,.004),pw:.97,sx:0,sy:.1};
+  if(S.hand){var bs=-1;for(i=0;i<260;i++){var x=NG.rnd(R+2,TW-R-2),y=NG.rnd(R+2,TH-R-2);if(!free(x,y))continue;PK.forEach(function(p){var g=gh(t,p),dc=Math.hypot(g.x-x,g.y-y);if(dc<70)return;var ca=ang(x,y,g,t,p);if(ca>1||!clear(B,x,y,g.x,g.y,[0,l])||!clear(B,t.x,t.y,p[0],p[1],[0,l]))return;var s=2-ca-Math.abs(dc-220)/500-Math.hypot(p[0]-t.x,p[1]-t.y)/900;if(s>bs){bs=s;c.x=x;c.y=y;}});}}
+  PK.forEach(function(p,k){var g=gh(t,p),ca=ang(c.x,c.y,g,t,p);if(ca>1.25)return;if(!clear(B,c.x,c.y,g.x,g.y,[0,l])||!clear(B,t.x,t.y,p[0]*.96+TW/2*.04,p[1],[0,l]))return;var d=Math.hypot(g.x-c.x,g.y-c.y)+Math.hypot(p[0]-t.x,p[1]-t.y)*1.4;[.9,1.25,1.8].forEach(function(m){[-.45,0,.45].forEach(function(sy){cand.push({an:Math.atan2(g.y-c.y,g.x-c.x),pw:L((.09+d/3800/Math.max(.35,Math.cos(ca)))*m,.1,.85),sx:0,sy:sy,b:1-ca*.3});});});});
+  if(cand.length<6)for(i=0;i<44;i++)cand.push({an:Math.atan2(t.y-c.y,t.x-c.x)+(i<14?(i-7)*.018:NG.rnd(-Math.PI,Math.PI)),pw:NG.rnd(.25,.65),sx:0,sy:0,b:0});
+  var best=null,bv=-1e9;cand.slice(0,60).forEach(function(q){var v=0,N=o.er>.012?1:2;for(var z=0;z<N;z++){var C=copy(B);strike(C,q.an+(z?o.er*.6:0),q.pw,q.sx,q.sy);var n=0;while(sub(C,.002)&&n++<5000);var pt=C.pot||[];if(!C[0].on||C.first!==l)v-=6;else if(!C.rail&&!pt.length)v-=5;else{if(pt.indexOf(9)>=0)v+=12;v+=pt.length?5:0;if(pt.length){var nl=low(C);if(nl){var nb=C[nl],m2=0;PK.forEach(function(p){var g=gh(nb,p),ca=ang(C[0].x,C[0].y,g,nb,p);if(ca<1.1&&clear(C,C[0].x,C[0].y,g.x,g.y,[0,nl])&&clear(C,nb.x,nb.y,p[0],p[1],[0,nl]))m2=Math.max(m2,1.5-ca-Math.hypot(p[0]-nb.x,p[1]-nb.y)/1400);});v+=m2*(o.er<.01?1.6:.5);}}else v+=Math.hypot(C[0].x-C[l].x,C[0].y-C[l].y)/900;}}v=v/N+q.b*.3;if(v>bv){bv=v;best=q;}});
+  best=Object.assign({},best);best.an+=(Math.random()+Math.random()+Math.random()-1.5)*1.2*o.er;best.pw*=1+NG.rnd(-.08,.08)*(o.er/.014);return best;}
+function gh(t,p){var dx=t.x-p[0],dy=t.y-p[1],d=Math.hypot(dx,dy);return{x:t.x+dx/d*2*R,y:t.y+dy/d*2*R};}
+function ang(x,y,g,t,p){var a=Math.atan2(g.y-y,g.x-x),b=Math.atan2(p[1]-t.y,p[0]-t.x);return Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));}
+var acc=0;
+function update(dt){S.T+=dt;P.step(dt);S.cue=Math.max(0,S.cue-dt*5);S.B.forEach(function(b){if(b.fall>0)b.fall-=dt;});
+  if(S.st==='roll'){S.rt+=dt;acc=Math.min(acc+dt*(S.rt>7?2.5:1),.12);var m=true;while(acc>=.001&&m){acc-=.001;m=sub(S.B,.001,ev);}if(!m){acc=0;S.st='wait';settle();}}
+  if(S.st==='ai'){S.aiT-=dt;if(S.aiT<=0){if(!S.ai){S.ai=think();S.hand=0;S.a0=S.an;S.aiT=NG.FAST?.05:1;S.am=1;S.T0=S.T;}else if(S.am===1){S.an=S.ai.an;S.am=2;S.aiT=NG.FAST?.02:.55;}else{S.pw=S.ai.pw;S.sx=S.ai.sx;S.sy=S.ai.sy;shoot();S.sx=S.sy=0;}}else if(S.ai&&S.am===1){var df=Math.atan2(Math.sin(S.ai.an-S.a0),Math.cos(S.ai.an-S.a0));S.an=S.a0+df*NG.ease(1-S.aiT);}else if(S.ai&&S.am===2)S.pw=S.ai.pw*(1-S.aiT/.55)*.98;}}
+function hud(){NG.set('hA',S.mode<0?S.shots+'<small> 打</small>':S.sc[0]);NG.set('hB',S.mode<0?(NG.store.solo||'-'):S.sc[1]);NG.set('hN',S.mode<0?'最少記録':OP[S.mode].n);var l=low(S.B),h='';for(var i=1;i<10;i++)h+='<i class="'+(S.B[i].on?'':'x')+'" style="background:'+(i===9?'linear-gradient(#fff 22%,#f2c21a 22% 78%,#fff 78%)':CL[i])+';color:'+([1,5,9].indexOf(i)>=0?'#111':'#fff')+(i===l?';box-shadow:0 0 0 2px #fff,0 0 10px #4fd1a5':'')+'">'+i+'</i>';NG.set('rack',h);}
+/* ================= 画面 ================= */
+var sc=1,ox=0,oy=0,land=false,tab=null,FR=38;
+function resize(w,h){W=w;H=h;land=w>h*1.05;var aw=w-(land?150:66),ah=h-(land?110:176);sc=land?Math.min(aw/(TH+FR*2),ah/(TW+FR*2)):Math.min(aw/(TW+FR*2),ah/(TH+FR*2));ox=land?(w-60)/2:(w-54)/2;oy=land?h/2+18:76+(h-76-100)/2;tab=null;var p=$('pw'),ph=Math.min(land?h*.6:h*.46,400);p.style.height=ph+'px';p.style.top=(oy-ph/2)+'px';}
+function scr(x,y){x-=TW/2;y-=TH/2;return land?{x:ox-y*sc,y:oy+x*sc}:{x:ox+x*sc,y:oy+y*sc};}
+function wld(p){var x=(p.x-ox)/sc,y=(p.y-oy)/sc;return land?{x:y+TW/2,y:-x+TH/2}:{x:x+TW/2,y:y+TH/2};}
+function mkTab(D){var pw=(TW+FR*2)*sc,ph=(TH+FR*2)*sc,v=document.createElement('canvas');v.width=pw*D;v.height=ph*D;var c=v.getContext('2d');c.scale(sc*D,sc*D);c.translate(FR,FR);
+  var g=c.createLinearGradient(-FR,0,TW+FR,0);g.addColorStop(0,'#6b3a1c');g.addColorStop(.5,'#3e1e0c');g.addColorStop(1,'#6b3a1c');c.fillStyle=g;NG.rr(c,-FR,-FR,TW+FR*2,TH+FR*2,28);c.fill();var r=NG.seed(5);c.strokeStyle='rgba(20,6,0,.2)';for(var i=0;i<70;i++){c.lineWidth=.6+r()*1.5;var x=r()<.5?-FR+r()*22:TW+16+r()*22,y=r()*TH;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x+4,y+60,x-4,y+120,x,y+180);c.stroke();}c.strokeStyle='rgba(255,210,140,.35)';c.lineWidth=2;NG.rr(c,-FR+3,-FR+3,TW+FR*2-6,TH+FR*2-6,25);c.stroke();
+  /* クッション */c.fillStyle='#0c5a44';c.fillRect(-15,-15,TW+30,TH+30);
+  var f=c.createRadialGradient(TW/2,TH/2,60,TW/2,TH/2,640);f.addColorStop(0,'#1f9a78');f.addColorStop(.6,'#13735a');f.addColorStop(1,'#0a4a3a');c.fillStyle=f;c.fillRect(0,0,TW,TH);for(i=0;i<9000;i++){c.fillStyle=r()<.5?'rgba(255,255,255,.028)':'rgba(0,0,0,.05)';c.fillRect(r()*TW,r()*TH,1.6,1.6);}
+  var sh=function(x,y,w,h,a){var q=c.createLinearGradient(x,y,x+(a?w:0),y+(a?0:h));q.addColorStop(0,'rgba(0,0,0,.42)');q.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=q;c.fillRect(Math.min(x,x+w),Math.min(y,y+h),Math.abs(w),Math.abs(h));};sh(0,0,TW,16);sh(0,0,14,TH,1);
+  c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1.5;c.beginPath();c.moveTo(0,750);c.lineTo(TW,750);c.stroke();c.fillStyle='rgba(255,255,255,.3)';[[250,250],[250,750]].forEach(function(q){c.beginPath();c.arc(q[0],q[1],3.5,0,7);c.fill();});
+  c.strokeStyle='rgba(120,240,200,.4)';c.lineWidth=2;RL.slice(0,6).forEach(function(q){c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[2],q[3]);c.stroke();});
+  PK.forEach(function(p,j){var R2=p[2]+2,mid=j===2||j===3,x=p[0]+(mid?(p[0]<0?-2:2):p[0]<0?-3:3),y=p[1]+(mid?0:p[1]<0?-3:3);c.fillStyle='#b89048';c.beginPath();c.arc(x,y,R2+6,0,7);c.fill();c.fillStyle='#0a4a3a';if(!mid){c.save();c.translate(p[0]<0?0:TW,p[1]<0?0:TH);c.scale(p[0]<0?1:-1,p[1]<0?1:-1);c.beginPath();c.moveTo(34,0);c.lineTo(10,-24);c.lineTo(-24,10);c.lineTo(0,34);c.fill();c.restore();}var q=c.createRadialGradient(x,y,4,x,y,R2);q.addColorStop(0,'#000');q.addColorStop(.8,'#0a0806');q.addColorStop(1,'#2a1a0c');c.fillStyle=q;c.beginPath();c.arc(x,y,R2,0,7);c.fill();});
+  c.fillStyle='#f0e4c4';for(i=1;i<8;i++){if(i===4)continue;[[-26,i*125],[TW+26,i*125]].forEach(function(q){c.beginPath();c.moveTo(q[0],q[1]-6);c.lineTo(q[0]+3.5,q[1]);c.lineTo(q[0],q[1]+6);c.lineTo(q[0]-3.5,q[1]);c.fill();});}for(i=1;i<4;i++)[-26,TH+26].forEach(function(y){c.beginPath();c.moveTo(i*125-6,y);c.lineTo(i*125,y+3.5);c.lineTo(i*125+6,y);c.lineTo(i*125,y-3.5);c.fill();});
+  return v;}
+/* 球：1画素ずつ球面を計算し、番号と帯が転がって見えるようにする */
+var DG={},BS=52,bc=[];function digit(n){if(DG[n])return DG[n];var v=document.createElement('canvas');v.width=v.height=32;var c=v.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,32,32);NG.text(c,String(n),16,17,25,'#111');var d=c.getImageData(0,0,32,32).data,o=new Uint8Array(1024);for(var i=0;i<1024;i++)o[i]=d[i*4];return DG[n]=o;}
+function hx(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];}
+function paint(b){var o=bc[b.n];if(!o){var v=document.createElement('canvas');v.width=v.height=BS;o=bc[b.n]={v:v,c:v.getContext('2d')};o.d=o.c.createImageData(BS,BS);}var m=b.m,key=m[2].toFixed(2)+m[5].toFixed(2)+m[8].toFixed(2)+m[0].toFixed(2)+m[1].toFixed(2);if(o.k===key)return o.v;o.k=key;var D=o.d.data,h=BS/2,col=hx(CL[b.n]),iv=hx('#f6f0e2'),dg=b.n?digit(b.n):null;
+  for(var y=0;y<BS;y++)for(var x=0;x<BS;x++){var i=(y*BS+x)*4,nx=(x+.5-h)/(h-1),ny=(y+.5-h)/(h-1),r2=nx*nx+ny*ny;if(r2>1){D[i+3]=0;continue;}var nz=Math.sqrt(1-r2),bx=m[0]*nx+m[3]*ny+m[6]*nz,by=m[1]*nx+m[4]*ny+m[7]*nz,bz=m[2]*nx+m[5]*ny+m[8]*nz,c=col;if(b.n===9&&Math.abs(by)>.56)c=iv;var g=1;if(b.n){var q=bx*bx+by*by;if(q<.2){c=iv;var u=Math.floor((bx*(bz>0?1:-1)/.46+1)*16),w=Math.floor((by/.46+1)*16);if(u>=0&&u<32&&w>=0&&w<32&&q<.17)g=dg[w*32+u]/255;}}else if(Math.abs(bz)>.985||Math.abs(bx)>.985||Math.abs(by)>.985)c=[210,40,50];
+    var lx=-.42,ly=-.5,lz=.76,df=Math.max(0,nx*lx+ny*ly+nz*lz),sh=(.32+.78*df)*(.72+.28*nz),rz=2*df*nz-lz,sp=Math.pow(Math.max(0,rz),26)*210;D[i]=Math.min(255,c[0]*g*sh+sp);D[i+1]=Math.min(255,c[1]*g*sh+sp);D[i+2]=Math.min(255,c[2]*g*sh+sp);D[i+3]=r2>.93?255*(1-r2)/.07:255;}
+  o.c.putImageData(o.d,0,0);return o.v;}
+function trace(){ /* 狙いの線：最初に当たる球か壁まで */
+  var B=S.B,c=B[0],dx=Math.cos(S.an),dy=Math.sin(S.an),bt=1e9,hb=null;for(var i=1;i<10;i++){var b=B[i];if(!b.on)continue;var ex=b.x-c.x,ey=b.y-c.y,t=ex*dx+ey*dy;if(t<=0)continue;var p=Math.abs(ex*dy-ey*dx);if(p>=2*R)continue;var q=t-Math.sqrt(4*R*R-p*p);if(q<bt){bt=q;hb=b;}}var tw=1e9;if(dx>0)tw=Math.min(tw,(TW-R-c.x)/dx);if(dx<0)tw=Math.min(tw,(R-c.x)/dx);if(dy>0)tw=Math.min(tw,(TH-R-c.y)/dy);if(dy<0)tw=Math.min(tw,(R-c.y)/dy);if(tw<bt){bt=tw;hb=null;}return{x:c.x+dx*bt,y:c.y+dy*bt,b:hb,d:bt,dx:dx,dy:dy};}
+function dball(c,b,rot){var y=b.y,s=1;if(b.fall>0){s=b.fall/.35;var k=1-s;b.x=NG.lerp(b.x,b.fx,k);b.y=NG.lerp(b.y,b.fy,k);}c.save();c.translate(b.x,b.y);c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.ellipse(4,6,R*s,R*.92*s,0,0,7);c.fill();if(land)c.rotate(Math.PI/2);var q=R*1.03*s;if(land){c.rotate(-Math.PI);}c.drawImage(paint(b),-q,-q,q*2,q*2);c.restore();}
+function draw(c,w,h,dt,t){
+  var g=c.createRadialGradient(w/2,h*.45,40,w/2,h*.5,Math.max(w,h)*.75);g.addColorStop(0,'#2c1c14');g.addColorStop(1,'#080506');c.fillStyle=g;c.fillRect(-20,-20,w+40,h+40);c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=2;c.beginPath();for(var i=0;i<h/46;i++){c.moveTo(0,i*46);c.lineTo(w,i*46);}c.stroke();
+  if(!tab)tab=mkTab(Math.min(2,window.devicePixelRatio||1));
+  c.save();c.translate(ox,oy);if(land)c.rotate(Math.PI/2);c.shadowColor='#000';c.shadowBlur=40;c.drawImage(tab,-(TW/2+FR)*sc,-(TH/2+FR)*sc,(TW+FR*2)*sc,(TH+FR*2)*sc);c.shadowBlur=0;c.scale(sc,sc);c.translate(-TW/2,-TH/2);
+  var B=S.B,cb=B[0],aim=(S.st==='aim'||(S.st==='ai'&&S.ai))&&cb.on;
+  if(aim){var q=trace(),lo=low(B),bad=q.b&&q.b.n!==lo;c.lineCap='round';c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2.2;c.setLineDash([9,7]);c.beginPath();c.moveTo(cb.x+q.dx*R,cb.y+q.dy*R);c.lineTo(q.x-q.dx*R,q.y-q.dy*R);c.stroke();c.setLineDash([]);c.strokeStyle=bad?'#ff5a5a':'#ffffff';c.lineWidth=2;c.beginPath();c.arc(q.x,q.y,R-1,0,7);c.stroke();
+    if(bad){c.beginPath();c.moveTo(q.x-6,q.y-6);c.lineTo(q.x+6,q.y+6);c.moveTo(q.x+6,q.y-6);c.lineTo(q.x-6,q.y+6);c.stroke();}
+    if(q.b){var nx=(q.b.x-q.x)/(2*R),ny=(q.b.y-q.y)/(2*R),dt2=q.dx*nx+q.dy*ny,ln=S.turn?60:150;c.strokeStyle=q.b.n===8?'#aab':CL[q.b.n];c.lineWidth=3.4;c.beginPath();c.moveTo(q.b.x+nx*R,q.b.y+ny*R);c.lineTo(q.b.x+nx*(R+ln*dt2+14),q.b.y+ny*(R+ln*dt2+14));c.stroke();var tx=q.dx-nx*dt2,ty=q.dy-ny*dt2;c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=2;c.beginPath();c.moveTo(q.x,q.y);c.lineTo(q.x+tx*ln*.8,q.y+ty*ln*.8);c.stroke();}}
+  var l=low(B);if(l&&B[l].on&&S.st!=='roll'&&S.st!=='over'){c.strokeStyle='rgba(255,255,255,'+(.4+.35*Math.sin(t*5))+')';c.lineWidth=2.4;c.beginPath();c.arc(B[l].x,B[l].y,R+5+Math.sin(t*5)*1.5,0,7);c.stroke();}
+  B.forEach(function(b){if(b.on||b.fall>0)dball(c,b);});
+  if(S.st==='hand'){c.strokeStyle=free(cb.x,cb.y)?'#8df0c8':'#ff5a5a';c.lineWidth=3;c.beginPath();c.arc(cb.x,cb.y,R+8+Math.sin(t*6)*3,0,7);c.stroke();}
+  /* キュー */
+  if((aim||S.cue>0)&&(cb.on||S.cue>0)){var px=S.cue>0?-16*S.cue+12:0,bk=R+7+S.pw*105+(S.cue>0?0:Math.sin(t*2.4)*2)+px,cx=S.cue>0&&S.st==='roll'?S.lx:cb.x,cy=S.cue>0&&S.st==='roll'?S.ly:cb.y;if(aim){S.lx=cb.x;S.ly=cb.y;}c.save();c.translate(cx,cy);c.rotate(S.an+Math.PI);c.globalAlpha=S.st==='roll'?S.cue:1;c.fillStyle='rgba(0,0,0,.32)';c.beginPath();c.moveTo(bk+6,8);c.lineTo(bk+440,14);c.lineTo(bk+440,26);c.lineTo(bk+6,13);c.fill();var cg=c.createLinearGradient(0,-7,0,7);cg.addColorStop(0,'#f4dcae');cg.addColorStop(1,'#a87a40');c.fillStyle=cg;c.beginPath();c.moveTo(bk+8,-3.2);c.lineTo(bk+270,-5.4);c.lineTo(bk+270,5.4);c.lineTo(bk+8,3.2);c.fill();c.fillStyle='#f4efe2';c.fillRect(bk+3,-3.2,7,6.4);c.fillStyle='#2a6ad0';c.fillRect(bk,-3,4,6);var c2=c.createLinearGradient(0,-8,0,8);c2.addColorStop(0,'#5a2a34');c2.addColorStop(1,'#1a060a');c.fillStyle=c2;c.beginPath();c.moveTo(bk+270,-5.4);c.lineTo(bk+450,-7.4);c.lineTo(bk+450,7.4);c.lineTo(bk+270,5.4);c.fill();c.fillStyle='#d8b050';c.fillRect(bk+266,-5.6,6,11.2);c.fillRect(bk+330,-6.4,4,12.8);c.restore();}
+  c.restore();
+  NG.glow(c,ox,oy-h*.04,Math.min(w,h)*.8,'#ffe6b0',.13);P.draw(c);NG.vig(c,w,h,.55);
+}
+/* ---- 入力 ---- */
+var dr=null;
+function down(p){var q=wld(p);if(S.st==='hand'){dr={h:1,id:p.id};mvh(q);return;}if(S.st!=='aim')return;var c=S.B[0];dr={id:p.id,x:p.x,y:p.y,a:Math.atan2(q.y-c.y,q.x-c.x),an:S.an,mv:0};}
+function mvh(q){var c=S.B[0];c.x=L(q.x,R+1.2,TW-R-1.2);c.y=L(q.y-(land?0:0),R+1.2,TH-R-1.2);}
+function move(p){if(!dr||dr.id!==p.id)return;var q=wld(p);if(dr.h){mvh(q);return;}if(S.st!=='aim')return;if(Math.hypot(p.x-dr.x,p.y-dr.y)>5)dr.mv=1;if(dr.mv){var c=S.B[0],a=Math.atan2(q.y-c.y,q.x-c.x),d=Math.atan2(Math.sin(a-dr.a),Math.cos(a-dr.a));S.an+=d*(Math.hypot(q.x-c.x,q.y-c.y)<60?.4:.75);dr.a=a;}}
+function up(p){if(!dr||dr.id!==p.id)return;var d=dr;dr=null;if(!S||NG.state!=='play')return;if(d.h){if(free(S.B[0].x,S.B[0].y)){S.hand=0;S.st='aim';aimAt(S.B[low(S.B)]);A.click();msg();}else{A.bad();K.toast('ほかの球と重なっています');}return;}if(!d.mv&&S.st==='aim'){var q=wld(p),b=null;S.B.forEach(function(z){if(z.n&&z.on&&Math.hypot(z.x-q.x,z.y-q.y)<R*2)b=z;});aimAt(b||q);A.click();}}
+var pw=$('pw'),pd=null;function setP(v){S.pw=v;var i=pw.firstElementChild;i.style.transform='translateY('+v*(pw.clientHeight-54)+'px)';}
+pw.addEventListener('pointerdown',function(e){e.preventDefault();if(NG.state!=='play'||S.st!=='aim')return;pd=e.clientY;try{pw.setPointerCapture(e.pointerId);}catch(x){}});
+pw.addEventListener('pointermove',function(e){if(pd===null||!S||S.st!=='aim')return;setP(L((e.clientY-pd)/(pw.clientHeight-70),0,1));});
+['pointerup','pointercancel'].forEach(function(t){pw.addEventListener(t,function(){if(pd===null)return;pd=null;if(S&&S.st==='aim'&&NG.state==='play'){if(S.pw>.03&&t==='pointerup')shoot();}pw.firstElementChild.style.transform='';if(S&&S.st==='aim')S.pw=0;});});
+var sp=$('sp');function pin(x,y){S.sx=x;S.sy=y;var i=sp.firstElementChild;i.style.left=50+x*38+'%';i.style.top=50-y*38+'%';}
+var sb=0;sp.addEventListener('pointerdown',function(e){e.preventDefault();if(NG.state!=='play')return;if(!sb){sb=1;sp.className='big';return;}sb=2;try{sp.setPointerCapture(e.pointerId);}catch(x){}spm(e);});
+function spm(e){var r=sp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=1-(e.clientY-r.top)/r.height*2,d=Math.hypot(x,y)/.76;if(d>1){x/=d;y/=d;}pin(L(x/.76,-1,1),L(y/.76,-1,1));}
+sp.addEventListener('pointermove',function(e){if(sb===2)spm(e);});sp.addEventListener('pointerup',function(e){if(sb===2){spm(e);sb=0;sp.className='';A.click();}});
+function ops(){var o=$('op'),s=NG.store;o.innerHTML='';OP.forEach(function(q,i){var b=document.createElement('button'),lk=i>s.un;b.className=lk?'lk':'';b.innerHTML='<img alt="" src="'+K.porURL(q.P,92,116)+'"><span><b>'+q.n+'</b><small>'+(lk?'前の相手に勝つと対戦':q.t)+((s.w||{})[i]?'<br>'+s.w[i]+'勝':'')+'</small></span>';b.onclick=function(){if(lk){A.bad();return;}A.click();NG.play(i);};o.appendChild(b);});var b=document.createElement('button');b.className='so';b.innerHTML='<span><b>ひとりで練習</b><small>何打で取り切れるか'+(s.solo?'（最少 '+s.solo+'打）':'')+'</small></span>';b.onclick=function(){A.click();NG.play(-1);};o.appendChild(b);}
+function art(c,w,h){var o=[W,H];S={B:rack(),st:'aim',an:-1.62,pw:.5,turn:0,cue:0,sx:0,sy:0,T:0};var B=S.B;[[1,232,380],[2,120,250],[3,380,330],[4,330,560],[5,90,520],[6,420,120],[7,180,110],[8,400,470],[9,64,64]].forEach(function(q){B[q[0]].x=q[1];B[q[0]].y=q[2];B[q[0]].m=[1,0,0,0,1,0,0,0,1];});B[0].x=250;B[0].y=560;aimAt({x:B[1].x+8,y:B[1].y});W=w;H=h;c.fillStyle='#100a08';c.fillRect(0,0,w,h);c.save();c.translate(w/2,h*.55);c.rotate(-.12);land=true;sc=1.35;ox=40;oy=0;var t0=tab;tab=mkTab(1);/* 傾けた台を大きく写す */var vg=NG.vig;NG.vig=function(){};var fr=c.fillRect;draw(c,10,10,0,.3);NG.vig=vg;c.restore();NG.glow(c,w*.5,h*.3,520,'#ffe6b0',.22);NG.vig(c,w,h,.75);tab=null;bc=[];resize(o[0],o[1]);}
+var g={id:'nineball',key:'noir_nineball_v1',def:{un:0,w:{}},music:{bpm:84,drum:1,swing:.34,ch:[[41,51,56,60],[46,50,56,60],[39,50,55,58],[36,48,52,58]],lead:.55,vol:.7},
+ resize:resize,art:art,fonts:function(){DG={};bc=[];},stat:function(s){var n=0;for(var k in s.w)n+=s.w[k];return'通算 <b>'+n+'勝</b>　最少 <b>'+(s.solo?s.solo+'打':'-')+'</b>';},
+ onTitle:function(){S={B:rack(),st:'title',an:-Math.PI/2,pw:0,turn:0,cue:0,T:0,sx:0,sy:0,sc:[0,0]};last=Math.min(3,NG.store.un);sb=0;sp.className='';ops();},start:start,again:function(){return last;},
+ update:update,draw:draw,down:down,move:move,up:up,
+ key2:function(k,d,r){if(!d)return;if(S.st==='aim'){if(k==='ArrowLeft')S.an-=r?.012:.003;if(k==='ArrowRight')S.an+=r?.012:.003;if(k==='ArrowUp')setP(L(S.pw+.03,0,1));if(k==='ArrowDown')setP(L(S.pw-.03,0,1));if(k===' '&&!r&&S.pw>.03){shoot();pw.firstElementChild.style.transform='';}}},
+ get S(){return S;},think:think,shoot:shoot,sub:sub};
+NG.game(g);
+})();
+</script>
+</body>
+</html>
