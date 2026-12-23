@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ジュエル・フォール｜落として合体する無料の宝石パズルゲーム | NOIR ARCADE</title>
+<meta name="description" content="同じ宝石をくっつけて大きく育てる、無料の合体パズルゲーム。真珠からルビー、サファイア、そして伝説のブルーダイヤへ。物理でころがる宝石の連鎖が気持ちいい。スマホとPCのブラウザで、登録なしで遊べます。">
+<link rel="canonical" href="https://noirarcade.com/games/jewel/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ジュエル・フォール｜落として合体する無料の宝石パズルゲーム">
+<meta property="og:description" content="同じ宝石が触れると、ひとつ上の宝石に変わる。連鎖でフィーバーを起こし、伝説のブルーダイヤを目指す無料の合体パズル。">
+<meta property="og:url" content="https://noirarcade.com/games/jewel/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/jewel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/games/jewel/#game","name":"ジュエル・フォール","url":"https://noirarcade.com/games/jewel/","description":"同じ宝石が触れると、ひとつ上の宝石に変わる。連鎖でフィーバーを起こし、伝説のブルーダイヤを目指す無料の合体パズル。","image":"https://noirarcade.com/assets/og/jewel.jpg","inLanguage":"ja","genre":["パズル","合体パズル"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 全年齢","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"author":{"@id":"https://noirarcade.com/#org"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png","email":"contact@noirarcade.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"ジュエル・フォール","item":"https://noirarcade.com/games/jewel/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<link rel="stylesheet" href="/assets/ng/ng.css?v=1">
+<style>
+:root{--acc:#ff7fb0}
+.tools{position:absolute;left:0;right:0;bottom:0;padding:0 12px calc(env(safe-area-inset-bottom) + 10px);display:none;gap:10px;justify-content:center;z-index:12;pointer-events:none}
+.playing .tools{display:flex}
+.tools button{pointer-events:auto;border:1.5px solid rgba(255,255,255,.2);border-radius:14px;padding:8px 16px;background:rgba(20,10,24,.8);font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
+.tools button b{font-family:var(--disp);color:var(--acc);font-size:16px}.tools button:disabled{opacity:.35}.tools button.on{border-color:var(--acc);background:rgba(255,127,176,.25)}
+.evo{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:min(420px,100%)}
+.evo canvas{width:32px;height:32px}
+</style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="hud" id="hud">
+  <div class="c"><small>SCORE</small><b id="hSc">0</b><small id="hBe"></small></div>
+  <div class="c" style="flex:1;max-width:190px;padding-top:2px;text-align:center"><small id="hM" style="font-family:var(--sans);color:#fff;font-size:11.5px;letter-spacing:0"></small><div class="mt2"><i id="hF" style="background:linear-gradient(90deg,#ff7fb0,#ffd98a)"></i></div><small id="hFt">FEVER</small></div>
+  <div class="c r" style="width:52px"><small>NEXT</small><canvas id="nx" width="96" height="96" style="width:44px;height:44px"></canvas></div>
+  <button class="pz" id="bPause" aria-label="一時停止">II</button>
+</div>
+<div class="ban" id="ban"></div>
+<div class="tools"><button id="tH">🔨 ハンマー <b id="nH">1</b></button><button id="tS">🫨 ゆらす <b id="nS">2</b></button></div>
+<div class="screen" id="sTitle">
+  <a class="back" href="/">‹ NOIR ARCADE</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">DROP, MERGE, SHINE</div>
+  <h1>ジュエル・<br>フォール</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495" role="img" aria-label="ベルベットの箱の中で、光る宝石がぶつかり合う"></canvas></div>
+  <p>同じ宝石が触れあうと、ひとつ上の宝石に変わる。<br>箱からあふれる前に、伝説のブルーダイヤを生み出せ。</p>
+  <div class="row"><button class="btn main" id="bStart">宝石を落とす</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <div class="stat" id="tStat"></div>
+  <div class="evo" id="evo" aria-label="宝石の育つ順番"></div>
+  <p class="ageline"><span class="rate">全年齢</span>　どなたでも遊べます</p>
+  <a class="artlink" href="/column/hope-diamond/"><small>READ</small>読みもの「呪いのホープダイヤモンド」</a>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>ジュエル・フォールの遊び方</h2>
+    <ol><li>左右に動かして位置を決め、指を離すと宝石が落ちます。</li><li>同じ宝石どうしが触れると、ひとつ上の大きな宝石に変わります。</li><li>続けて合体すると連鎖ボーナス。ゲージが満タンになるとフィーバーで得点2倍です。</li><li>困ったら道具を使えます。「ハンマー」は1つ壊し、「ゆらす」は箱全体を揺らします。</li><li>宝石が上の線を越えたままになると終了です。</li></ol>
+    <p>PC：マウスで位置を決めてクリック、1・2で道具 ／ Pで一時停止</p>
+    <p>ジャンル：パズル・合体パズル ／ プレイ時間：1回3〜5分 ／ 対象年齢：全年齢 ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/">NOIR ARCADEのほかのゲームを見る</a></p>
+  </details>
+</div>
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+    <div class="st"><i>💍</i><div><b>ねらって落とす</b><span>左右になぞって位置を決め、<em>指を離す</em>と落ちる。</span></div></div>
+    <div class="st"><i>💎</i><div><b>同じ宝石で合体</b><span>同じもの同士が触れると<em>ひとつ上の宝石</em>に。最後は伝説のブルーダイヤ。</span></div></div>
+    <div class="st"><i>🔥</i><div><b>連鎖でフィーバー</b><span>続けて合体すると得点アップ。ゲージ満タンで<em>8秒間2倍</em>。</span></div></div>
+    <div class="st"><i>📜</i><div><b>注文に応える</b><span>上に出る<em>注文</em>を満たすと、ボーナスと道具がもらえる。</span></div></div>
+  </div>
+  <button class="btn main" id="bHowOk">わかった</button>
+</div>
+<div class="screen" id="sPause">
+  <div class="sub">PAUSED</div>
+  <h2>一時停止</h2>
+  <button class="btn main" id="bRes">続ける</button>
+  <div class="row"><button class="btn ghost" id="bRe">最初から</button><button class="btn ghost" id="bQuit">タイトルへ</button></div>
+</div>
+<div class="screen" id="sRes">
+  <div class="rank" id="rRank"></div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rBig"></div>
+  <p id="rText"></p>
+  <div class="rows" id="rRows"></div>
+  <div class="row"><button class="btn main" id="bNext"></button><button class="btn main" id="bAgain">もう一度</button></div>
+  <div class="row"><button class="btn ghost" id="bShare">結果をシェア</button><button class="btn ghost" id="bTitle">タイトルへ</button></div>
+  <a class="artlink" href="/column/hope-diamond/"><small>READ</small>読みもの「呪いのホープダイヤモンド」</a>
+  <div class="nx"><a href="/games/yokocho/">ネオン横丁<small>夜の街を育てる放置経営ゲーム</small></a><a href="/games/royal/">ロイヤル・ノワール<small>ポーカーの役で戦うカードバトル</small></a></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<script src="/assets/cg/kit.js"></script>
+<script src="/assets/ng/ng.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,A=NG.snd,P=new NG.Parts(320),W=0,H=0,S=null,L=K.clamp;
+var BW=360,BH=500,LINE=70,sc=1,ox=0,oy=0;
+var GE=[['真珠','#f4ecf2',15],['シトリン','#ffcf4a',20],['アメジスト','#a86bff',27],['ガーネット','#d8324c',33],['アクアマリン','#6fe3f0',41],['ペリドット','#a8e04a',49],['トパーズ','#ff9a3c',58],['エメラルド','#25c27a',68],['サファイア','#3a6bff',79],['ルビー','#ff2f5e',91],['ブルーダイヤ','#8fd6ff',104]];
+var SP=[];
+/* 宝石の絵：上から見たカットの面を1枚ずつ明るさを変えて塗る */
+function sprite(i){
+  if(SP[i])return SP[i];var g=GE[i],R=120,v=document.createElement('canvas');v.width=v.height=256;var c=v.getContext('2d'),col=g[1],r=NG.seed(i*17+5);c.translate(128,128);
+  if(i===0){var q=c.createRadialGradient(-40,-46,6,0,0,R);q.addColorStop(0,'#ffffff');q.addColorStop(.35,'#fbeff5');q.addColorStop(.75,'#d8c2d6');q.addColorStop(1,'#9c86a8');c.fillStyle=q;c.beginPath();c.arc(0,0,R,0,7);c.fill();c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.ellipse(-42,-50,26,17,-.7,0,7);c.fill();c.fillStyle='rgba(180,220,255,.35)';c.beginPath();c.arc(0,0,R-8,.5,2.2);c.arc(0,0,R-26,2.2,.5,true);c.fill();return SP[i]=v;}
+  var n=[0,8,6,8,10,8,12,8,12,10,16][i],rot=Math.PI/n,out=[],mid=[],inn=[],k,a;
+  for(k=0;k<n;k++){a=k/n*Math.PI*2+rot;out.push([Math.cos(a)*R,Math.sin(a)*R]);mid.push([Math.cos(a+rot)*R*.78,Math.sin(a+rot)*R*.78]);inn.push([Math.cos(a)*R*.55,Math.sin(a)*R*.55]);}
+  function tri(p,sh){c.fillStyle=sh>0?K.mix(col,'#ffffff',Math.min(.85,sh)):K.mix(col,'#080010',Math.min(.75,-sh));c.beginPath();p.forEach(function(x,j){j?c.lineTo(x[0],x[1]):c.moveTo(x[0],x[1]);});c.closePath();c.fill();c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=1.2;c.stroke();}
+  c.fillStyle=K.mix(col,'#080010',.4);c.beginPath();c.arc(0,0,R,0,7);c.fill();
+  function lt(x,y){return (-x*.6-y*.8)/R*.42+(r()-.5)*.34;}
+  for(k=0;k<n;k++){var o1=out[k],o2=out[(k+1)%n],m=mid[k],m0=mid[(k+n-1)%n],i1=inn[k],i2=inn[(k+1)%n];
+    tri([o1,o2,m],lt((o1[0]+o2[0])/2,(o1[1]+o2[1])/2)-.12);tri([o1,m,i1],lt(m[0],m[1]));tri([o1,m0,i1],lt(m0[0],m0[1])+.08);tri([i1,i2,m],lt(m[0],m[1])+.14);}
+  var tg=c.createLinearGradient(-60,-60,60,60);tg.addColorStop(0,K.mix(col,'#ffffff',.72));tg.addColorStop(.5,K.mix(col,'#ffffff',.12));tg.addColorStop(1,K.mix(col,'#080010',.25));c.fillStyle=tg;c.beginPath();inn.forEach(function(p,j){j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);});c.closePath();c.fill();c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;c.stroke();
+  for(k=0;k<n;k+=2){c.fillStyle='rgba(255,255,255,'+(.08+r()*.2)+')';c.beginPath();c.moveTo(0,0);c.lineTo(inn[k][0],inn[k][1]);c.lineTo(inn[(k+1)%n][0],inn[(k+1)%n][1]);c.fill();}
+  c.strokeStyle=K.mix(col,'#ffffff',.55);c.lineWidth=3.5;c.beginPath();c.arc(0,0,R-1.5,0,7);c.stroke();
+  c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.ellipse(-46,-58,17,8,-.75,0,7);c.fill();
+  return SP[i]=v;}
+function resize(w,h){W=w;H=h;var t=96,b=70;sc=Math.min((w-24)/BW,(h-t-b-18)/(BH+20));ox=(w-BW*sc)/2;oy=t+(h-t-b-BH*sc)/2+8*sc;}
+function fresh(){S={o:[],id:1,t:0,x:BW/2,cur:rn(),nx:rn(),cd:0,sc:0,ch:0,cht:0,mx:0,fv:0,fe:0,over:0,ham:1,shk:2,tool:null,made:{},best:0,mis:null,mn:0,down:false,cntr:0,drop:0,fevs:0};mission();nextIc();}
+function rn(){var r=Math.random();return r<.32?0:r<.6?1:r<.82?2:r<.94?3:4;}
+function mission(){S.mn++;var lv=Math.min(8,3+Math.floor(S.mn/2)+K.ri(2)),n=lv<=4?2+K.ri(2):lv<=6?1+K.ri(2):1;S.mis={l:lv,n:n,c:0,r:(lv*lv*n*6)};}
+function nextIc(){var c=$('nx').getContext('2d');c.clearRect(0,0,96,96);var s=52+S.nx*10;c.drawImage(sprite(S.nx),48-s/2,48-s/2,s,s);}
+function add(l,x,y,o){var b=Object.assign({id:S.id++,l:l,r:GE[l][2],x:x,y:y,px:x,py:y,vx:0,vy:0,a:Math.random()*6,w:0,born:S.t,sq:0,tch:0},o||{});S.o.push(b);return b;}
+function dropIt(){if(S.cd>0||S.over)return;var r=GE[S.cur][2],x=L(S.x,r+2,BW-r-2);add(S.cur,x,LINE-r-22+10,{vy:120});S.drop++;S.cur=S.nx;S.nx=rn();S.cd=.42;A.tone(300,.1,'sine',.12,0,170);nextIc();}
+var acc=0,HZ=1/240;
+function phys(dt){
+  var o=S.o,n=o.length,i,j,it,a,b,g=1500,gx=S.shake>0?Math.sin(S.t*38)*2600*S.shake:0;
+  for(i=0;i<n;i++){a=o[i];a.vy+=g*dt;a.vx+=gx*dt;if(S.shake>0)a.vy-=Math.abs(Math.sin(S.t*31+a.id))*1700*S.shake*dt;a.px=a.x;a.py=a.y;a.x+=a.vx*dt;a.y+=a.vy*dt;a.a+=a.w*dt;}
+  for(it=0;it<4;it++){
+    for(i=0;i<n;i++){a=o[i];if(a.dead)continue;
+      for(j=i+1;j<n;j++){b=o[j];if(b.dead)continue;var dx=b.x-a.x,dy=b.y-a.y,R=a.r+b.r;if(dx>R||dx<-R||dy>R||dy<-R)continue;var d2=dx*dx+dy*dy;if(d2>=R*R)continue;var d=Math.sqrt(d2)||.01,nx=dx/d,ny=dy/d,pen=R-d;
+        if(a.l===b.l&&!a.mg&&!b.mg&&S.t-a.born>.06&&S.t-b.born>.06){a.mg=b.mg=1;S.q.push([a,b]);}
+        var ma=1/(a.r*a.r),mb=1/(b.r*b.r),t=ma+mb,p=pen*.8;a.x-=nx*p*ma/t;a.y-=ny*p*ma/t;b.x+=nx*p*mb/t;b.y+=ny*p*mb/t;a.tch=b.tch=1;
+        /* 摩擦と回転 */
+        var tx=-ny,ty=nx,rv=((b.x-b.px)-(a.x-a.px))*tx+((b.y-b.py)-(a.y-a.py))*ty-(a.w*a.r+b.w*b.r)*dt,f=L(rv*.18,-pen*.6,pen*.6);a.x+=tx*f*ma/t;a.y+=ty*f*ma/t;b.x-=tx*f*mb/t;b.y-=ty*f*mb/t;a.w+=f/dt/a.r*.35;b.w+=f/dt/b.r*.35;}
+      if(a.x<a.r){a.x=a.r;}if(a.x>BW-a.r){a.x=BW-a.r;}if(a.y>BH-a.r){a.y=BH-a.r;a.tch=1;var s=(a.x-a.px)/dt;a.x-=(a.x-a.px)*.02;a.w+=(s/a.r-a.w)*.12;}}
+  }
+  for(i=0;i<n;i++){a=o[i];var ovy=a.vy;a.vx=(a.x-a.px)/dt*.9995;a.vy=(a.y-a.py)/dt*.9995;var sp=Math.hypot(a.vx,a.vy);if(sp>1500){a.vx*=1500/sp;a.vy*=1500/sp;}if(sp<7){a.vx*=.92;a.vy*=.92;}a.w*=.994;if(ovy-a.vy>260&&S.t-(a.ht||0)>.12){a.ht=S.t;a.sq=Math.min(.16,(ovy-a.vy)/3800);A.tone(900+Math.random()*500-a.l*45,.05,'sine',Math.min(.05,(ovy-a.vy)/12000));}}
+}
+function merge(p){var a=p[0],b=p[1];if(a.dead||b.dead)return;a.dead=b.dead=1;var x=(a.x+b.x)/2,y=(a.y+b.y)/2,l=a.l+1;S.ch=S.cht>0?S.ch+1:1;S.cht=1.1;S.mx=Math.max(S.mx,S.ch);
+  var pts=Math.round((l+1)*(l+2)/2*(l>10?40:4)*(1+.5*(S.ch-1))*(S.fe>0?2:1));S.sc+=pts;var col=GE[Math.min(10,l)][1];
+  var sx=ox+x*sc,sy=oy+y*sc;P.burst(sx,sy,10+l*3,[col,'#ffffff'],{sp:130+l*32,life:.7,g:260});P.ring(sx,sy,GE[Math.min(10,l)][2]*sc*.6,40+l*12,col);P.text(sx,sy-10,'+'+pts,l>5?'#ffe08a':'#ffffff',17+l*1.8);
+  A.tone(392*Math.pow(1.122,Math.min(14,S.ch+l*.6)),.3,'triangle',.14);A.tone(784*Math.pow(1.122,Math.min(14,S.ch+l*.6)),.24,'sine',.07,.04);if(l>=6)A.glass();
+  if(l>10){NG.ban('伝説','ブルーダイヤがふたつ、夜空に消えた',2);A.boom();NG.shake(24);P.burst(sx,sy,120,['#8fd6ff','#ffffff','#ffe08a'],{sp:520,life:1.4});S.ham++;}
+  else{var nb=add(l,x,L(y,0,BH-GE[l][2]),{a:a.a,vx:(a.vx+b.vx)/2,vy:(a.vy+b.vy)/2-60});nb.x=L(nb.x,nb.r,BW-nb.r);nb.r0=nb.r;nb.r=nb.r*.72;nb.gr=1;S.best=Math.max(S.best,l);S.made[l]=(S.made[l]||0)+1;if(l>=7){NG.shake(l*1.6);if(S.made[l]===1){NG.ban(GE[l][0],l===10?'伝説の宝石が、あなたの手に':'はじめての輝き',1.5);A.win();NG.slow(.4,.35);}}
+    if(l===S.mis.l){S.mis.c++;if(S.mis.c>=S.mis.n){S.sc+=S.mis.r;K.toast('注文達成！ +'+S.mis.r+(S.mn%2?'　🫨+1':'　🔨+1'));if(S.mn%2)S.shk++;else S.ham++;A.coin();mission();}}}
+  if(S.ch>=3&&S.ch%1===0)P.text(W/2,oy+30,S.ch+' CHAIN','#ff9fd0',26);
+  if(S.fe<=0){S.fv+=.028+.012*l+.03*(S.ch-1);if(S.fv>=1){S.fv=1;S.fe=8;S.fevs++;NG.ban('FEVER','8秒間 得点2倍',1.3);A.win();A.intensity(1);}}}
+function update(dt){
+  S.t+=dt;S.cd-=dt;S.cht-=dt;if(S.cht<=0)S.ch=0;if(S.shake>0)S.shake-=dt;P.step(dt);
+  if(S.fe>0){S.fe-=dt;S.fv=S.fe/8;if(S.fe<=0){S.fv=0;A.intensity(0);}}
+  if(!S.over){acc=Math.min(acc+dt,.05);while(acc>=HZ){acc-=HZ;S.q=[];phys(HZ);S.q.forEach(merge);if(S.q.length)S.o=S.o.filter(function(b){return!b.dead;});}}
+  var dan=0;S.o.forEach(function(b){if(b.gr){b.r=Math.min(b.r0,b.r+b.r0*dt*2.4);if(b.r>=b.r0)b.gr=0;}b.sq*=Math.exp(-9*dt);if(b.y-b.r<LINE&&S.t-b.born>1.2&&Math.abs(b.vy)<60){b.dg=(b.dg||0)+dt;dan=Math.max(dan,b.dg);}else b.dg=Math.max(0,(b.dg||0)-dt*2);});S.dan=dan;
+  if(dan>2.2&&!S.over)gameover();
+  NG.set('hSc',S.sc.toLocaleString());NG.bar('hF',S.fv);NG.set('hFt',S.fe>0?'得点 2倍！':'FEVER');NG.set('hM','注文：'+GE[S.mis.l][0]+' '+S.mis.c+'/'+S.mis.n);NG.set('nH',S.ham);NG.set('nS',S.shk);$('tH').disabled=S.ham<1;$('tS').disabled=S.shk<1||S.shake>0;$('tH').className=S.tool==='h'?'on':'';
+}
+function gameover(){S.over=1;A.lose();NG.shake(14);var l=S.o.slice().sort(function(a,b){return a.y-b.y;});l.forEach(function(b,i){NG.after(.4+i*.045,function(){b.dead=1;S.sc+=b.l*2;P.burst(ox+b.x*sc,oy+b.y*sc,8,GE[b.l][1],{sp:200});A.tone(300+i*18,.08,'triangle',.07);S.o=S.o.filter(function(q){return!q.dead;});});});
+  NG.after(1.1+l.length*.045,function(){var s=NG.store,rec=S.sc>s.best;if(rec)s.best=S.sc;s.gem=Math.max(s.gem||0,S.best);s.save();evo();var rk=S.sc>=40000?'S':S.sc>=24000?'A':S.sc>=12000?'B':S.sc>=5000?'C':'D';NG.result({rank:rk,title:'箱がいっぱいになった',big:S.sc.toLocaleString()+' 点',rec:rec&&S.sc>0,rows:[['いちばん大きい宝石',GE[S.best][0]],['最大の連鎖',S.mx+'回'],['フィーバー',S.fevs+'回'],['応えた注文',(S.mn-1)+'件']],score:S.sc,share:'ジュエル・フォールで'+S.sc.toLocaleString()+'点！ '+GE[S.best][0]+'まで育てた（ランク'+rk+'）'});});}
+function gemAt(c,l,x,y,r,a,sq){c.save();c.translate(x,y);c.scale(1+(sq||0),1-(sq||0));c.rotate(a);c.drawImage(sprite(l),-r*1.0667,-r*1.0667,r*2.1334,r*2.1334);c.restore();}
+var bgc=null;
+function bg(c,w,h,t){var f=S&&S.fe>0;var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,f?'#4a1238':'#1c0b22');g.addColorStop(1,f?'#1c0620':'#0a0410');c.fillStyle=g;c.fillRect(-9,-9,w+18,h+18);for(var i=0;i<12;i++){var x=(i*137.5+t*(4+i%3*3))%(w+200)-100,y=h*(.1+(i*.618)%1*.85)+Math.sin(t*.5+i)*14;NG.glow(c,x,y,50+i%4*34,['#ff7fb0','#8fd6ff','#ffd98a','#a86bff'][i%4],f?.3:.13);}}
+function draw(c,w,h,dt,t){
+  bg(c,w,h,t);c.save();c.translate(ox,oy);c.scale(sc,sc);
+  /* ベルベットの箱 */
+  c.save();c.shadowColor='rgba(0,0,0,.8)';c.shadowBlur=40;c.fillStyle='#3a2412';NG.rr(c,-11,-4,BW+22,BH+16,16);c.fill();c.restore();
+  var fg=c.createLinearGradient(-11,0,BW+11,0);fg.addColorStop(0,'#e8c070');fg.addColorStop(.5,'#8a5a22');fg.addColorStop(1,'#e8c070');c.strokeStyle=fg;c.lineWidth=3;NG.rr(c,-10,-3,BW+20,BH+14,15);c.stroke();
+  var vg=c.createRadialGradient(BW/2,BH*.45,30,BW/2,BH*.55,BH*.75);vg.addColorStop(0,'#5a1440');vg.addColorStop(1,'#1e0618');c.fillStyle=vg;NG.rr(c,0,0,BW,BH+2,8);c.fill();
+  c.strokeStyle='rgba(255,255,255,.035)';c.lineWidth=1;c.beginPath();for(var i=-10;i<16;i++){c.moveTo(i*36,0);c.lineTo(i*36+BH,BH);c.moveTo(i*36+BH,0);c.lineTo(i*36,BH);}c.save();NG.rr(c,0,0,BW,BH,8);c.clip();c.beginPath();for(i=-14;i<12;i++){c.moveTo(i*36,0);c.lineTo(i*36+BH,BH);c.moveTo(i*36+BH,0);c.lineTo(i*36,BH);}c.stroke();c.restore();
+  var dn=S.dan||0;c.strokeStyle=dn>.2?'rgba(255,70,90,'+(.6+.4*Math.sin(t*14))+')':'rgba(255,217,138,.35)';c.lineWidth=dn>.2?3:1.5;c.setLineDash([9,8]);c.beginPath();c.moveTo(0,LINE);c.lineTo(BW,LINE);c.stroke();c.setLineDash([]);
+  if(NG.state!=='title'&&!S.over){var r=GE[S.cur][2],x=L(S.x,r+2,BW-r-2),y=LINE-r-12,ly=BH;S.o.forEach(function(b){var dx=Math.abs(b.x-x),R=b.r+r;if(dx<R){var q=b.y-Math.sqrt(R*R-dx*dx);if(q<ly-r&&q>y)ly=q+r;}});c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=2;c.setLineDash([3,9]);c.beginPath();c.moveTo(x,y+r);c.lineTo(x,ly);c.stroke();c.setLineDash([]);
+    if(S.tool!=='h'){NG.glow(c,x,y,r*2,GE[S.cur][1],.35);c.globalAlpha=S.cd>0?.4:1;gemAt(c,S.cur,x,y,r,Math.sin(t*2)*.08);c.globalAlpha=1;}}
+  S.o.forEach(function(b){c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(b.x+3,b.y+5,b.r,b.r,0,0,7);c.fill();});
+  S.o.forEach(function(b){if(S.t-b.born<.35||b.l>=8)NG.glow(c,b.x,b.y,b.r*1.7,GE[b.l][1],b.l>=8?.3+.08*Math.sin(t*3+b.id):.6*(1-(S.t-b.born)/.35)+.05);gemAt(c,b.l,b.x,b.y,b.r,b.a,b.sq);
+    if(b.dg>.3){c.fillStyle='rgba(255,40,70,'+Math.min(.5,b.dg*.2)+')';c.beginPath();c.arc(b.x,b.y,b.r,0,7);c.fill();}
+    /* きらめき */var tw=Math.sin(t*1.7+b.id*2.4);if(tw>.965&&b.l>0){var q=(tw-.965)/.035,hx=b.x-b.r*.35,hy=b.y-b.r*.4,z=b.r*.5*q;c.fillStyle='#fff';c.beginPath();c.moveTo(hx,hy-z);c.quadraticCurveTo(hx,hy,hx+z,hy);c.quadraticCurveTo(hx,hy,hx,hy+z);c.quadraticCurveTo(hx,hy,hx-z,hy);c.quadraticCurveTo(hx,hy,hx,hy-z);c.fill();}
+    if(S.tool==='h'){c.strokeStyle='rgba(255,255,255,'+(.4+.3*Math.sin(t*8))+')';c.lineWidth=2;c.beginPath();c.arc(b.x,b.y,b.r,0,7);c.stroke();}});
+  c.restore();P.draw(c);NG.vig(c,w,h,.35);
+  if(S.tool==='h')NG.text(c,'こわす宝石をタップ',w/2,oy+24*sc,17,'#fff');
+}
+function wx(p){return(p.x-ox)/sc;}
+function useH(p){var x=wx(p),y=(p.y-oy)/sc,h=null;S.o.forEach(function(b){if(Math.hypot(b.x-x,b.y-y)<b.r+6)h=b;});S.tool=null;if(!h)return;S.ham--;h.dead=1;S.o=S.o.filter(function(b){return!b.dead;});A.glass();A.hit(1.4);NG.shake(10);P.burst(p.x,p.y,40,[GE[h.l][1],'#ffffff'],{sp:320,g:400});}
+function evo(){var e=$('evo');e.innerHTML='';GE.forEach(function(g,i){var v=document.createElement('canvas');v.width=v.height=72;var c=v.getContext('2d');if(i>Math.max(4,NG.store.gem||0)){c.globalAlpha=.85;c.filter='brightness(0)';c.drawImage(sprite(i),2,2,68,68);c.filter='none';c.globalAlpha=1;NG.text(c,'?',36,38,30,'#ff7fb0');}else c.drawImage(sprite(i),2,2,68,68);v.title=g[0];e.appendChild(v);});}
+$('tH').onclick=function(){if(S.ham<1)return;S.tool=S.tool==='h'?null:'h';A.click();};
+$('tS').onclick=function(){if(S.shk<1||S.shake>0)return;S.shk--;S.shake=.75;NG.shake(18);A.noise(.7,.25,200,.8,'lowpass');};
+function art(c,w,h){S=S||null;var g=c.createRadialGradient(w/2,h*.45,20,w/2,h*.5,w*.65);g.addColorStop(0,'#7a1c54');g.addColorStop(1,'#14040f');c.fillStyle=g;c.fillRect(0,0,w,h);c.strokeStyle='rgba(255,255,255,.04)';c.beginPath();for(var i=-10;i<24;i++){c.moveTo(i*52,0);c.lineTo(i*52+h,h);c.moveTo(i*52+h,0);c.lineTo(i*52,h);}c.stroke();
+  [[10,.5,.47,150,.2],[9,.235,.6,104,.5],[8,.775,.6,108,.1],[7,.39,.86,70,1],[6,.63,.87,66,.4],[5,.92,.86,60,.9],[4,.085,.86,56,.3],[2,.33,.24,40,.3],[3,.69,.22,44,.8],[1,.86,.26,34,.2],[0,.15,.27,30,0],[1,.52,.93,28,0]].forEach(function(q){NG.glow(c,w*q[1],h*q[2],q[3]*1.8,GE[q[0]][1],.5);c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.arc(w*q[1]+6,h*q[2]+10,q[3],0,7);c.fill();gemAt(c,q[0],w*q[1],h*q[2],q[3],q[4]);});
+  [[.44,.3],[.72,.46],[.2,.48]].forEach(function(p){var x=w*p[0],y=h*p[1],z=34;c.fillStyle='#fff';c.beginPath();c.moveTo(x,y-z);c.quadraticCurveTo(x,y,x+z,y);c.quadraticCurveTo(x,y,x,y+z);c.quadraticCurveTo(x,y,x-z,y);c.quadraticCurveTo(x,y,x,y-z);c.fill();});NG.vig(c,w,h,.5);}
+var g={id:'jewel',key:'noir_jewel_v1',def:{best:0,gem:0},music:{bpm:104,drum:1,ch:[[48,55,59,64],[45,55,60,64],[41,52,57,60],[43,53,57,62]],lead:.7,vol:.8},
+ resize:resize,art:art,stat:function(s){return'最高得点 <b>'+s.best.toLocaleString()+'</b>　最大の宝石 <b>'+GE[s.gem||0][0]+'</b>';},
+ onTitle:function(){fresh();for(var i=0;i<26;i++)add(rn()+(i%5===0?2:0),NG.rnd(30,330),NG.rnd(-300,400));evo();},
+ start:function(){fresh();NG.set('hBe','BEST '+NG.store.best.toLocaleString());},
+ idle:function(dt){if(NG.state==='res')return;S.t+=dt;acc=Math.min(acc+dt,.03);while(acc>=HZ){acc-=HZ;S.q=[];phys(HZ);S.q.forEach(function(p){p[0].mg=p[1].mg=0;});}},
+ update:update,draw:draw,
+ down:function(p){if(S.tool==='h'){useH(p);return;}S.down=true;S.x=wx(p);},move:function(p){if(S.down||p.mouse)S.x=wx(p);},up:function(p){if(S&&S.down&&NG.state==='play'){S.down=false;S.x=wx(p);dropIt();}},
+ key2:function(k,d,r){if(!d)return;if(k==='ArrowLeft'||k==='a')S.x=L(S.x-12,0,BW);if(k==='ArrowRight'||k==='d')S.x=L(S.x+12,0,BW);if((k===' '||k==='ArrowDown')&&!r)dropIt();if(k==='1'&&!r)$('tH').click();if(k==='2'&&!r)$('tS').click();},
+ get S(){return S;},dropIt:dropIt};
+NG.game(g);
+})();
+</script>
+</body>
+</html>

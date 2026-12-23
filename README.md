@@ -16,6 +16,16 @@
 | `public_html/games/lastorder/` | ラストオーダー（15+、バーで注ぐ精度ゲーム） |
 | `public_html/games/alibi/` | アリバイ・ブレイカー（15+、証言の矛盾から犯人を当てる推理パズル。事件は自動生成） |
 | `public_html/games/ricochet/` | リコシェ・ノワール（15+、跳弾で悪党だけを撃ち抜くパズル。全18ステージ） |
+| `public_html/games/corridor/` | 午前0時の回廊（15+、異変を見抜くループ系ホラー） |
+| `public_html/games/swing/` | ネオン・スイング（12+、看板から看板へ飛ぶワイヤーアクション） |
+| `public_html/games/royal/` | ロイヤル・ノワール（12+、ポーカーの役で戦うカードバトル） |
+| `public_html/games/jewel/` | ジュエル・フォール（全年齢、落として合わせる宝石合体パズル） |
+| `public_html/games/sniper/` | ワンショット・ナイト（15+、手がかりから標的を見つける狙撃） |
+| `public_html/games/highway/` | ミッドナイト・ハイウェイ（12+、すり抜けで加速する深夜ドライブ） |
+| `public_html/games/yokocho/` | ネオン横丁（全年齢、夜の街を育てる放置経営ゲーム） |
+| `public_html/games/knuckle/` | ナックル・ブルース（15+、予備動作を読むボクシング） |
+| `public_html/games/blackout/` | ブラックアウト・ナイト（15+、懐中電灯で闇を払うサバイバル） |
+| `public_html/games/nineball/` | ナインボール・ノワール（全年齢、夜のビリヤード場で本格9ボール） |
 | `public_html/adult/` | 大人エリア（年齢確認） |
 | `public_html/adult/velvet/` | ベルベット・トラップ（18+、色仕掛けのスパイゲーム。ページ単体でも年齢確認） |
 | `public_html/adult/liar/` | ライアーズ・ナイト（18+、ブラフ・ダイスの心理戦） |
@@ -24,6 +34,8 @@
 | `public_html/column/` | 読みもの（検索対象）。大人路線（出会い・夜、18+注意書き）と一般路線（ミステリー・雑学）を毎日交互に1本ずつ追加 |
 | `public_html/column/*/game/` | 記事ごとの連動ゲーム（18+）：how-adults-meet＝コンシェルジュ・ノワール、matching-app-safety＝レッドフラッグ、first-message＝ファースト・メッセージ、bar-date＝ワン・モア・グラス |
 | `public_html/assets/cg/` | 連動ゲームの共通部品（kit.js：人物イラスト・音・画面、kit.css） |
+| `public_html/assets/ng/` | 2026年12月の新作10本の共通部品（ng.js：画面の切りかえ・入力・光と粒・自動演奏の音楽・結果画面、ng.css）。`/assets/cg/kit.js` の後に読み込む |
+| `public_html/assets/thumb/` | トップのゲームカード用の画像（640x400） |
 | `public_html/assets/site.css` | サイト共通の見た目（本文はゴシック体、英字見出しは Oswald）。変えたら全ページの `site.css?v=` の番号を上げる |
 | `public_html/assets/game-skin.css` | 全ゲーム画面の共通仕上げ（ゴシック体・丸いボタン・タイトルの光と動き）。各ゲームの `<style>` の後に読み込む |
 | `public_html/assets/fonts/` | 英字見出し用フォント Oswald（自前配信、OFLライセンス） |
