@@ -26,6 +26,16 @@
 | `public_html/games/knuckle/` | ナックル・ブルース（15+、予備動作を読むボクシング） |
 | `public_html/games/blackout/` | ブラックアウト・ナイト（15+、懐中電灯で闇を払うサバイバル） |
 | `public_html/games/nineball/` | ナインボール・ノワール（全年齢、夜のビリヤード場で本格9ボール） |
+| `public_html/games/abyss/` | ディープ・ナイト（全年齢、光る生きものを探す深海探索） |
+| `public_html/games/speakeasy/` | スピークイージー1926（15+、合言葉と手入れをさばくもぐり酒場の経営アクション） |
+| `public_html/games/solitaire/` | ソリティア・ノワール（全年齢、必ず解ける配りだけのクロンダイク） |
+| `public_html/games/shadow/` | シャドウ・ランナー（12+、光をよけて影を走るステルス全24面） |
+| `public_html/games/nightview/` | シティライト（全年齢、回路を回してつなぐパズル） |
+| `public_html/games/florist/` | ミッドナイト・フローリスト（全年齢、同じ花を3つ集めるタイルパズル） |
+| `public_html/games/darts/` | ダーツ・ノワール（全年齢、カウントアップ・ゼロワン・クリケット） |
+| `public_html/games/signal/` | ラスト・シグナル（全年齢、モールス信号で船を導く） |
+| `public_html/games/fake/` | 贋作ギャラリー（全年齢、2枚の絵の間違い探し） |
+| `public_html/games/cellar/` | セラー・ソート（12+、色を注ぎ分けるパズル） |
 | `public_html/adult/` | 大人エリア（年齢確認） |
 | `public_html/adult/velvet/` | ベルベット・トラップ（18+、色仕掛けのスパイゲーム。ページ単体でも年齢確認） |
 | `public_html/adult/liar/` | ライアーズ・ナイト（18+、ブラフ・ダイスの心理戦） |
@@ -34,7 +44,7 @@
 | `public_html/column/` | 読みもの（検索対象）。大人路線（出会い・夜、18+注意書き）と一般路線（ミステリー・雑学）を毎日交互に1本ずつ追加 |
 | `public_html/column/*/game/` | 記事ごとの連動ゲーム（18+）：how-adults-meet＝コンシェルジュ・ノワール、matching-app-safety＝レッドフラッグ、first-message＝ファースト・メッセージ、bar-date＝ワン・モア・グラス |
 | `public_html/assets/cg/` | 連動ゲームの共通部品（kit.js：人物イラスト・音・画面、kit.css） |
-| `public_html/assets/ng/` | 2026年12月の新作10本の共通部品（ng.js：画面の切りかえ・入力・光と粒・自動演奏の音楽・結果画面、ng.css）。`/assets/cg/kit.js` の後に読み込む |
+| `public_html/assets/ng/` | 2026年12月の新作20本の共通部品（ng.js：画面の切りかえ・入力・光と粒・自動演奏の音楽・結果画面、ng.css）。`/assets/cg/kit.js` の後に読み込む |
 | `public_html/assets/thumb/` | トップのゲームカード用の画像（640x400） |
 | `public_html/assets/site.css` | サイト共通の見た目（本文はゴシック体、英字見出しは Oswald）。変えたら全ページの `site.css?v=` の番号を上げる |
 | `public_html/assets/game-skin.css` | 全ゲーム画面の共通仕上げ（ゴシック体・丸いボタン・タイトルの光と動き）。各ゲームの `<style>` の後に読み込む |

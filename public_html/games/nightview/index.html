@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>シティライト｜回路をつないで夜景をともす無料パズルゲーム | NOIR ARCADE</title>
+<meta name="description" content="停電した街の回路を回してつなぎ、ビルに明かりをともしていく無料の回転パズル。すべてつながると、あなただけの夜景が完成します。日替わりの一枚つき。スマホとPCで、登録なしで遊べます。">
+<link rel="canonical" href="https://noirarcade.com/games/nightview/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="シティライト｜回路をつないで夜景をともす無料パズルゲーム">
+<meta property="og:description" content="停電した街の回路を回してつなぐと、ビルに明かりがともる。最後に広がる夜景まで楽しい、無料の回転パズル。">
+<meta property="og:url" content="https://noirarcade.com/games/nightview/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/nightview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/games/nightview/#game","name":"シティライト","url":"https://noirarcade.com/games/nightview/","description":"停電した街の回路を回してつなぐと、ビルに明かりがともる。最後に広がる夜景まで楽しい、無料の回転パズル。","image":"https://noirarcade.com/assets/og/nightview.jpg","inLanguage":"ja","genre":["パズル","回路パズル"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 全年齢","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"author":{"@id":"https://noirarcade.com/#org"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png","email":"contact@noirarcade.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"シティライト","item":"https://noirarcade.com/games/nightview/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<link rel="stylesheet" href="/assets/ng/ng.css?v=1">
+<style>
+:root{--acc:#ffd166}
+.tools{position:absolute;left:0;right:0;bottom:0;padding:0 12px calc(env(safe-area-inset-bottom) + 12px);display:none;gap:10px;justify-content:center;z-index:12;pointer-events:none}
+.playing .tools{display:flex}.tools button{pointer-events:auto;border:1.5px solid rgba(255,255,255,.2);border-radius:14px;padding:9px 16px;background:rgba(12,16,34,.86);font-size:13px;font-weight:700}
+.tools b{font-family:var(--disp);color:var(--acc);font-size:16px;margin-left:4px}.tools button:disabled{opacity:.35}
+</style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="hud" id="hud">
+<div class="c"><small id="hA">AREA</small><b id="hSt">1</b></div>
+  <div class="c" style="flex:1;max-width:200px;text-align:center"><small id="hN" style="color:#fff;font-size:12px;letter-spacing:.02em"></small><div class="mt2"><i id="hP"></i></div></div>
+  <div class="c r"><small>TURNS</small><b id="hM" class="a"></b></div>
+  <button class="pz" id="bPause" aria-label="一時停止">II</button>
+</div>
+<div class="ban" id="ban"></div>
+<div class="tools"><button id="tF">⚡ 応急修理<b id="nF">2</b></button></div>
+<div class="screen" id="sTitle">
+  <a class="back" href="/">‹ NOIR ARCADE</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">TURN ON THE CITY</div>
+  <h1>シティライト</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495" role="img" aria-label="暗い街に明かりがともっていく、川沿いの高層ビルの夜景"></canvas></div>
+  <p>午後8時、街じゅうの明かりが消えた。<br>回路をつなぎ直して、夜景を取り戻そう。</p>
+  <div class="row"><button class="btn main" id="bStart">明かりをともす</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <button class="btn ghost" id="bDay">🌙 今夜の一枚（日替わり）</button>
+  <div class="stat" id="tStat"></div>
+  <p class="ageline"><span class="rate">全年齢</span>　どなたでも遊べます</p>
+  <a class="artlink" href="/column/night-view-date/"><small>READ</small>読みもの「夜景デートの時間と場所の選び方」</a>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>シティライトの遊び方</h2>
+    <ol><li>マスをタップすると、回路が右に90度回ります。</li><li>発電所（⚡）から電気が流れ、つながった回路は金色に光ります。</li><li>ビルに電気が届くと窓に明かりがともり、上の夜景も明るくなります。</li><li>すべてのマスがつながると夜景が完成。回した回数が少ないほど星が増えます。</li><li>マスを長押しすると固定の印がつき、まちがって回さなくなります。迷ったら「応急修理」で1マス正しく直せます。</li></ol>
+    <p>PC：クリックで回す、右クリックか長押しで固定 ／ Pで一時停止</p>
+    <p>ジャンル：パズル・回路パズル ／ プレイ時間：1面1〜4分 ／ 対象年齢：全年齢 ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/">NOIR ARCADEのほかのゲームを見る</a></p>
+  </details>
+</div>
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+    <div class="st"><i>👆</i><div><b>タップで回す</b><span>マスを押すたびに<em>右へ90度</em>回る。</span></div></div>
+    <div class="st"><i>⚡</i><div><b>発電所からつなぐ</b><span>つながった回路は<em>金色</em>に光る。行き止まりを作らないのがコツ。</span></div></div>
+    <div class="st"><i>📌</i><div><b>長押しで固定</b><span>決まったマスに<em>印</em>をつけると、もう回らない。</span></div></div>
+    <div class="st"><i>🌃</i><div><b>夜景が完成</b><span>全部つながると街に<em>明かり</em>が戻る。少ない回数で星3つ。</span></div></div>
+  </div>
+  <button class="btn main" id="bHowOk">わかった</button>
+</div>
+<div class="screen" id="sPause">
+  <div class="sub">PAUSED</div>
+  <h2>一時停止</h2>
+  <button class="btn main" id="bRes">続ける</button>
+  <div class="row"><button class="btn ghost" id="bRe">最初から</button><button class="btn ghost" id="bQuit">タイトルへ</button></div>
+</div>
+<div class="screen" id="sRes">
+  <div class="rank" id="rRank"></div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rBig"></div>
+  <p id="rText"></p>
+  <div class="rows" id="rRows"></div>
+  <div class="row"><button class="btn main" id="bNext"></button><button class="btn main" id="bAgain">もう一度</button></div>
+  <div class="row"><button class="btn ghost" id="bShare">結果をシェア</button><button class="btn ghost" id="bTitle">タイトルへ</button></div>
+  <a class="artlink" href="/column/night-view-date/"><small>READ</small>読みもの「夜景デートの時間と場所の選び方」</a>
+  <div class="nx"><a href="/games/yokocho/">ネオン横丁<small>夜の街を育てる放置経営ゲーム</small></a><a href="/games/cellar/">セラー・ソート<small>ワインを注ぎ分ける色そろえパズル</small></a></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<script src="/assets/cg/kit.js"></script>
+<script src="/assets/ng/ng.js?v=2"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,A=NG.snd,P=new NG.Parts(420),L=K.clamp,W=0,H=0,S=null,TAU=Math.PI*2,g={};
+var AR=['港のほとり','坂の上の住宅地','中央駅前','運河の倉庫街','歓楽街','丘の展望台','ベイブリッジ','金融街','遊園地','旧市街','空港通り','天空タワー'];
+var TH=[['#0b1030','#3a2a5a','#ffcf7a'],['#0a1a34','#1f4a6a','#ffe0a0'],['#160c2c','#5a2a54','#ff9fc0'],['#081a20','#1a4a4c','#9fffe0'],['#1a0a18','#6a2438','#ffb070'],['#0a0e24','#2c3a78','#a8c8ff']];
+var DX=[0,1,0,-1],DY=[-1,0,1,0];
+function size(n){var c=n<=2?4:n<=6?5:n<=14?6:n<=30?7:8,r=n<=1?4:n<=2?5:n<=4?6:n<=9?7:n<=20?8:n<=40?9:10;return[c,r];}
+function rot(m,k){k=((k%4)+4)%4;return((m<<k)|(m>>(4-k)))&15;}
+function deg(m){return(m&1)+(m>>1&1)+(m>>2&1)+(m>>3&1);}
+function make(seed,c,r){var R=NG.seed(seed),n=c*r,m=[],i,sx=Math.floor(c/2),sy=Math.floor(r/2),src=sy*c+sx,ac=[src],on={};for(i=0;i<n;i++)m.push(0);on[src]=1;
+  while(ac.length){var k=R()<.62?ac.length-1:Math.floor(R()*ac.length),q=ac[k],x=q%c,y=q/c|0,op=[];if(deg(m[q])<3)for(i=0;i<4;i++){var nx=x+DX[i],ny=y+DY[i];if(nx>=0&&ny>=0&&nx<c&&ny<r&&!on[ny*c+nx])op.push(i);}if(!op.length){ac.splice(k,1);continue;}i=op[Math.floor(R()*op.length)];var t=(y+DY[i])*c+x+DX[i];m[q]|=1<<i;m[t]|=1<<((i+2)%4);on[t]=1;ac.push(t);}
+  /* 届かなかったマスを近くへつなぐ */for(var z=0;z<n;z++)for(i=0;i<n;i++)if(!on[i])for(var d=0;d<4;d++){x=i%c+DX[d];y=(i/c|0)+DY[d];if(x>=0&&y>=0&&x<c&&y<r&&on[y*c+x]&&deg(m[y*c+x])<4){m[i]|=1<<d;m[y*c+x]|=1<<((d+2)%4);on[i]=1;break;}}
+  var ce=m.map(function(v,j){var k=0;if(R()<.86){k=1+Math.floor(R()*3);if(rot(v,k)===v)k=1;}return{s:v,m:rot(v,k),a:0,fx:0,pin:0,on:0,lit:0,tp:Math.floor(R()*5),sd:R()};}),par=0;ce.forEach(function(q){for(var k=0;k<4;k++)if(rot(q.m,k)===q.s){par+=k;break;}});return{c:ce,par:par,src:src};}
+function flow(first){var c=S.c,r=S.r,st=[S.src],seen={},ord=[],d;seen[S.src]=0;while(st.length){var q=st.shift(),x=q%c,y=q/c|0;ord.push(q);for(d=0;d<4;d++)if(S.g[q].m>>d&1){var X=x+DX[d],Y=y+DY[d];if(X<0||Y<0||X>=c||Y>=r)continue;var t=Y*c+X;if(seen[t]==null&&(S.g[t].m>>((d+2)%4)&1)){seen[t]=seen[q]+1;st.push(t);}}}
+  var nw=0;S.g.forEach(function(q,i){var o=seen[i]!=null;if(o&&!q.on){q.dl=first?0:Math.min(.5,nw*.035);nw++;if(!first&&deg(q.m)===1&&i!==S.src)q.ping=q.dl+.01;}q.on=o?1:0;});S.n=ord.length;if(!first&&nw){A.tone(440+S.n/S.g.length*440,.16,'triangle',.08);if(nw>4)A.tone(880+S.n/S.g.length*440,.3,'sine',.06,.08);}return S.n===S.g.length;}
+function begin(n,day){var z=day?[7,9]:size(n),seed=day||n*3571+77,m=make(seed,z[0],z[1]);S={n0:n,day:day||0,c:z[0],r:z[1],g:m.c,par:m.par,src:m.src,t:0,mv:0,fix:2,end:0,k:0,vw:0,used:0,press:null,th:TH[(day?day:n)%TH.length],nm:day?'今夜の一枚':AR[(n-1)%AR.length],n:0};city(seed);layout(W,H);flow(true);S.g.forEach(function(q){q.lit=q.on;});btn();}
+function btn(){NG.set('nF',S.fix);$('tF').disabled=S.fix<1||S.end;}
+function layout(w,h){W=w;H=h;if(!S)return;var wide=w/h>1.15,top=wide?74:66+h*.2,bot=74,aw=Math.min(w-20,wide?w*.5:w),ah=h-top-bot,s=Math.min(aw/S.c,ah/S.r,86);g={s:s,x:(wide?w*.7:w/2)-s*S.c/2,y:top+(ah-s*S.r)/2,wide:wide,sk:wide?[0,h*.12,w*.42,h*.76]:[0,56,w,h*.2+6]};}
+/* ---- 夜景：建物の窓を順番にともす ---- */
+var bl=[],ref=null;
+function city(seed){var r=NG.seed(seed+9);bl=[];for(var l=0;l<3;l++){var x=-.02;while(x<1.02){var w=.03+r()*.055+(l===2?.012:0),h=(l===0?.35:l===1?.28:.16)+r()*(l===0?.55:l===1?.42:.26);if(l===0&&r()<.12)h=.95;bl.push({l:l,x:x,w:w,h:h,tp:Math.floor(r()*5),on:r(),sd:r()*999|0,c:r()});x+=w+(r()<.25?.012:.002);}}bl.sort(function(a,b){return a.l-b.l;});}
+function skyline(c,x,y,w,h,k,t,th,full){ /* k: ともった割合 0〜1 */
+  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();var g0=c.createLinearGradient(0,y,0,y+h*.8);g0.addColorStop(0,th[0]);g0.addColorStop(1,K.mix(th[0],th[1],.35+.65*k));c.fillStyle=g0;c.fillRect(x,y,w,h);var r=NG.seed(31),i,by=y+h*.8;
+  for(i=0;i<60;i++){c.fillStyle='rgba(255,255,255,'+(.2+r()*.5)*(1-k*.6)+')';c.fillRect(x+r()*w,y+r()*h*.5,1.4,1.4);}
+  var mx=x+w*.8,my=y+h*.17,mr=Math.min(w,h)*.055;c.fillStyle='#fff3cf';c.beginPath();c.arc(mx,my,mr,0,TAU);c.fill();NG.glow(c,mx,my,mr*4,'#fff0c0',.4);NG.glow(c,x+w*.5,by,w*.55,th[2].length===7?th[2]:'#ffcf7a',.42*k);
+  var bh=h*.7;bl.forEach(function(b){var bx=x+b.x*w,bw=b.w*w,hh=b.h*bh,ty=by-hh,on=L((k-b.on*.92)*14,0,1),base=['#141a34','#10142a','#0a0d1c'][b.l];c.fillStyle=K.mix(base,'#3a3a5a',on*.22);
+    c.fillRect(bx,ty,bw,hh);if(b.tp===0){c.beginPath();c.moveTo(bx,ty);c.lineTo(bx+bw/2,ty-bw*.6);c.lineTo(bx+bw,ty);c.fill();}else if(b.tp===1){c.fillRect(bx+bw*.25,ty-bw*.3,bw*.5,bw*.3);c.fillRect(bx+bw*.48,ty-bw*.9,Math.max(1,bw*.05),bw*.7);if(on>.5){c.fillStyle='rgba(255,70,70,'+(.5+.5*Math.sin(t*3+b.sd))+')';c.fillRect(bx+bw*.45,ty-bw*.95,2.5,2.5);}}else if(b.tp===2){c.beginPath();c.arc(bx+bw/2,ty,bw/2,Math.PI,0);c.fill();}
+    var u=Math.max(3.4,Math.min(w,900)*.0062)*(full?1.15:1),q=NG.seed(b.sd+5),cl=[th[2],'#fff0c8','#cfe6ff',th[2]];for(var yy=ty+u;yy<by-u;yy+=u*1.75)for(var xx=bx+u*.7;xx<bx+bw-u;xx+=u*1.6){var o=q(),lit=o<.62&&on>o;c.fillStyle=lit?cl[Math.floor(q()*4)]:'rgba(255,255,255,.035)';if(lit)c.globalAlpha=.45+q()*.55;c.fillRect(xx,yy,u*.8,u);c.globalAlpha=1;}
+    if(on>.6&&b.tp===3&&b.l>0){NG.glow(c,bx+bw/2,ty+u*2,bw*.8,b.c<.5?'#ff5a9a':'#5ad0ff',.7);c.fillStyle=b.c<.5?'#ff8ab8':'#9fe6ff';c.fillRect(bx+bw*.15,ty+u,bw*.7,u*1.1);}});
+  /* 川に映る明かり */var wy=by;c.fillStyle='#060814';c.fillRect(x,wy,w,h);c.save();c.globalAlpha=.75*k+.05;for(i=0;i<46;i++){var a=r()*w,l=h*(.02+r()*.13);c.fillStyle=[th[2],'#ff8ab8','#8fd6ff','#fff0c8'][i%4];c.globalAlpha=(.12+r()*.3)*k;c.fillRect(x+a+Math.sin(t*1.5+i)*2,wy+2+r()*h*.05,2.4,l);}c.restore();
+  if(k>.5){c.strokeStyle=K.rgba('#ffe0a0',.8*(k-.5)*2);c.lineWidth=1.5;c.beginPath();for(i=0;i<=40;i++){var z=i/40;c.lineTo(x+z*w,by-h*.03-Math.abs(Math.sin(z*Math.PI*3))*h*.07);}c.stroke();c.fillStyle='#ffe9b0';for(i=0;i<=24;i++)c.fillRect(x+i/24*w-1,by-h*.02,2.2,2.2);}
+  c.restore();}
+/* ---- マスの絵 ---- */
+function cell(c,q,x,y,s,src,t){
+  var p=s*.05,on=q.lit;NG.rr(c,x+p,y+p,s-p*2,s-p*2,s*.13);var gg=c.createLinearGradient(0,y,0,y+s);gg.addColorStop(0,on?'#2a2f5c':'#1a1f3c');gg.addColorStop(1,on?'#1c2046':'#12162c');c.fillStyle=gg;c.fill();c.strokeStyle=q.pin?'rgba(255,209,102,.75)':'rgba(255,255,255,.07)';c.lineWidth=q.pin?2:1;c.stroke();
+  /* 街区のすみの小さな建物 */var r=NG.seed(q.sd*9999|0);[[.17,.17],[.83,.17],[.17,.83],[.83,.83]].forEach(function(k){if(r()<.3)return;var w=s*(.10+r()*.07),h=s*(.10+r()*.07),X=x+k[0]*s-w/2,Y=y+k[1]*s-h/2;c.fillStyle='rgba(0,0,0,.35)';c.fillRect(X+2,Y+2,w,h);c.fillStyle=on?'#4a4f82':'#262b4c';c.fillRect(X,Y,w,h);if(on>.5){c.fillStyle='#ffe2a0';c.fillRect(X+w*.25,Y+h*.25,w*.22,h*.22);c.fillRect(X+w*.58,Y+h*.55,w*.22,h*.22);}});
+  c.save();c.translate(x+s/2,y+s/2);c.rotate(-q.a*Math.PI/2);c.lineCap='round';
+  function lines(col,w){c.strokeStyle=col;c.lineWidth=w;c.beginPath();var n=deg(q.m);for(var d=0;d<4;d++)if(q.m>>d&1){if(n===2&&(q.m===5||q.m===10||true)&&n===2)continue;c.moveTo(0,0);c.lineTo(DX[d]*s*.5,DY[d]*s*.5);}if(n===2){var e=[];for(d=0;d<4;d++)if(q.m>>d&1)e.push(d);c.moveTo(DX[e[0]]*s*.5,DY[e[0]]*s*.5);c.quadraticCurveTo(0,0,DX[e[1]]*s*.5,DY[e[1]]*s*.5);}c.stroke();}
+  c.lineCap='butt';lines('#070914',s*.2);lines(K.mix('#3c4468','#ffb52e',on),s*.115);if(on>.05){c.globalCompositeOperation='lighter';lines('rgba(255,190,70,'+.28*on+')',s*.3);c.globalCompositeOperation='source-over';lines('rgba(255,246,214,'+on+')',s*.045);}
+  if(on>.6){/* 流れる電気 */var ds=[];for(var d=0;d<4;d++)if(q.m>>d&1)ds.push(d);var k=(t*.9+q.sd)%1,e=ds[Math.floor(q.sd*7+t*.9)%ds.length];c.fillStyle='#fff';c.beginPath();c.arc(DX[e]*s*.5*k,DY[e]*s*.5*k,s*.035,0,TAU);c.fill();}
+  c.restore();var X=x+s/2,Y=y+s/2;
+  if(src){NG.glow(c,X,Y,s*.75,'#ffd166',.55+.15*Math.sin(t*4));c.fillStyle='#ffd166';c.beginPath();c.arc(X,Y,s*.25,0,TAU);c.fill();c.fillStyle='#2a1c04';c.beginPath();var z=s*.16;c.moveTo(X+z*.25,Y-z*1.1);c.lineTo(X-z*.75,Y+z*.2);c.lineTo(X-z*.05,Y+z*.2);c.lineTo(X-z*.3,Y+z*1.1);c.lineTo(X+z*.75,Y-z*.25);c.lineTo(X+z*.05,Y-z*.25);c.fill();}
+  else if(deg(q.m)===1)tower(c,X,Y,s,q,on,t);
+  else if(deg(q.m)>2){c.fillStyle=K.mix('#4a5278','#fff3cf',on);c.beginPath();c.arc(X,Y,s*.09,0,TAU);c.fill();}
+  if(q.pin){c.fillStyle='#ffd166';c.beginPath();c.arc(x+s*.86,y+s*.14,s*.055,0,TAU);c.fill();}}
+function tower(c,X,Y,s,q,on,t){if(on>.3)NG.glow(c,X,Y-s*.08,s*.62,['#ffd166','#ff9fc0','#9fd8ff','#ffd166','#b8ffd0'][q.tp],.5*on);var w=s*.36,h=s*(.46+q.tp*.035),x=X-w/2,y=Y+s*.2-h;c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.ellipse(X+3,Y+s*.2,w*.62,s*.07,0,0,TAU);c.fill();
+  var body=K.mix(['#39406a','#403a62','#33466a','#3a3f5e','#34485a'][q.tp],['#7a6a80','#8a5a78','#5a7aa0','#84705a','#5a8878'][q.tp],on);c.fillStyle=body;c.fillRect(x,y,w,h);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x+w*.7,y,w*.3,h);c.fillStyle=body;if(q.tp===0){c.beginPath();c.moveTo(x-w*.08,y);c.lineTo(X,y-s*.13);c.lineTo(x+w*1.08,y);c.fill();}else if(q.tp===1){c.beginPath();c.arc(X,y,w/2,Math.PI,0);c.fill();}else if(q.tp===2){c.fillRect(X-w*.22,y-s*.07,w*.44,s*.08);c.fillRect(X-1,y-s*.17,2,s*.11);}else{c.fillRect(x-w*.06,y-s*.02,w*1.12,s*.04);}
+  var cl=['#ffe08a','#ffc0d8','#cfeaff','#ffe9b0','#d8ffe6'][q.tp],n=3,m=4;for(var i=0;i<n;i++)for(var j=0;j<m;j++){var o=(q.sd*37+i*.31+j*.53)%1;c.fillStyle=on>o*.8+.1?cl:'rgba(0,0,0,.35)';c.fillRect(x+w*(.12+i*.28),y+h*(.12+j*.21),w*.19,h*.12);}}
+function hit(p){var x=Math.floor((p.x-g.x)/g.s),y=Math.floor((p.y-g.y)/g.s);return x<0||y<0||x>=S.c||y>=S.r?-1:y*S.c+x;}
+function turn(i){var q=S.g[i];if(S.end||S.fxing)return;if(q.pin){A.tone(200,.08,'triangle',.08);q.jg=.25;return;}q.m=rot(q.m,1);q.a+=1;S.mv++;A.click();A.tone(300,.05,'sine',.07,0,420);if(flow())win();}
+function pin(i){var q=S.g[i];q.pin=q.pin?0:1;A.tone(q.pin?900:600,.08,'sine',.09);if(navigator.vibrate)try{navigator.vibrate(15);}catch(e){}}
+function fix(){if(!S||S.end||S.fix<1)return;/* 発電所に近い、向きのちがうマスから直す */var b=-1,bd=1e9,sx=S.src%S.c,sy=S.src/S.c|0;S.g.forEach(function(q,i){if(q.m!==q.s){var d=Math.abs(i%S.c-sx)+Math.abs((i/S.c|0)-sy);if(d<bd){bd=d;b=i;}}});if(b<0)return;var q=S.g[b],k=1;while(rot(q.m,k)!==q.s)k++;q.m=q.s;q.a+=k;q.pin=1;S.fix--;S.used++;var x=g.x+(b%S.c+.5)*g.s,y=g.y+((b/S.c|0)+.5)*g.s;P.burst(x,y,22,['#ffd166','#ffffff'],{sp:180});P.ring(x,y,6,g.s*.8,'#ffd166');A.good();btn();if(flow())win();}
+function win(){S.end=1;btn();var s=NG.store,n=S.n0,st=S.used?(S.mv<=S.par*1.3?2:1):S.mv<=S.par+Math.max(2,S.par*.08)?3:S.mv<=S.par*1.45+3?2:1;if(S.day){s.dd=S.day;s.dn=(s.dn||0)+1;}else{if(n===s.lv)s.lv=n+1;(s.stars=s.stars||{})[n]=Math.max(s.stars[n]||0,st);}s.save();A.win();
+  NG.after(NG.FAST?.3:1.1,function(){S.vt=1;A.tone(196,2.4,'sine',.14);A.tone(294,2.4,'sine',.1,.1);A.tone(392,2.6,'triangle',.07,.2);A.tone(587,2.8,'sine',.06,.35);NG.ban('夜景が完成',S.nm,2.6);for(var i=0;i<9;i++)NG.after(.5+i*.32,function(){var x=NG.rnd(W*.12,W*.88),y=NG.rnd(H*.14,H*.4),c=K.pick(['#ffd166','#ff7fb0','#7fe0ff','#b8ff9f','#ffffff']);P.burst(x,y,34,[c,'#ffffff'],{sp:230,g:120,life:1.2,drag:1.6});P.ring(x,y,4,60,c);A.noise(.35,.10,500,.6,'lowpass',.1,100);});});
+  NG.after(NG.FAST?1:4.4,function(){NG.result({rank:'★'.repeat(st)+'<span style="opacity:.25">'+'★'.repeat(3-st)+'</span>',title:S.day?'今夜の一枚':'エリア'+n+'　'+S.nm,big:S.mv+' 回転',rows:[['目安の回転数',S.par+'回'],['ともした明かり',S.g.filter(function(q){return deg(q.s)===1;}).length+'棟'],['応急修理',S.used+'回']],text:S.day?'明日の夜には、また新しい街が待っています。':'',score:n,next:S.day?{t:'エリア'+s.lv+'へ',fn:function(){NG.play(s.lv);}}:{t:'次のエリアへ',fn:function(){NG.play(n+1);}},share:'シティライト '+(S.day?'今夜の一枚':'エリア'+n+'「'+S.nm+'」')+'の夜景を'+S.mv+'回転で完成！ '+'★'.repeat(st)});});}
+function update(dt){S.t+=dt;P.step(dt);S.g.forEach(function(q){q.a+=(0-q.a)*Math.min(1,dt*18);if(q.jg>0)q.jg-=dt;if(q.on){if(q.dl>0)q.dl-=dt;else q.lit=Math.min(1,q.lit+dt*5);}else{q.lit=Math.max(0,q.lit-dt*7);q.dl=0;}if(q.ping!=null){q.ping-=dt;if(q.ping<=0){q.ping=null;A.tone(1046+q.tp*130,.25,'sine',.05);}}});
+  S.k+=(S.n/S.g.length-S.k)*Math.min(1,dt*3);if(S.vt)S.vw=Math.min(1,S.vw+dt*1.1);if(S.press){S.press.t+=dt;if(S.press.t>.42&&!S.press.done){S.press.done=1;pin(S.press.i);}}
+  NG.set('hA',S.day?'DAILY':'AREA');NG.set('hSt',S.day?'🌙':S.n0);NG.set('hN',S.nm);NG.bar('hP',S.n/S.g.length);NG.set('hM',S.mv+'<span style="font-size:12px;opacity:.6">/'+S.par+'</span>');}
+function draw(c,w,h,dt,t){if(!S)return;var g1=c.createLinearGradient(0,0,0,h);g1.addColorStop(0,'#0a0c1e');g1.addColorStop(1,'#070812');c.fillStyle=g1;c.fillRect(-20,-20,w+40,h+40);
+  if(S.vw<1){skyline(c,g.sk[0],g.sk[1],g.sk[2],g.sk[3],S.k,t,S.th);if(!g.wide){var f=c.createLinearGradient(0,g.sk[1]+g.sk[3]-24,0,g.sk[1]+g.sk[3]);f.addColorStop(0,'rgba(8,10,24,0)');f.addColorStop(1,'#090b1b');c.fillStyle=f;c.fillRect(0,g.sk[1]+g.sk[3]-24,w,25);}
+    S.g.forEach(function(q,i){if(q.a>.02)return;var j=q.jg>0?Math.sin(q.jg*60)*3:0;cell(c,q,g.x+i%S.c*g.s+j,g.y+(i/S.c|0)*g.s,g.s,i===S.src,t);});S.g.forEach(function(q,i){if(q.a<=.02)return;cell(c,q,g.x+i%S.c*g.s,g.y+(i/S.c|0)*g.s,g.s,i===S.src,t);});}
+  if(S.vw>0){c.save();c.globalAlpha=NG.ease(S.vw);skyline(c,0,0,w,h,1,t,S.th,true);c.restore();}
+  P.draw(c);NG.vig(c,w,h,.35);}
+function art(c,w,h){var o=bl;city(4242);skyline(c,0,0,w,h,.86,1,TH[0],true);bl=o;var s=h*.23;[[3,0],[5,1],[1,2]].forEach(function(z,i){var q={m:[6,14,8][i],a:0,lit:1,tp:[0,2,1][i],sd:.3+i*.2,pin:0};cell(c,q,w*.04+i*s*1.0,h*.72,s,false,.4);});NG.vig(c,w,h,.5);}
+function today(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
+$('tF').onclick=fix;$('bDay').onclick=function(){A.click();NG.play({day:today()});};
+NG.game({id:'nightview',key:'noir_nightview_v1',def:{lv:1,stars:{}},music:{bpm:76,drum:0,ch:[[41,53,57,60,64],[38,50,53,57,60],[43,55,58,62,65],[36,48,52,55,59]],lead:.5,vol:.55,pad:'sine'},
+ resize:layout,art:art,stat:function(s){var n=0;for(var k in s.stars||{})n+=s.stars[k];return'エリア <b>'+s.lv+'</b>　星 <b>'+n+'</b>'+(s.dd===today()?'　今夜の一枚 <b>完成</b>':'');},onTitle:function(){begin(NG.store.lv);},again:function(){return S.day?{day:S.day}:S.n0;},
+ start:function(a){if(a&&a.day)begin(0,a.day);else begin(a||NG.store.lv);if(S.n0===1)NG.ban('AREA 1','⚡から、すべてのマスへつなごう',1.8);else NG.ban(S.day?'今夜の一枚':'AREA '+S.n0,S.day?'毎晩0時に新しい街へ':S.nm,1.1);},
+ idle:function(dt){S.t+=dt;S.k=.35;},update:update,draw:draw,
+ down:function(p){if(S.end||S.press)return;var i=hit(p);if(i<0)return;if(p.b===2){pin(i);return;}S.press={i:i,t:0,id:p.id,x:p.x,y:p.y};},move:function(p){if(S.press&&p.id===S.press.id&&Math.hypot(p.x-S.press.x,p.y-S.press.y)>g.s*.6)S.press=null;},up:function(p){if(!S||!S.press||p.id!==S.press.id)return;var q=S.press;S.press=null;if(NG.state==='play'&&!q.done)turn(q.i);},
+ get S(){return S;},get geo(){return g;},turn:turn,rot:rot});
+})();
+</script>
+</body>
+</html>
