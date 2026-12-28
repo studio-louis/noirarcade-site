@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ミッドナイト・フローリスト｜同じ花を3つ集める無料タイルパズル | NOIR ARCADE</title>
+<meta name="description" content="重なった花のタイルから、同じ花を3つ集めて花束を作る無料のマッチパズル。必ず解ける配置だけを出題します。12種の花と花言葉を集めて、深夜の花屋を開こう。スマホとPCで、登録なしで遊べます。">
+<link rel="canonical" href="https://noirarcade.com/games/florist/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ミッドナイト・フローリスト｜同じ花を3つ集める無料タイルパズル">
+<meta property="og:description" content="重なったタイルから同じ花を3つ集めて、花束に。必ず解ける配置だけの、深夜の花屋のマッチパズル。">
+<meta property="og:url" content="https://noirarcade.com/games/florist/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/florist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/games/florist/#game","name":"ミッドナイト・フローリスト","url":"https://noirarcade.com/games/florist/","description":"重なったタイルから同じ花を3つ集めて、花束に。必ず解ける配置だけの、深夜の花屋のマッチパズル。","image":"https://noirarcade.com/assets/og/florist.jpg","inLanguage":"ja","genre":["パズル","タイルマッチ"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 全年齢","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"author":{"@id":"https://noirarcade.com/#org"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png","email":"contact@noirarcade.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"ミッドナイト・フローリスト","item":"https://noirarcade.com/games/florist/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<link rel="stylesheet" href="/assets/ng/ng.css?v=1">
+<style>
+:root{--acc:#ff8fb3}
+.book{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:min(400px,100%)}
+.book div{border:1px solid var(--line);border-radius:10px;padding:4px 2px 5px;font-size:10px;line-height:1.35;color:var(--dim)}.book canvas{width:42px;height:42px;display:block;margin:0 auto}.book b{display:block;color:var(--ink);font-size:10.5px;font-weight:700}
+.tools{position:absolute;left:0;right:0;bottom:0;padding:0 8px calc(env(safe-area-inset-bottom) + 10px);display:none;gap:7px;justify-content:center;z-index:12;pointer-events:none}
+.playing .tools{display:flex}.tools button{pointer-events:auto;border:1.5px solid rgba(255,255,255,.2);border-radius:14px;padding:8px 11px;background:rgba(34,14,28,.88);font-size:12.5px;font-weight:700;white-space:nowrap}
+@media (max-height:500px) and (orientation:landscape){.tools{left:50%}}
+.tools b{font-family:var(--disp);color:var(--acc);font-size:16px;margin-left:3px}.tools button:disabled{opacity:.35}
+</style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="hud" id="hud">
+<div class="c"><small>ORDER</small><b id="hSt">1</b></div>
+  <div class="c" style="flex:1;max-width:230px;text-align:center"><small id="hN" style="color:#fff;font-size:12px;letter-spacing:0;line-height:1.5"></small></div>
+  <div class="c r"><small>LEFT</small><b id="hL" class="a"></b></div>
+  <button class="pz" id="bPause" aria-label="一時停止">II</button>
+</div>
+<div class="ban" id="ban"></div>
+<div class="tools"><button id="tU">↩ もどす<b id="nU">2</b></button><button id="tS">🔀 まぜる<b id="nS">1</b></button><button id="tO">🧺 とりだす<b id="nO">1</b></button></div>
+<div class="screen" id="sTitle">
+  <a class="back" href="/">‹ NOIR ARCADE</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">FLOWERS AFTER DARK</div>
+  <h1>ミッドナイト・<br>フローリスト</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495" role="img" aria-label="深夜の花屋に並ぶ、バラやユリの花のタイルと花束"></canvas></div>
+  <p>午前0時に開く、小さな花屋。<br>訳ありの客が、今夜も花束を待っている。</p>
+  <div class="row"><button class="btn main" id="bStart">店を開ける</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <div class="book" id="book" aria-label="集めた花"></div>
+  <div class="stat" id="tStat"></div>
+  <p class="ageline"><span class="rate">全年齢</span>　どなたでも遊べます</p>
+  <a class="artlink" href="/column/rose-meaning/"><small>READ</small>読みもの「バラの本数と色の意味」</a>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>ミッドナイト・フローリストの遊び方</h2>
+    <ol><li>明るく見えている花のタイルをタップすると、下の作業台に移ります。上に重なっているタイルは、どかすまで取れません。</li><li>作業台に同じ花が3つそろうと、花束に加わって消えます。</li><li>作業台は7つまで。いっぱいになると失敗です。</li><li>すべてのタイルを取ると花束が完成し、お客さんに渡せます。</li><li>困ったら「もどす」「まぜる」「とりだす（作業台の3つを横によける）」を使えます。</li></ol>
+    <p>PC：マウスでクリック、Zでもどす ／ Pで一時停止</p>
+    <p>ジャンル：パズル・タイルマッチ ／ プレイ時間：1面2〜4分 ／ 対象年齢：全年齢 ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/">NOIR ARCADEのほかのゲームを見る</a></p>
+  </details>
+</div>
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+    <div class="st"><i>🌹</i><div><b>明るい花をタップ</b><span>上に何も重なっていない花だけ取れる。取った花は<em>作業台</em>へ。</span></div></div>
+    <div class="st"><i>💐</i><div><b>同じ花を3つ</b><span>3つそろうと<em>花束</em>になって消える。</span></div></div>
+    <div class="st"><i>⚠️</i><div><b>作業台は7つまで</b><span>いっぱいになると失敗。<em>あと1つで3つ</em>の花を優先しよう。</span></div></div>
+    <div class="st"><i>🧺</i><div><b>道具で切りぬける</b><span>もどす、まぜる、とりだす。<em>1つの注文で使える数</em>は決まっている。</span></div></div>
+  </div>
+  <button class="btn main" id="bHowOk">わかった</button>
+</div>
+<div class="screen" id="sPause">
+  <div class="sub">PAUSED</div>
+  <h2>一時停止</h2>
+  <button class="btn main" id="bRes">続ける</button>
+  <div class="row"><button class="btn ghost" id="bRe">最初から</button><button class="btn ghost" id="bQuit">タイトルへ</button></div>
+</div>
+<div class="screen" id="sRes">
+  <div class="rank" id="rRank"></div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rBig"></div>
+  <p id="rText"></p>
+  <div class="rows" id="rRows"></div>
+  <div class="row"><button class="btn main" id="bNext"></button><button class="btn main" id="bAgain">もう一度</button></div>
+  <div class="row"><button class="btn ghost" id="bShare">結果をシェア</button><button class="btn ghost" id="bTitle">タイトルへ</button></div>
+  <a class="artlink" href="/column/rose-meaning/"><small>READ</small>読みもの「バラの本数と色の意味」</a>
+  <div class="nx"><a href="/games/cellar/">セラー・ソート<small>ワインを注ぎ分ける色そろえパズル</small></a><a href="/games/jewel/">ジュエル・フォール<small>宝石をくっつける合体パズル</small></a></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<script src="/assets/cg/kit.js"></script>
+<script src="/assets/ng/ng.js?v=2"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,A=NG.snd,P=new NG.Parts(360),L=K.clamp,W=0,H=0,S=null,TAU=Math.PI*2,g={};
+/* 花：[名前, 花言葉, 描き方, 色1, 色2] */
+var FL=[['赤いバラ','愛情','rose','#e0243f','#7a0c1e'],['白いユリ','純粋','lily','#ffffff','#c8d8b0'],['ひまわり','あこがれ','sun','#ffc21f','#6a3a10'],['すみれ','誠実','viola','#7a4ae0','#ffd84a'],['桜','精神の美','saku','#ffb8d0','#ff6a9a'],['青いバラ','夢かなう','rose','#3f7bff','#122a7a'],['チューリップ','思いやり','tulip','#ff7a2f','#c23a10'],['ダリア','華麗','dahl','#c23ad0','#5a0f6a'],['黄色いバラ','友情','rose','#ffd23f','#a86a10'],['椿','控えめな美しさ','camel','#ff4a5a','#ffe07a'],['あじさい','家族','hyd','#6fb8ff','#a88aff'],['デイジー','希望','daisy','#ffffff','#ffc21f'],['蘭','優雅','orchid','#ff9ae0','#c2208a'],['カーネーション','感謝','carn','#ff6f91','#c22a55']];
+var GU=[['雨にぬれた探偵','「相棒の墓に。湿っぽくないやつを」'],['終電をのがした会社員','「けんかした妻に、朝までに渡したくて」'],['クラブの歌い手','「今夜で引退する先輩へ」'],['無口な運び屋','「…娘の、誕生日だ」'],['夜勤明けの看護師','「がんばった自分に、ひとつ」'],['片思いのバーテンダー','「カウンターの右はしの人に」'],['老いた手品師','「昔の助手に、最後の種明かしを」'],['若い刑事','「母の日を、また忘れました」'],['引っ越し前夜の作家','「この街に、お礼がしたい」'],['仮面の貴婦人','「差出人の名前は、書かないで」'],['タクシー運転手','「乗せたお客さんが、忘れていった恋に」'],['路地の猫（代理の少年）','「いつもごはんをくれる人へ」']];
+var SPR={};
+function mx(a,b,k){function p(s){if(s[0]==='#')return[1,3,5].map(function(i){return parseInt(s.substr(i,2),16);});return s.match(/[\d.]+/g).slice(0,3).map(Number);}a=p(a);b=p(b);return'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*k);}).join(',')+')';}
+function fl(i,px){var k=i+'_'+px;if(SPR[k])return SPR[k];var v=document.createElement('canvas');v.width=v.height=px;var c=v.getContext('2d');c.translate(px/2,px/2);c.scale(px/100,px/100);flower(c,FL[i]);return SPR[k]=v;}
+function pet(c,n,r0,r1,w,col,off,sh){for(var i=0;i<n;i++){c.save();c.rotate(i/n*TAU+(off||0));var g=c.createLinearGradient(0,-r0,0,-r1);g.addColorStop(0,mx(col,'#000000',sh==null?.35:sh));g.addColorStop(1,col);c.fillStyle=g;c.beginPath();c.moveTo(0,-r0);c.bezierCurveTo(-w,-r0-(r1-r0)*.35,-w*.8,-r1,0,-r1);c.bezierCurveTo(w*.8,-r1,w,-r0-(r1-r0)*.35,0,-r0);c.fill();c.strokeStyle='rgba(0,0,0,.12)';c.lineWidth=.8;c.stroke();c.restore();}}
+function dot(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
+function leaf(c,a,l,w){c.save();c.rotate(a);var g=c.createLinearGradient(0,0,0,-l);g.addColorStop(0,'#1e5a34');g.addColorStop(1,'#5aa85a');c.fillStyle=g;c.beginPath();c.moveTo(0,-10);c.quadraticCurveTo(-w,-l*.55,0,-l);c.quadraticCurveTo(w,-l*.55,0,-10);c.fill();c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=1;c.beginPath();c.moveTo(0,-14);c.lineTo(0,-l+4);c.stroke();c.restore();}
+function flower(c,f){var t=f[2],a=f[3],b=f[4],i,g;
+  if(t==='rose'){leaf(c,2.3,48,13);leaf(c,-2.2,47,13);for(i=0;i<5;i++){c.save();c.rotate(i/5*TAU);dot(c,0,-19,20,mx(a,b,.35));c.strokeStyle=mx(a,b,.75);c.lineWidth=1.4;c.beginPath();c.arc(0,-19,19.5,3.5,5.9);c.stroke();c.restore();}for(i=0;i<5;i++){c.save();c.rotate(i/5*TAU+.6);dot(c,0,-11,16,mx(a,'#ffffff',.06));c.strokeStyle=mx(a,b,.6);c.lineWidth=1.5;c.beginPath();c.arc(0,-11,15.5,3.4,6);c.stroke();c.restore();}dot(c,0,0,15,a);c.strokeStyle=b;c.lineWidth=2;c.lineCap='round';c.beginPath();for(i=0;i<46;i++){var r=13*(1-i/50),q=i*.32;c.lineTo(Math.cos(q)*r,Math.sin(q)*r);}c.stroke();dot(c,-10,-14,5,'rgba(255,255,255,.22)');}
+  else if(t==='lily'){pet(c,3,4,46,15,'#e9efe0',Math.PI/3,.12);pet(c,3,4,48,16,a,0,.12);for(i=0;i<6;i++){c.save();c.rotate(i/6*TAU);c.strokeStyle='rgba(150,180,110,.7)';c.lineWidth=1.3;c.beginPath();c.moveTo(0,-6);c.lineTo(0,-34);c.stroke();c.restore();}for(i=0;i<6;i++){c.save();c.rotate(i/6*TAU+.26);c.strokeStyle='#a8c070';c.lineWidth=1.4;c.beginPath();c.moveTo(0,0);c.lineTo(0,-20);c.stroke();c.fillStyle='#c8641a';c.beginPath();c.ellipse(0,-21,2.2,4.2,1.2,0,TAU);c.fill();c.restore();}dot(c,0,0,5,'#a8c070');}
+  else if(t==='sun'){pet(c,16,14,47,6.5,mx(a,'#c85a00',.3),.2,.2);pet(c,16,14,45,6.5,a,0,.25);dot(c,0,0,19,b);for(i=0;i<60;i++){var ph=i*2.4,rr=Math.sqrt(i)*2.25;dot(c,Math.cos(ph)*rr,Math.sin(ph)*rr,1.2,i%2?'#a86a28':'#3a1c06');}}
+  else if(t==='viola'){leaf(c,2.7,46,12);[[-17,-22,18],[17,-22,18]].forEach(function(p){dot(c,p[0],p[1],p[2],mx(a,'#1a0a4a',.3));});[[-21,4,17],[21,4,17]].forEach(function(p){dot(c,p[0],p[1],p[2],a);});c.fillStyle=mx(a,'#ffffff',.18);c.beginPath();c.ellipse(0,22,23,19,0,0,TAU);c.fill();c.strokeStyle='#2a1060';c.lineWidth=1.6;for(i=-2;i<=2;i++){c.beginPath();c.moveTo(i*2,6);c.lineTo(i*6,24-Math.abs(i)*3);c.stroke();}c.beginPath();c.moveTo(-6,3);c.lineTo(-18,5);c.moveTo(6,3);c.lineTo(18,5);c.stroke();dot(c,0,2,6.5,b);dot(c,0,3,2.6,'#e07a10');}
+  else if(t==='saku'){for(i=0;i<5;i++){c.save();c.rotate(i/5*TAU);g=c.createLinearGradient(0,0,0,-46);g.addColorStop(0,b);g.addColorStop(.5,a);g.addColorStop(1,'#fff0f6');c.fillStyle=g;c.beginPath();c.moveTo(0,-2);c.bezierCurveTo(-25,-18,-21,-46,-6,-46);c.lineTo(0,-39);c.lineTo(6,-46);c.bezierCurveTo(21,-46,25,-18,0,-2);c.fill();c.restore();}for(i=0;i<10;i++){c.save();c.rotate(i/10*TAU+.2);c.strokeStyle='#e04a80';c.lineWidth=1.1;c.beginPath();c.moveTo(0,0);c.lineTo(0,-15-i%2*4);c.stroke();dot(c,0,-16-i%2*4,2,'#ffd84a');c.restore();}}
+  else if(t==='tulip'){leaf(c,2.55,48,9);leaf(c,-2.55,48,9);c.strokeStyle='#3a8a4a';c.lineWidth=4;c.beginPath();c.moveTo(0,16);c.lineTo(0,48);c.stroke();g=c.createLinearGradient(0,-44,0,24);g.addColorStop(0,mx(a,'#ffffff',.25));g.addColorStop(1,b);c.fillStyle=mx(b,'#000000',.1);c.beginPath();c.moveTo(-17,-38);c.lineTo(0,-20);c.lineTo(17,-38);c.lineTo(20,10);c.lineTo(-20,10);c.fill();c.fillStyle=g;c.beginPath();c.moveTo(-30,-36);c.bezierCurveTo(-36,4,-24,24,0,24);c.bezierCurveTo(-4,0,-12,-20,-30,-36);c.fill();c.beginPath();c.moveTo(30,-36);c.bezierCurveTo(36,4,24,24,0,24);c.bezierCurveTo(4,0,12,-20,30,-36);c.fill();c.beginPath();c.moveTo(0,-45);c.bezierCurveTo(-26,-20,-18,22,0,24);c.bezierCurveTo(18,22,26,-20,0,-45);c.fill();c.strokeStyle='rgba(120,20,0,.35)';c.lineWidth=1.4;c.stroke();}
+  else if(t==='dahl'){pet(c,14,8,47,7.5,mx(a,b,.45),0,.4);pet(c,12,6,38,7.5,mx(a,b,.15),.2,.4);pet(c,10,4,28,7,mx(a,'#ffffff',.12),.1,.4);pet(c,8,1,17,5.5,mx(a,'#ffffff',.34),.3,.3);dot(c,0,0,4,'#ffd84a');}
+  else if(t==='camel'){leaf(c,2.1,49,14);leaf(c,-2.1,49,14);leaf(c,0,49,14);for(i=0;i<6;i++){c.save();c.rotate(i/6*TAU);g=c.createRadialGradient(0,-8,3,0,-20,26);g.addColorStop(0,'#a8122a');g.addColorStop(1,a);dot(c,0,-20,19,g);c.strokeStyle='rgba(120,0,20,.35)';c.lineWidth=1.2;c.beginPath();c.arc(0,-20,18.5,3.3,6.1);c.stroke();c.restore();}dot(c,0,0,12,'#fff2c8');for(i=0;i<16;i++){q=i/16*TAU;dot(c,Math.cos(q)*9.5,Math.sin(q)*9.5,2.6,b);}dot(c,0,0,4,'#e0a020');}
+  else if(t==='hyd'){leaf(c,2.4,50,15);leaf(c,-2.4,50,15);var ps=[[0,0],[-20,-6],[20,-6],[-11,-24],[11,-24],[-13,15],[13,15],[-31,8],[31,8],[0,-38],[0,29],[-28,-22],[28,-22]];ps.reverse().forEach(function(p,j){var cl=mx(j%3?a:b,j%2?'#ffffff':'#2a2a8a',.18);c.save();c.translate(p[0],p[1]);c.rotate(j*.7);for(var k=0;k<4;k++){c.save();c.rotate(k*TAU/4);c.fillStyle=cl;c.beginPath();c.ellipse(0,-6.4,6,6.6,0,0,TAU);c.fill();c.strokeStyle='rgba(30,20,90,.25)';c.lineWidth=.8;c.stroke();c.restore();}dot(c,0,0,2,'#fff6c8');c.restore();});}
+  else if(t==='daisy'){pet(c,14,9,47,6.5,'#dfe6f2',.22,.1);pet(c,14,9,45,6.5,a,0,.14);dot(c,0,0,13.5,b);for(i=0;i<26;i++){q=i*2.4;rr=Math.sqrt(i)*2.3;dot(c,Math.cos(q)*rr,Math.sin(q)*rr,1.2,'#e08a10');}}
+  else if(t==='orchid'){pet(c,3,2,47,13,mx(a,'#ffffff',.3),0,.12);[-1,1].forEach(function(s){c.save();c.scale(s,1);g=c.createRadialGradient(6,-6,2,22,-8,30);g.addColorStop(0,b);g.addColorStop(.5,a);g.addColorStop(1,'#ffe2f6');c.fillStyle=g;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(8,-34,48,-32,46,-8);c.bezierCurveTo(44,14,16,14,0,0);c.fill();c.restore();});c.fillStyle=b;c.beginPath();c.moveTo(-9,2);c.quadraticCurveTo(-15,20,0,27);c.quadraticCurveTo(15,20,9,2);c.fill();dot(c,0,2,6,'#ffe07a');dot(c,-2.5,1,1.3,b);dot(c,2.5,1,1.3,b);}
+  else{c.strokeStyle='#3a8a4a';c.lineWidth=4;c.beginPath();c.moveTo(0,20);c.lineTo(0,48);c.stroke();leaf(c,2.7,47,6);leaf(c,-2.7,47,6);for(var ly=0;ly<4;ly++){var R=[40,31,22,12][ly],n=[16,13,10,7][ly];c.fillStyle=mx(ly%2?a:a,ly%2?'#ffffff':b,ly%2?.12+ly*.05:.18);c.beginPath();for(i=0;i<=n*4;i++){q=i/(n*4)*TAU+ly;rr=R+(i%2?3.2:-2.4);c.lineTo(Math.cos(q)*rr,-6+Math.sin(q)*rr*.9);}c.fill();c.strokeStyle=K.rgba(b,.5);c.lineWidth=1.1;c.stroke();}}
+}
+/* ---- 配置：層ごとに半マスずらして重ねる。取れる順に3つ組を置くので必ず解ける ---- */
+function shape(n){var r=NG.seed(n*911+3),k=n<=1?18:Math.min(108,24+Math.floor((n-1)*4.6/3)*3),cw=n<3?5:n<12?6:7,ch=n<3?5:n<12?7:8,ls=n<=1?2:Math.min(6,2+Math.floor(n/3)),T=[],used={},gd=0,l;
+  function put(x,y,z){var q=x+','+y+','+z;if(used[q])return 0;for(var a=-1;a<2;a++)for(var b=-1;b<2;b++)if(used[(x+a)+','+(y+b)+','+z])return 0;used[q]=1;T.push({x:x,y:y,z:z});return 1;}
+  while(T.length<k&&gd++<9000){l=Math.floor(Math.pow(r(),1.15)*ls);var o=l%2,pt=(n+l)%4,mx=(cw-1)*2-o*2,x=o+Math.floor(r()*(Math.floor(mx/2)+1))*2,y=o+Math.floor(r()*(ch-o))*2;if(pt===1&&Math.abs(x-(cw-1))+Math.abs(y-(ch-1))>cw+ch-3)continue;if(pt===2&&l>0&&Math.abs(x-(cw-1))<1.5)continue;if(pt===3&&l>1&&Math.abs(y-(ch-1))<1.5)continue;
+    if(put(x,y,l)&&T.length<k)put((cw-1)*2-x,y,l);}
+  while(T.length%3)T.pop();return{T:T,w:cw*2,h:ch*2};}
+function cov(a,b){return b.z>a.z&&Math.abs(a.x-b.x)<2&&Math.abs(a.y-b.y)<2;}
+function make(n){var s=shape(n),T=s.T,r=NG.seed(n*77+Date.now()%9973),kn=Math.min(14,4+Math.floor(n*.75)),pool=[],i;for(i=0;i<14;i++)pool.push(i);for(i=13;i>0;i--){var j=Math.floor(r()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t;}pool=pool.slice(0,kn);
+  for(var tr=0;tr<40;tr++){var left=T.slice(),ok=true,c=0,ord=[];T.forEach(function(q){q.f=-1;});
+    /* 手前から取れるものを順に並べ、近い順番の3枚に同じ花を割りあてる */
+    while(left.length){var op=left.filter(function(a){return!left.some(function(b){return cov(a,b);});});var q=op[Math.floor(r()*op.length)];ord.push(q);left.splice(left.indexOf(q),1);}
+    /* 作業台が7をこえない範囲で混ぜる：開いている組を最大 m 組まで */
+    var m=n<3?1:n<8?2:3,opn=[],rem=T.length/3;for(i=0;i<ord.length;i++){var must=ord.length-i,need=opn.reduce(function(a,b){return a+3-b.n;},0);if(rem>0&&opn.length<m&&(opn.length===0||r()<.5)&&must>need){var f=pool[c++%pool.length];if(opn.some(function(b){return b.f===f;}))f=pool[c++%pool.length];opn.push({f:f,n:0});rem--;}var b=opn[Math.floor(r()*opn.length)];ord[i].f=b.f;b.n++;if(b.n===3)opn.splice(opn.indexOf(b),1);}
+    if(ok&&T.every(function(q){return q.f>=0;}))return{T:T,w:s.w,h:s.h,ord:ord.map(function(q){return T.indexOf(q);})};}
+  return null;}
+function begin(n){var m=make(n);S={n:n,T:m.T,w:m.w,h:m.h,ord:m.ord,tray:[],side:[],un:2,sh:1,ou:1,used:0,t:0,end:0,got:[],hist:[],fl:[],tot:m.T.length,gu:GU[(n-1)%GU.length],bq:[],co:0,cot:0};S.T.forEach(function(t,i){t.i=i;t.st=0;t.px=0;t.py=0;t.in=-.02*i;t.sk=0;});layout(W,H);S.T.forEach(function(t){var p=home(t);t.px=p[0];t.py=p[1];t.dk=0;});block();btn();}
+function btn(){NG.set('nU',S.un);NG.set('nS',S.sh);NG.set('nO',S.ou);$('tU').disabled=S.end||S.un<1||!S.hist.length;$('tS').disabled=S.end||S.sh<1;$('tO').disabled=S.end||S.ou<1||S.tray.length<1;}
+function layout(w,h){W=w;H=h;if(!S)return;if(h<500&&w>h*1.3){/* スマホの横向き：左に花、右に作業台 */var t2=Math.min(w*.47/7,54),s2=Math.min((w*.48-14)/(S.w/2),(h-60)/(S.h/2+.35));g={s:s2,x:w*.25-s2*(S.w/2)/2,y:54+(h-60-s2*(S.h/2))/2,ts:t2,ty:h*.46,tx:w-t2*7-18};return;}var ts=Math.min((Math.min(w,560)-20)/7,60),ty=h-66-ts-26,top=74,ah=ty-top-20-ts*.5,s=Math.min((Math.min(w,620)-16)/(S.w/2),ah/(S.h/2+.35),72);g={s:s,x:w/2-s*(S.w/2)/2,y:top+(ah-s*(S.h/2))/2+8,ts:ts,ty:ty,tx:w/2-ts*3.5};}
+function home(t){return[g.x+(t.x/2+.5)*g.s,g.y+(t.y/2+.5)*g.s-t.z*g.s*.07];}
+function slot(i){return[g.tx+(i+.5)*g.ts,g.ty+g.ts*.5];}
+function sideP(i){return[g.tx+g.ts*3.5+(i-(S.side.length-1)/2)*g.ts*1.02,g.ty-g.ts*.72];}
+function block(){var a=S.T.filter(function(t){return t.st===0;});a.forEach(function(t){t.bk=a.some(function(b){return cov(t,b);})?1:0;});}
+function take(t){if(S.end||S.tray.length>=7)return;var f=t.st===3?'s':'b';if(f==='s')S.side.splice(S.side.indexOf(t),1);t.st=1;t.sk=.2;/* 同じ花のとなりに入れる */var k=-1;S.tray.forEach(function(q,i){if(q.f===t.f)k=i;});if(k<0)S.tray.push(t);else S.tray.splice(k+1,0,t);S.hist.push([t,f]);block();A.tone(520+t.f*28,.09,'triangle',.1);A.noise(.05,.06,3000);
+  var sm=S.tray.filter(function(q){return q.f===t.f;});if(sm.length===3){sm.forEach(function(q){q.st=2;});S.tray=S.tray.filter(function(q){return q.st!==2;});S.hist=S.hist.filter(function(q){return q[0].st!==2;});S.co=S.cot>0?S.co+1:1;S.cot=4;var pi=S.co;NG.after(.24,function(){match(sm,pi);});}
+  else if(S.tray.length>=7){S.end=2;NG.after(.45,lose);}
+  btn();if(S.T.every(function(q){return q.st===2||q.st===4;})){S.end=1;NG.after(.9,win);}}
+function match(sm,n){sm.forEach(function(q){q.st=4;P.burst(q.px,q.py,10,[FL[q.f][3],'#ffffff'],{sp:150,life:.7,g:120});});var m=sm[1],s=NG.store;P.ring(m.px,m.py,8,60,FL[m.f][3]);if(n>1)P.text(m.px,m.py-34,n+'連続',FL[m.f][3],20);S.bq.push(m.f);s.fl=s.fl||{};s.fl[m.f]=(s.fl[m.f]||0)+1;[0,4,7].forEach(function(k,i){A.tone(523*Math.pow(1.0595,k+Math.min(8,(n-1)*2)),.34,'triangle',.09,i*.05);});}
+function lose(){A.lose();NG.shake(10);NG.after(.7,function(){NG.result({title:'作業台がいっぱいに…',big:'あと '+S.T.filter(function(t){return t.st===0||t.st===1||t.st===3;}).length+' 枚',text:'「あと1つで3つそろう花」から取るのがコツ。花の並びは、毎回少し変わります。',rows:[['作った組',S.bq.length+'組']],score:0,share:'ミッドナイト・フローリストの注文'+S.n+'に苦戦中'});});}
+function win(){var s=NG.store,n=S.n,st=S.used===0?3:S.used===1?2:1;if(n===s.lv)s.lv=n+1;(s.stars=s.stars||{})[n]=Math.max(s.stars[n]||0,st);s.save();S.show=.001;A.win();NG.ban('花束が完成',S.gu[0]+'へ',1.8);for(var i=0;i<26;i++)NG.after(i*.09,function(){P.add({x:NG.rnd(0,W),y:-10,vx:NG.rnd(-30,30),vy:NG.rnd(60,130),life:3.4,r:4,col:FL[K.pick(S.bq)][3],g:12,drag:.1,glow:false});});
+  var cnt={};S.bq.forEach(function(f){cnt[f]=(cnt[f]||0)+3;});var tp=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}).slice(0,3);
+  NG.after(NG.FAST?.8:3,function(){NG.result({rank:'★'.repeat(st)+'<span style="opacity:.25">'+'★'.repeat(3-st)+'</span>',title:'注文 '+n+'　'+S.gu[0],big:S.bq.length*3+' 本の花束',text:S.gu[1],rows:tp.map(function(f){return[FL[f][0]+'（'+cnt[f]+'本）','<span style="font-size:14px">「'+FL[f][1]+'」</span>'];}),score:n,next:{t:'次の注文へ',fn:function(){NG.play(n+1);}},share:'ミッドナイト・フローリスト 注文'+n+'で'+S.bq.length*3+'本の花束を作った！ '+'★'.repeat(st)});});}
+function undo(){if(!S||S.end||S.un<1||!S.hist.length)return;var q=S.hist.pop(),t=q[0];S.tray.splice(S.tray.indexOf(t),1);if(q[1]==='s'){t.st=3;S.side.push(t);}else t.st=0;S.un--;S.used++;block();A.whoosh();btn();}
+function mix(){if(!S||S.end||S.sh<1)return;var a=S.T.filter(function(t){return t.st===0;}),f=K.shuf(a.map(function(t){return t.f;}));/* 作業台にある花を取りやすい所へ寄せる */a.sort(function(p,q){return p.bk-q.bk||q.z-p.z;});var need=S.tray.map(function(t){return t.f;});f.sort(function(p,q){return(need.indexOf(q)>=0)-(need.indexOf(p)>=0);});var hd=f.splice(0,Math.min(6,f.length));f=hd.concat(K.shuf(f));a.forEach(function(t,i){t.f=f[i];t.sk=.45;});S.sh--;S.used++;S.hist=[];A.noise(.4,.15,1400,.8);A.whoosh();btn();}
+function outT(){if(!S||S.end||S.ou<1||!S.tray.length)return;var n=Math.min(3,S.tray.length);for(var i=0;i<n;i++){var t=S.tray.shift();t.st=3;S.side.push(t);}S.hist=S.hist.filter(function(q){return q[0].st!==3;});S.ou--;S.used++;A.good();btn();}
+function tap(p){if(S.end)return;var b=null;S.side.forEach(function(t){if(Math.abs(p.x-t.px)<g.ts*.5&&Math.abs(p.y-t.py)<g.ts*.5)b=t;});if(!b)S.T.forEach(function(t){if(t.st!==0||t.bk)return;if(Math.abs(p.x-t.px)<g.s*.5&&Math.abs(p.y-t.py)<g.s*.5&&(!b||t.z>b.z))b=t;});if(b){take(b);return;}var u=null;S.T.forEach(function(t){if(t.st===0&&Math.abs(p.x-t.px)<g.s*.5&&Math.abs(p.y-t.py)<g.s*.5&&(!u||t.z>u.z))u=t;});if(u){u.sk=.2;A.tone(180,.07,'triangle',.07);}}
+function update(dt){S.t+=dt;P.step(dt);if(S.cot>0)S.cot-=dt;if(S.show)S.show=Math.min(1,S.show+dt*1.2);S.T.forEach(function(t){t.in=Math.min(1,t.in+dt*2.6);if(t.sk>0)t.sk-=dt;t.dk+=((t.bk&&t.st===0?1:0)-t.dk)*Math.min(1,dt*9);var d=t.st===0?home(t):t.st===3?sideP(S.side.indexOf(t)):t.st===1?slot(S.tray.indexOf(t)):null;if(d){var k=Math.min(1,dt*17);t.px+=(d[0]-t.px)*k;t.py+=(d[1]-t.py)*k;}});
+  NG.set('hSt',S.n);NG.set('hN','<b style="font-size:12.5px;font-family:var(--sans)">'+S.gu[0]+'</b><br>'+S.gu[1]);NG.set('hL',S.T.filter(function(t){return t.st!==2&&t.st!==4;}).length);}
+function tile(c,f,x,y,s,dk,al){var r=s*.18,h=s*.94;c.save();c.globalAlpha=al==null?1:al;c.translate(x,y);c.fillStyle='rgba(20,4,14,.5)';NG.rr(c,-h/2+1,-h/2+s*.10,h,h,r);c.fill();c.fillStyle='#b98a9a';NG.rr(c,-h/2,-h/2+s*.055,h,h,r);c.fill();var g1=c.createLinearGradient(0,-h/2,0,h/2);g1.addColorStop(0,'#fff8f0');g1.addColorStop(1,'#f3dfe2');c.fillStyle=g1;NG.rr(c,-h/2,-h/2,h,h,r);c.fill();c.strokeStyle='rgba(200,130,150,.55)';c.lineWidth=1.2;NG.rr(c,-h/2+s*.05,-h/2+s*.05,h-s*.1,h-s*.1,r*.7);c.stroke();var q=s*.80;c.drawImage(fl(f,144),-q/2,-q/2,q,q);if(dk>.01){c.fillStyle='rgba(28,8,30,'+.58*dk+')';NG.rr(c,-h/2,-h/2,h,h*1.055,r);c.fill();}c.restore();}
+function shop(c,w,h,t){var g1=c.createLinearGradient(0,0,0,h);g1.addColorStop(0,'#1c1030');g1.addColorStop(.55,'#341a3c');g1.addColorStop(1,'#160a18');c.fillStyle=g1;c.fillRect(-20,-20,w+40,h+40);
+  /* 窓の外の街の明かり */for(var i=0;i<16;i++){var x=(i*.0713*9)%1*w,y=h*(.05+(i*.41)%1*.5);NG.glow(c,x,y,26+i%4*16,['#ff8fb3','#ffd98a','#8fd0ff','#c89aff'][i%4],.16+.04*Math.sin(t+i));}
+  c.strokeStyle='rgba(255,220,235,.05)';c.lineWidth=5;c.beginPath();c.moveTo(w/2,0);c.lineTo(w/2,h*.62);c.moveTo(0,h*.3);c.lineTo(w,h*.3);c.stroke();}
+function bouquet(c,x,y,s,fs,t){var n=Math.min(19,fs.length);c.fillStyle='#e9d2c0';c.beginPath();c.moveTo(x-s*.62,y-s*.1);c.lineTo(x+s*.62,y-s*.1);c.lineTo(x+s*.12,y+s*.95);c.lineTo(x-s*.12,y+s*.95);c.fill();c.fillStyle='rgba(180,110,120,.35)';c.beginPath();c.moveTo(x,y);c.lineTo(x+s*.62,y-s*.1);c.lineTo(x+s*.12,y+s*.95);c.fill();for(var i=0;i<12;i++){c.save();c.translate(x,y-s*.15);c.rotate(-1.75+i*.32);c.fillStyle=i%2?'#2f7a4a':'#4a9a5a';c.beginPath();c.ellipse(0,-s*.72,s*.10,s*.3,0,0,TAU);c.fill();c.restore();}
+  var ps=[[0,0]];for(i=0;i<6;i++)ps.push([Math.cos(i/6*TAU+.5)*.36,Math.sin(i/6*TAU+.5)*.31]);for(i=0;i<12;i++)ps.push([Math.cos(i/12*TAU)*.70,Math.sin(i/12*TAU)*.56]);for(i=ps.length-1;i>=0;i--){var f=fs[i%fs.length];if(f==null)continue;var z=s*(.46-(i>6?.06:0)),q=fl(f,144);c.drawImage(q,x+ps[i][0]*s-z/2,y-s*.3+ps[i][1]*s-z/2,z,z);}
+  c.fillStyle='#ff8fb3';NG.rr(c,x-s*.2,y+s*.5,s*.4,s*.1,s*.05);c.fill();c.beginPath();c.ellipse(x-s*.16,y+s*.53,s*.16,s*.09,.5,0,TAU);c.ellipse(x+s*.16,y+s*.53,s*.16,s*.09,-.5,0,TAU);c.fill();}
+function draw(c,w,h,dt,t){shop(c,w,h,t);if(!S)return;
+  /* 作業台 */var ts=g.ts;c.save();c.shadowColor='#000';c.shadowBlur=22;var g1=c.createLinearGradient(0,g.ty-10,0,g.ty+ts+14);g1.addColorStop(0,'#8a5636');g1.addColorStop(1,'#4a2a1a');c.fillStyle=g1;NG.rr(c,g.tx-9,g.ty-9,ts*7+18,ts+20,15);c.fill();c.restore();for(var i=0;i<7;i++){c.fillStyle='rgba(30,12,8,.45)';NG.rr(c,g.tx+i*ts+2,g.ty+2,ts-4,ts-4,ts*.17);c.fill();}
+  var full=S.tray.length;if(full>=5&&!S.end){c.strokeStyle='rgba(255,90,100,'+(.4+.4*Math.sin(t*8))+')';c.lineWidth=3;NG.rr(c,g.tx-9,g.ty-9,ts*7+18,ts+20,15);c.stroke();}
+  var a=S.T.slice().sort(function(p,q){return p.z-q.z||p.y-q.y;});a.forEach(function(t1){if(t1.st!==0)return;var e=L(t1.in,0,1),k=NG.ease(e);if(e<=0)return;tile(c,t1.f,t1.px+(t1.sk>0?Math.sin(t1.sk*50)*3:0),t1.py-(1-k)*60,g.s,t1.dk,k);});
+  S.T.forEach(function(q){if(q.st===1||q.st===2||q.st===3)tile(c,q.f,q.px,q.py,ts*.98*(q.sk>0?1+q.sk*.6:1),0);});
+  if(S.show){c.fillStyle='rgba(16,6,18,'+.55*S.show+')';c.fillRect(-20,-20,w+40,h+40);var s=Math.min(w*.36,h*.2)*(.6+.4*NG.ease(S.show));NG.glow(c,w/2,h*.6,s*2.4,'#ff8fb3',.4);bouquet(c,w/2,h*.62,s,S.bq,t);}
+  P.draw(c);NG.vig(c,w,h,.4);}
+function art(c,w,h){shop(c,w,h,1);var s=h*.27;[[.1,.3,7,.7],[.1,.72,2,0],[.27,.5,0,0],[.24,.84,10,.6],[.27,.17,12,0],[.43,.76,4,0],[.42,.33,3,.5]].forEach(function(p){tile(c,p[2],w*p[0],h*p[1],s,p[3]);});NG.glow(c,w*.75,h*.4,h*.75,'#ff8fb3',.4);bouquet(c,w*.75,h*.5,h*.5,[0,1,4,12,0,8,5,13,2,7,0,11,4,0,3,9,1,10,0],1);NG.vig(c,w,h,.5);}
+function book(){var e=$('book'),s=NG.store.fl||{};e.innerHTML='';FL.slice(0,12).forEach(function(f,i){var d=document.createElement('div'),v=document.createElement('canvas');v.width=v.height=96;var c=v.getContext('2d');if(s[i])c.drawImage(fl(i,144),0,0,96,96);else{c.filter='brightness(0) opacity(.45)';c.drawImage(fl(i,144),0,0,96,96);}d.appendChild(v);d.insertAdjacentHTML('beforeend',s[i]?'<b>'+f[0]+'</b>'+f[1]:'<b>？</b>未入荷');e.appendChild(d);});}
+$('tU').onclick=undo;$('tS').onclick=mix;$('tO').onclick=outT;
+NG.game({id:'florist',key:'noir_florist_v1',def:{lv:1,stars:{},fl:{}},music:{bpm:92,drum:0,ch:[[45,57,61,64],[42,54,57,61],[38,50,54,57],[40,52,56,59]],lead:.6,vol:.55,swing:.1},
+ resize:layout,art:art,stat:function(s){var n=0;for(var k in s.stars||{})n+=s.stars[k];return'注文 <b>'+s.lv+'</b>　星 <b>'+n+'</b>';},onTitle:function(){begin(NG.store.lv);book();},again:function(){return S.n;},
+ start:function(n){begin(n||NG.store.lv);NG.ban('注文 '+S.n,S.gu[0],1.2);},update:update,draw:draw,idle:function(dt){S.t+=dt;S.T.forEach(function(t){t.in=Math.min(1,t.in+dt*2);t.dk=t.bk;});},down:tap,key2:function(k,d,r){if(d&&!r&&k==='z')undo();},get S(){return S;},take:take,FL:FL,flower:fl});
+})();
+</script>
+</body>
+</html>

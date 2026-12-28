@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://noirarcade.com/</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/top.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/top.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/safecracker/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/safecracker.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/getaway/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/getaway.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/lastorder/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/lastorder.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/alibi/</loc><lastmod>2026-12-05</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/alibi.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/games/ricochet/</loc><lastmod>2026-12-05</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/ricochet.jpg</image:loc></image:image></url>
-  <url><loc>https://noirarcade.com/column/</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/column/how-adults-meet/</loc><lastmod>2026-12-06</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-how-adults-meet.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/column/matching-app-safety/</loc><lastmod>2026-12-06</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-matching-app-safety.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/column/first-message/</loc><lastmod>2026-12-06</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-first-message.jpg</image:loc></image:image></url>
@@ -43,4 +43,24 @@
   <url><loc>https://noirarcade.com/column/hope-diamond/</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-hope-diamond.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/column/neon-sign/</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-neon-sign.jpg</image:loc></image:image></url>
   <url><loc>https://noirarcade.com/column/liminal-space/</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-liminal-space.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/speakeasy-history/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-speakeasy-history.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/speakeasy/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/speakeasy.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/film-noir/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-film-noir.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/shadow/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/shadow.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/solitaire-odds/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-solitaire-odds.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/solitaire/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/solitaire.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/deep-sea-glow/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-deep-sea-glow.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/abyss/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/abyss.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/rose-meaning/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-rose-meaning.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/florist/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/florist.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/darts-rules/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-darts-rules.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/darts/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/darts.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/night-view-date/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-night-view-date.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/nightview/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/nightview.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/mona-lisa-theft/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-mona-lisa-theft.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/fake/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/fake.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/wine-order/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-wine-order.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/cellar/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/cellar.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/column/morse-code/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/column-morse-code.jpg</image:loc></image:image></url>
+  <url><loc>https://noirarcade.com/games/signal/</loc><lastmod>2026-12-28</lastmod><image:image><image:loc>https://noirarcade.com/assets/og/signal.jpg</image:loc></image:image></url>
 </urlset>

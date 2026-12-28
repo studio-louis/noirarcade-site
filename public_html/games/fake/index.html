@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>贋作ギャラリー｜名画のすり替えを見抜く無料の間違い探し | NOIR ARCADE</title>
+<meta name="description" content="本物と贋作、2枚の絵のちがいを見抜く無料の間違い探しゲーム。夜の美術館に並ぶ8枚の油絵は、遊ぶたびに間違いの場所が変わります。全16展示、スマホとPCのブラウザで登録なし。">
+<link rel="canonical" href="https://noirarcade.com/games/fake/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="贋作ギャラリー｜名画のすり替えを見抜く無料の間違い探し">
+<meta property="og:description" content="本物と贋作、2枚の絵のちがいを時間内に見抜け。遊ぶたびに間違いが変わる、夜の美術館の無料間違い探し。">
+<meta property="og:url" content="https://noirarcade.com/games/fake/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/fake.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/games/fake/#game","name":"贋作ギャラリー","url":"https://noirarcade.com/games/fake/","description":"本物と贋作、2枚の絵のちがいを時間内に見抜け。遊ぶたびに間違いが変わる、夜の美術館の無料間違い探し。","image":"https://noirarcade.com/assets/og/fake.jpg","inLanguage":"ja","genre":["間違い探し","パズル"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 全年齢","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"author":{"@id":"https://noirarcade.com/#org"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png","email":"contact@noirarcade.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"贋作ギャラリー","item":"https://noirarcade.com/games/fake/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<link rel="stylesheet" href="/assets/ng/ng.css?v=1">
+<style>
+:root{--acc:#e6b567}
+.rooms{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;width:min(420px,100%)}
+.rooms button{aspect-ratio:1/1.12;border:1.5px solid var(--line);border-radius:8px;font-family:var(--disp);font-size:15px;padding:0;line-height:1.1}
+.rooms button small{display:block;font-size:8px;color:var(--acc);letter-spacing:0;height:10px}
+.rooms button.on{border-color:var(--acc);background:rgba(230,181,103,.14)}.rooms button:disabled{opacity:.28}
+.tools{position:absolute;left:0;right:0;bottom:0;padding:0 12px calc(env(safe-area-inset-bottom) + 12px);display:none;justify-content:center;align-items:center;gap:14px;z-index:12;pointer-events:none}
+.playing .tools{display:flex}.tools button{pointer-events:auto;border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 18px;background:rgba(20,14,10,.85);font-size:14px;font-weight:700}
+.tools button b{font-family:var(--disp);color:var(--acc);font-size:17px;margin-left:4px}.tools button:disabled{opacity:.35}
+.dots{display:flex;gap:6px}.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--acc)}.dots i.f{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+</style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="hud" id="hud">
+<div class="c"><small>SCORE</small><b id="hSc">0</b></div>
+  <div class="c" style="flex:1;max-width:220px;text-align:center"><small id="hN" style="color:#fff;letter-spacing:.02em;font-size:12px"></small><div class="mt2"><i id="hP"></i></div></div>
+  <div class="c r"><small>TIME</small><b id="hT" class="a"></b></div>
+  <button class="pz" id="bPause" aria-label="一時停止">II</button>
+</div>
+<div class="ban" id="ban"></div>
+<div class="tools"><div class="dots" id="dots"></div><button id="tL">🔍 ルーペ<b id="nL">2</b></button></div>
+<div class="screen" id="sTitle">
+  <a class="back" href="/">‹ NOIR ARCADE</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">SPOT THE FORGERY</div>
+  <h1>贋作<br>ギャラリー</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495" role="img" aria-label="金の額に入った夜の海の絵と、それを照らす鑑定士のルーペ"></canvas></div>
+  <p>閉館後の美術館で、一枚の絵がすり替えられた。<br>本物と見くらべて、贋作師の「手ぐせ」を見抜け。</p>
+  <div class="row"><button class="btn main" id="bStart">鑑定をはじめる</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <div class="rooms" id="rooms"></div>
+  <div class="stat" id="tStat"></div>
+  <p class="ageline"><span class="rate">全年齢</span>　どなたでも遊べます</p>
+  <a class="artlink" href="/column/mona-lisa-theft/"><small>READ</small>読みもの「モナ・リザはなぜ盗まれたのか」</a>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>贋作ギャラリーの遊び方</h2>
+    <ol><li>2枚の絵が並びます。片方が本物、もう片方が贋作です。</li><li>ちがうと思った場所を、どちらの絵でもよいのでタップします。</li><li>見つける数は1枚につき5か所（後半の展示は7か所）。すべて見つけると次の展示へ進みます。</li><li>ちがわない場所を押すと残り時間が5秒へります。</li><li>困ったら「ルーペ」。ちがいのある場所のあたりが光ります。</li></ol>
+    <p>PC：マウスでクリック、Hキーでルーペ ／ Pで一時停止</p>
+    <p>ジャンル：間違い探し・パズル ／ プレイ時間：1枚1〜2分 ／ 対象年齢：全年齢 ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/">NOIR ARCADEのほかのゲームを見る</a></p>
+  </details>
+</div>
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+    <div class="st"><i>🖼️</i><div><b>2枚を見くらべる</b><span>本物と贋作には<em>5つのちがい</em>がある。色、数、向き、あるなし。</span></div></div>
+    <div class="st"><i>👆</i><div><b>ちがう所をタップ</b><span><em>どちらの絵</em>を押してもOK。続けて見つけると得点アップ。</span></div></div>
+    <div class="st"><i>⏳</i><div><b>まちがえると－5秒</b><span>当てずっぽうは禁物。時間切れで警備員に追い出される。</span></div></div>
+    <div class="st"><i>🔍</i><div><b>ルーペは2回</b><span>迷ったら使おう。<em>あやしい場所のあたり</em>が光る。</span></div></div>
+  </div>
+  <button class="btn main" id="bHowOk">わかった</button>
+</div>
+<div class="screen" id="sPause">
+  <div class="sub">PAUSED</div>
+  <h2>一時停止</h2>
+  <button class="btn main" id="bRes">続ける</button>
+  <div class="row"><button class="btn ghost" id="bRe">最初から</button><button class="btn ghost" id="bQuit">タイトルへ</button></div>
+</div>
+<div class="screen" id="sRes">
+  <div class="rank" id="rRank"></div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rBig"></div>
+  <p id="rText"></p>
+  <div class="rows" id="rRows"></div>
+  <div class="row"><button class="btn main" id="bNext"></button><button class="btn main" id="bAgain">もう一度</button></div>
+  <div class="row"><button class="btn ghost" id="bShare">結果をシェア</button><button class="btn ghost" id="bTitle">タイトルへ</button></div>
+  <a class="artlink" href="/column/mona-lisa-theft/"><small>READ</small>読みもの「モナ・リザはなぜ盗まれたのか」</a>
+  <div class="nx"><a href="/games/corridor/">午前0時の回廊<small>異変を見抜くループ系ホラー</small></a><a href="/games/solitaire/">ソリティア・ノワール<small>必ず解ける配りで遊べる定番カード</small></a></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<script src="/assets/cg/kit.js"></script>
+<script src="/assets/ng/ng.js?v=2"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,A=NG.snd,P=new NG.Parts(300),L=K.clamp,W=0,H=0,S=null,TAU=Math.PI*2;
+/* ---- 絵を描く道具（絵の大きさは 400x300） ---- */
+var c0;
+function lg(y0,y1,a){var g=c0.createLinearGradient(0,y0,0,y1);a.forEach(function(q,i){g.addColorStop(i/(a.length-1),q);});return g;}
+function R(x,y,w,h,f){c0.fillStyle=f;c0.fillRect(x,y,w,h);}
+function E(x,y,rx,ry,f,r){c0.fillStyle=f;c0.beginPath();c0.ellipse(x,y,rx,ry==null?rx:ry,r||0,0,TAU);c0.fill();}
+function PL(p,f){c0.fillStyle=f;c0.beginPath();for(var i=0;i<p.length;i+=2)i?c0.lineTo(p[i],p[i+1]):c0.moveTo(p[i],p[i+1]);c0.closePath();c0.fill();}
+function LN(p,s,w){c0.strokeStyle=s;c0.lineWidth=w;c0.lineCap='round';c0.lineJoin='round';c0.beginPath();for(var i=0;i<p.length;i+=2)i?c0.lineTo(p[i],p[i+1]):c0.moveTo(p[i],p[i+1]);c0.stroke();}
+function PA(d,f,s,w){var p=new Path2D(d);if(f){c0.fillStyle=f;c0.fill(p);}if(s){c0.strokeStyle=s;c0.lineWidth=w||1;c0.lineCap='round';c0.stroke(p);}}
+function GL(x,y,r,col,a){NG.glow(c0,x,y,r,col,a);}
+function star(x,y,r){LN([x-r,y,x+r,y],'#fff6d0',1.3);LN([x,y-r,x,y+r],'#fff6d0',1.3);GL(x,y,r*2.4,'#ffe9a0',.8);}
+function tree(x,y,s,f){R(x-2*s,y-12*s,4*s,14*s,'#2a1a10');PL([x-17*s,y-10*s,x,y-36*s,x+17*s,y-10*s],f);PL([x-13*s,y-24*s,x,y-50*s,x+13*s,y-24*s],f);PL([x-9*s,y-38*s,x,y-60*s,x+9*s,y-38*s],f);}
+/* 各場面：n 題名, f 描く関数(d＝ちがいの集まり), q ちがいの場所 [名前,x,y,半径] */
+var SC=[
+{n:'夜の港',f:function(d){
+  R(0,0,400,180,lg(0,180,['#0d1b3e','#23457a','#c47a4a']));E(300,58,d.moon?17:26,d.moon?17:26,'#fbeec2');GL(300,58,90,'#ffe6a0',.6);
+  [[60,40],[120,24],[200,50],[238,20],[368,30]].forEach(function(p){star(p[0],p[1],4);});if(!d.star)star(160,72,6);
+  PL([0,170,50,128,96,160,150,118,220,172],'#1a2a48');PL([230,174,300,140,400,168,400,180,230,180],'#1a2a48');
+  R(0,170,400,130,lg(170,300,['#c98a58','#2a5078','#0c1e38']));for(var i=0;i<22;i++)LN([(i*67)%390,184+i*5,(i*67)%390+26+i,184+i*5],'rgba(255,220,160,'+(.35-i*.012)+')',2);
+  for(i=0;i<9;i++)LN([300-14+i%3*6,182+i*11,300+14-i%2*8,182+i*11],'rgba(255,240,190,.75)',3);
+  /* 灯台 */PL([32,172,37,96,51,96,56,172],'#d8cfc0');R(34,d.lhs?114:128,20,14,'#a8342c');R(33,150,22,12,'#a8342c');R(36,84,16,13,'#ffe9a0');PL([33,84,44,72,55,84],'#5a1f1c');GL(44,90,34,'#ffe08a',.9);
+  /* 帆船 */PL([140,206,262,206,244,232,158,232],d.hull?'#2f5a3a':'#5a2c1a');LN([200,206,200,92],'#2a160c',4);PL([206,98,206,196,256,196],'#efe2c6');PL([194,108,194,196,150,196],'#d8c6a2');if(!d.flag)PL([200,92,224,99,200,106],'#c23a30');
+  LN([140,210,262,210],'#e0b060',2);for(i=0;i<(d.port?3:4);i++)E(168+i*21,219,4,4,'#ffe08a');
+  /* 小舟 */if(!d.boat){PL([300,250,362,250,352,264,310,264],'#231811');E(330,240,6,7,'#1a120d');PL([323,250,330,243,338,250],'#6a2f28');LN([336,248,358,266],'#6a4a2a',2);}
+  /* かもめ */[[96,66],[112,78]].concat(d.gull?[]:[[262,120]]).forEach(function(g){PA('M'+(g[0]-10)+' '+(g[1]-4)+'q6 -5 10 3q4 -8 10 -3',null,'#f3ece0',2);});
+  /* 桟橋 */R(0,262,118,9,'#3a2414');for(i=0;i<5;i++)R(8+i*24,262,5,38,'#2a180c');if(!d.lamp){R(98,226,3,38,'#1a100a');E(99.5,224,5,6,'#ffd98a');GL(99,224,30,'#ffc060',.9);}
+  R(20,d.crate?999:242,26,20,'#8a5a2c');LN([20,242,46,262],d.crate?'rgba(0,0,0,0)':'#5a3818',2);
+ },q:[['moon',300,58,30],['star',160,72,14],['lhs',44,126,18],['hull',201,220,30,140,262,204,232],['flag',212,99,16],['port',231,219,13],['boat',331,252,28],['gull',262,119,15],['lamp',99,232,20],['crate',33,252,18]]},
+{n:'青い帽子の貴婦人',f:function(d){
+  R(0,0,400,300,lg(0,300,['#4a3a24','#2a2016','#14100c']));PL([0,0,110,0,80,300,0,300],d.curt?'#234a3a':'#5a1c20');for(var i=0;i<5;i++)LN([14+i*19,0,8+i*15,300],'rgba(0,0,0,.28)',5);
+  R(270,34,96,120,'#6d4c22');R(277,41,82,106,lg(41,147,['#8fb0c8','#d8c8a0','#5a6a3a']));PL([277,120,310,92,334,112,359,98,359,147,277,147],'#4a6236');if(!d.pwin)E(340,60,9,9,'#fff0c0');
+  PA('M112 300C116 222 160 206 200 204C240 206 286 222 290 300Z',d.dress?'#5a2a5e':'#1f4a6a');PA('M160 212C176 246 224 246 240 212L226 196H174Z','#ecc9a6');
+  R(182,166,36,42,'#dcb48e');PA('M146 128C136 190 146 214 158 232C166 196 160 170 166 130Z','#3a2014');PA('M254 128C264 190 254 214 242 232C234 196 240 170 234 130Z','#3a2014');
+  E(200,132,41,50,'#f0cfae');E(178,152,10,6,'rgba(214,110,96,.3)');E(222,152,10,6,'rgba(214,110,96,.3)');
+  E(183,132,8,5,'#fff');E(217,132,8,5,'#fff');var ic=d.eye?'#4a7a3a':'#4a2e1a';E(184,132,4.4,4.6,ic);E(218,132,4.4,4.6,ic);E(185.5,130.5,1.3,1.3,'#fff');E(219.5,130.5,1.3,1.3,'#fff');
+  PA('M173 130Q183 122 193 130M207 130Q217 122 227 130',null,'#2a150c',2);PA('M172 119Q183 112 194 118M206 118Q217 112 228 119',null,'#3a2014',2.4);PA('M201 134Q206 148 198 151',null,'rgba(140,80,50,.6)',2);
+  if(d.lip)PA('M186 166Q200 160 214 166Q200 172 186 166Z','#a83a3c');else PA('M186 163Q200 176 214 163Q200 168 186 163Z','#a83a3c');if(!d.mole)E(224,162,3.2,3.2,'#2a150c');
+  PA('M140 104C148 44 252 44 262 104C230 88 172 88 140 104Z','#27508a');PA('M112 112C150 78 252 78 290 108C250 96 154 98 112 112Z','#1c3c6a');PA('M144 98C176 82 228 82 258 97',null,d.band?'#c8503a':'#e6c060',7);
+  if(!d.fea)PA('M250 92C284 70 300 40 288 14C268 26 252 56 244 88Z','#e8e0d0','#b8a888',1);
+  if(!d.ear){E(160,172,4.4,7,'#f4ead2');}E(240,172,4.4,7,'#f4ead2');
+  for(i=0;i<9;i++)E(170+i*7.5,215+Math.sin(i/8*Math.PI)*15,3.6,3.6,'#f6eedc');if(!d.pen){PL([200,236,192,247,200,260,208,247],'#c8303a');}
+  PA('M150 300C158 270 190 262 214 272L236 300Z','#ecc9a6');PA('M196 270Q222 250 244 262',null,'#ecc9a6',9);E(248,254,d.rose?0:13,d.rose?0:12,'#c22e3a');if(!d.rose){PA('M240 254Q248 244 256 254Q248 262 242 256',null,'#7a1620',2.5);LN([250,266,256,296],'#3a6a34',3);}
+ },q:[['curt',42,150,40,0,92,0,299],['pwin',340,60,16],['dress',138,262,26,112,290,205,299],['eye',200,132,28],['lip',200,166,17],['mole',222,162,11],['band',201,90,34,140,262,80,102],['fea',272,48,28,244,294,14,92],['ear',160,172,12],['pen',200,247,15],['rose',249,256,19,235,262,242,298]]},
+{n:'カフェ・真夜中',f:function(d){
+  R(0,0,400,300,lg(0,200,['#0a1030','#1e2f6a','#2a3f7a']));for(var i=0;i<14;i++)star((i*83)%190+4,(i*47)%90+8,2+i%3);
+  PL([0,60,60,60,60,210,0,210],'#141a38');PL([60,84,120,84,120,205,60,205],'#1b2246');PL([120,70,168,70,168,200,120,200],'#10162f');[[12,80],[34,80],[12,112],[72,100],[96,100],[72,130],[130,90],[148,118]].forEach(function(p,j){R(p[0],p[1],11,16,j%3?'#f2c25a':'#5a6a9a');});if(!d.win1)R(96,130,11,16,'#f2c25a');
+  PL([168,20,400,0,400,230,168,206],'#8a5a22');PL([180,62,400,50,400,214,180,200],'#f2b84a');GL(290,130,170,'#ffd070',.5);
+  R(210,96,34,104,'#5a2c14');R(214,102,26,40,'#ffe7a8');R(270,90,50,60,'#fff0c0');R(270,118,50,3,'#8a5a22');R(293,90,3,60,'#8a5a22');R(346,86,44,68,'#fff0c0');R(366,86,3,68,'#8a5a22');
+  PL([172,66,400,48,400,82,164,96],d.awn?'#2f6a4a':'#b8402c');for(i=0;i<6;i++)PL([186+i*38,65-i*3,204+i*38,64-i*3,200+i*40,92-i*2.4,180+i*40,94-i*2.4],'#f3e4c4');
+  if(!d.sign){R(300,14,64,24,'#231208');NG.text(c0,'CAFÉ',332,27,16,'#ffd98a');}
+  PL([0,210,168,204,400,232,400,300,0,300],lg(204,300,['#5a5a80','#2a2a4a']));for(i=0;i<40;i++)E((i*61)%400,216+(i*37)%84,9,4,'rgba('+(i%2?'240,190,90':'120,130,190')+',.20)');
+  /* 街灯 */R(141,120,5,100,'#0c0e1a');E(143,112,9,11,d.lamp?'#3a4060':'#ffe9a0');if(!d.lamp)GL(143,112,44,'#ffe08a',.9);
+  /* 机 */function tb(x,y,cup,ch){E(x,y,26,8,'#e8dcc4');R(x-2,y+4,4,30,'#1a1a22');E(x,y+36,14,4,'#1a1a22');if(cup){R(x-6,y-9,11,8,'#fff');E(x-0.5,y-9,5.5,2,'#4a2a14');}if(ch){PA('M'+(x+34)+' '+(y-24)+'v50M'+(x+34)+' '+(y+4)+'h18v24',null,'#6a2f1c',4);}}
+  tb(206,232,!d.cup,true);tb(300,246,true,!d.chair);tb(366,226,true,false);if(!d.btl){R(302,226,7,17,'#1f5a3a');R(304,220,3,7,'#1f5a3a');}
+  /* 人 */E(256,196,8,9,'#e0b48c');PL([242,246,246,206,266,206,272,246],'#1a1a28');PL([244,190,268,190,264,180,248,180],d.hat?'#c23a30':'#1a1a28');LN([240,190,272,190],d.hat?'#c23a30':'#1a1a28',4);
+  E(80,226,6,7,'#c89a78');PL([68,274,72,234,88,234,94,274],d.coat?'#7a2a3a':'#38406a');LN([80,236,96,252],d.coat?'#7a2a3a':'#38406a',6);
+  /* 猫 */if(!d.cat){E(28,264,14,8,'#0c0c14');E(42,256,7,6,'#0c0c14');PL([37,252,39,244,43,251],'#0c0c14');PL([43,251,47,244,48,253],'#0c0c14');PA('M16 262Q4 256 8 242',null,'#0c0c14',3.5);E(41,256,1.2,1.4,'#ffe08a');E(45,256,1.2,1.4,'#ffe08a');}
+  if(!d.moon){E(34,30,13,13,'#fdf0c0');E(40,26,12,12,'#101a44');}
+ },q:[['win1',101,138,13],['awn',290,72,36,164,400,48,96],['sign',332,26,28],['lamp',143,113,18],['cup',205,223,15],['chair',343,256,22],['btl',305,230,14],['hat',256,185,17],['coat',81,252,22],['cat',30,258,22],['moon',34,30,18]]},
+{n:'静物・錬金術師の机',f:function(d){
+  R(0,0,400,300,lg(0,220,['#2c2418','#4a3820','#1c140c']));PL([0,0,150,0,60,190,0,190],'rgba(240,200,120,.14)');
+  PA('M0 206H400V300H0Z',lg(206,300,['#6a3f20','#2a160a']));PA('M0 206L120 214Q170 300 230 300H0Z','#7a1f24');for(var i=0;i<4;i++)LN([20+i*30,212,50+i*36,298],'rgba(0,0,0,.25)',5);
+  /* どくろ */PA('M56 176C48 128 126 122 126 172C126 188 118 190 116 200L112 214H76L72 200C64 194 58 190 56 176Z','#e6d8b4');E(78,172,10,11,'#2a1a10');E(104,172,10,11,'#2a1a10');PL([91,184,86,194,96,194],'#2a1a10');for(i=0;i<(d.teeth?3:5);i++)R(80+i*6.4,203,4.6,9,'#fff4d8');
+  /* ろうそく */R(150,130,16,80,'#efe2c0');E(158,210,22,7,'#a87a34');if(!d.flame){E(158,116,5,12,'#ffdf80');GL(158,114,56,'#ffb040',.9);}else LN([158,130,160,122],'#2a1a10',2);PA('M150 138q-6 10 0 24',null,'#efe2c0',5);
+  /* 瓶 */PA('M196 208C186 180 196 168 204 160V122H222V160C232 168 242 182 230 208Z',d.btl?'#6a2f6a':'#24583c');R(202,114,22,10,'#8a5a2c');LN([204,170,202,196],'rgba(255,255,255,.4)',4);if(!d.lab){R(200,178,28,18,'#e8d8b0');LN([204,184,224,184],'#5a3a1a',1.5);LN([204,190,218,190],'#5a3a1a',1.5);}
+  /* 本 */R(256,190,104,20,d.book?'#2a4a6a':'#7a2a24');R(260,193,100,3,'#e8d8b0');R(266,170,88,20,'#3a5a34');R(270,173,84,3,'#e8d8b0');LN([276,180,276,190],'#e0b050',3);
+  /* 砂時計 */if(d.glass){PA('M296 118L332 118L298 168H332L296 118Z','rgba(210,225,235,.35)');PL([304,124,326,124,315,142],'#e0b868');}else{PA('M296 118L332 118L298 168H332L296 118Z','rgba(210,225,235,.35)');PL([300,166,330,166,315,150],'#e0b868');}R(290,112,48,7,'#8a5a2c');R(290,165,48,7,'#8a5a2c');
+  /* りんご・ぶどう */E(258,240,18,17,'#b8302c');E(252,234,5,6,'rgba(255,255,255,.35)');LN([258,224,261,215],'#3a2010',2.5);if(!d.leaf)PA('M261 218Q276 208 282 218Q270 226 261 218Z','#4a7a34');
+  [[316,232],[330,230],[323,242],[337,241],[310,243],[330,252]].concat(d.grape?[]:[[318,254],[325,263]]).forEach(function(p){E(p[0],p[1],8,8,'#4a2a5a');E(p[0]-2.5,p[1]-2.5,2.3,2.3,'rgba(255,255,255,.5)');});
+  /* 鍵 */if(!d.key){E(162,252,9,9,'#c8a048');E(162,252,4.5,4.5,'#6a2022');LN([171,253,202,259],'#c8a048',4);LN([194,258,192,268],'#c8a048',3);LN([201,259,199,268],'#c8a048',3);}
+  /* 羽根ペン */PA('M356 168C382 128 380 90 372 66C352 96 346 134 350 168Z',d.quill?'#5a7aa0':'#e8e0cc');LN([353,176,366,86],'#8a7a5a',1.6);E(353,184,12,10,'#1a1a24');
+  if(!d.ring){c0.strokeStyle='#e8c050';c0.lineWidth=3.5;c0.beginPath();c0.ellipse(108,250,11,9,0,0,TAU);c0.stroke();E(108,240,4.5,4.5,'#70d0e8');}
+ },q:[['teeth',101,207,16],['flame',158,116,16],['btl',214,146,24,192,236,124,208],['lab',214,187,16],['book',330,201,28,256,360,190,210],['glass',314,142,24],['leaf',271,217,14],['grape',321,259,14],['key',178,256,22],['quill',366,110,24,348,380,66,170],['ring',108,247,15]]},
+{n:'雪の村',f:function(d){
+  R(0,0,400,160,lg(0,160,['#1c2a4a','#4a6690','#e0b49a']));GL(320,122,70,'#ffb070',.35);E(d.sun?348:312,118,16,16,'#fff0cc');
+  PL([0,150,70,84,120,124,190,66,262,132,320,98,400,146,400,180,0,180],'#7a8fb4');PL([190,66,212,86,200,92,188,86,176,94,166,86],'#f4f6fb');PL([70,84,86,97,72,102,56,98],'#f4f6fb');
+  R(0,150,400,150,lg(150,300,['#cdd8ea','#eef2f8','#a8b8d2']));for(var i=0;i<8;i++)tree(14+i*54,168+i%3*5,.62,'#2a4a44');
+  function house(x,y,s,wall,roof,ch,lit){R(x,y,58*s,38*s,wall);PL([x-7*s,y,x+29*s,y-28*s,x+65*s,y],roof);PL([x-7*s,y,x+29*s,y-28*s,x+65*s,y,x+58*s,y-3*s,x+29*s,y-25*s,x,y-3*s],'#fff');R(x+23*s,y+14*s,13*s,24*s,'#4a2a18');R(x+6*s,y+10*s,11*s,11*s,lit?'#ffd070':'#39435a');R(x+42*s,y+10*s,11*s,11*s,'#ffd070');if(ch){R(x+42*s,y-32*s,8*s,18*s,'#6a3a2c');R(x+41*s,y-34*s,10*s,4*s,'#fff');}}
+  house(48,176,1,'#9a5a3c','#5a2a22',!d.chim,true);house(150,168,.85,'#c8a070',d.roof?'#3a6a5a':'#5a3a4a',true,true);house(300,180,1.05,'#7a4a3a','#3a2a34',true,!d.wind);
+  /* 教会 */R(232,120,30,64,'#d8cbb4');PL([228,120,247,76,266,120],'#4a3a4a');if(!d.cross){LN([247,76,247,60],'#e8c060',3);LN([241,66,253,66],'#e8c060',3);}if(d.clock)R(241,128,12,16,'#ffd070');else{E(247,136,9,9,'#fff4d8');LN([247,136,247,130],'#3a2a20',2);LN([247,136,252,137],'#3a2a20',2);}R(241,160,12,24,'#4a2a18');
+  /* 池と橋 */E(200,246,92,20,'#9ab8d8');E(190,243,60,9,'rgba(255,255,255,.35)');PA('M118 248Q200 206 282 248',null,'#5a3420',8);PA('M118 236Q200 194 282 236',null,'#7a4a2c',3);for(i=0;i<7;i++)LN([136+i*21,232-Math.sin((i+1)/8*3.14)*14,136+i*21,244-Math.sin((i+1)/8*3.14)*17],'#7a4a2c',3);
+  /* 人 */E(190,196,5,6,'#d8a888');PL([181,222,185,202,195,202,199,222],d.coat?'#2a5a8a':'#b8342c');if(!d.dog){E(222,220,8,4.5,'#3a2214');E(231,215,4,4,'#3a2214');LN([214,218,209,211],'#3a2214',2.4);LN([218,223,218,229],'#3a2214',2);LN([227,223,227,229],'#3a2214',2);}
+  /* 雪だるま */E(62,264,20,18,'#fff');E(62,238,14,13,'#fff');E(57,236,1.8,1.8,'#222');E(66,236,1.8,1.8,'#222');PL([62,240,d.nose?48:76,242,62,244],'#e8803a');R(52,216,20,11,'#22222c');R(47,225,30,3,'#22222c');if(!d.scarf){LN([50,250,74,250],'#b8342c',5);LN([70,250,74,264],'#b8342c',5);}
+  /* 木とそり */tree(346,280,1.25,'#1f3f38');PL([332,240,346,216,360,240],'rgba(255,255,255,.75)');if(!d.star)star(346,204,7);PL([292,280,322,280,318,270,294,270],'#8a3a24');LN([286,284,326,284],'#4a2a18',2.5);
+  for(i=0;i<60;i++)E((i*97)%400,(i*53)%300,1.5,1.5,'rgba(255,255,255,.8)');
+ },q:[['sun',330,118,30],['chim',94,152,14],['roof',172,154,24],['wind',312,196,13],['cross',247,68,14],['clock',247,136,13],['coat',190,210,16],['dog',222,219,17],['nose',62,241,18],['scarf',64,253,17],['star',346,204,15]]},
+{n:'仮面の夜会',f:function(d){
+  R(0,0,400,300,lg(0,300,['#3a1220','#5a1c2c','#1c0810']));for(var i=0;i<5;i++){R(20+i*88,0,5,230,'#c89a48');PA('M'+(25+i*88)+' 60Q'+(66+i*88)+' 10 '+(108+i*88)+' 60',null,'#c89a48',3);}
+  /* シャンデリア */LN([200,0,200,34],'#e0b860',3);PA('M140 52Q200 92 260 52',null,'#e0b860',4);LN([200,34,200,72],'#e0b860',4);for(i=0;i<(d.cand?5:6);i++){var x=140+i*24;R(x-2.5,38,5,13,'#fff4d8');E(x,33,3.4,6,'#ffd870');GL(x,33,22,'#ffc050',.9);}GL(200,50,120,'#ffb040',.35);
+  PL([0,230,400,230,400,300,0,300],lg(230,300,['#6a4a34','#2a1810']));for(i=0;i<9;i++)PL([i*50-60,300,i*46+6,230,i*46+28,230,i*50-34,300],'rgba(255,220,160,.12)');
+  /* 女 */PA('M84 296C88 220 104 196 112 172H146C154 196 172 220 178 296Z',d.gown?'#2f6a5a':'#b8893a');PA('M112 172C106 150 112 138 116 132H142C146 138 152 150 146 172Z',d.gown?'#2f6a5a':'#b8893a');R(122,112,14,24,'#e8c4a0');E(129,98,18,22,'#f0d0b0');PA('M108 100C102 62 156 62 150 100C146 84 114 84 108 100Z','#2a1810');E(129,68,11,10,'#2a1810');PA('M110 92Q129 84 148 92L144 104Q136 106 129 99Q122 106 114 104Z',d.mask?'#c23a4a':'#1c1c2c');E(120,96,3.4,2.5,'#fff');E(138,96,3.4,2.5,'#fff');E(120,96,1.6,1.6,'#222');E(138,96,1.6,1.6,'#222');PA('M122 111Q129 116 136 111',null,'#b03a3c',3);if(!d.plume)PA('M148 90C164 74 166 52 158 38C148 52 142 72 144 90Z','#e6dcc8');
+  PA('M112 146C90 158 84 176 92 190',null,'#e8c4a0',7);if(!d.fan){PA('M92 192L62 172A36 36 0 0 1 96 152Z','#d8c8a8','#8a5a2c',1.5);LN([92,192,76,160],'#8a5a2c',1.2);}
+  /* 男 */PA('M220 296L228 178Q256 156 286 178L296 296Z','#15151f');PL([248,168,257,206,266,168],'#f4efe4');PL([251,172,257,177,263,172,263,181,257,177,251,181],d.tie?'#c23a30':'#15151f');E(257,142,18,22,'#dcb088');PA('M238 136Q257 126 276 136L272 148Q264 149 257 143Q250 149 242 148Z','#e8e0d0');E(248,140,3.2,2.4,'#fff');E(266,140,3.2,2.4,'#fff');E(248,140,1.6,1.6,'#222');E(266,140,1.6,1.6,'#222');if(!d.must)PA('M247 153Q257 147 267 153Q257 156 247 153Z','#2a1810');PL([238,122,276,122,272,d.top?104:88,242,d.top?104:88],'#15151f');LN([230,122,284,122],'#15151f',5);R(241,113,32,5,'#8a2a34');
+  PA('M232 190C206 200 196 190 186 176',null,'#15151f',11);E(184,174,6,6,'#dcb088');if(!d.glass){PL([176,152,192,152,184,166],'rgba(255,225,140,.85)');LN([184,166,184,178],'#e8e0d0',2);}
+  if(!d.flower)E(278,190,6,6,'#e04a5a');
+  /* 奥の客と時計 */E(352,128,24,24,'#c89a48');E(352,128,19,19,'#f4ead0');LN([352,128,352,114],'#222',2.4);LN(d.time?[352,128,363,128]:[352,128,342,122],'#222',2.8);R(338,152,28,60,'#6a3f1c');E(352,190,8,8,'#e0b050');
+  if(!d.cat2){PA('M326 288C322 262 336 254 344 252C352 254 364 264 362 288Z','#e8e2d8');E(344,248,10,9,'#e8e2d8');PL([336,244,337,233,343,240],'#e8e2d8');PL([345,240,351,233,352,244],'#e8e2d8');E(340,248,1.6,1.6,'#222');E(348,248,1.6,1.6,'#222');}
+ },q:[['cand',260,42,16],['gown',130,238,34,84,177,132,296],['mask',129,97,19],['plume',156,62,20],['fan',82,172,20],['tie',257,177,14],['must',257,153,13],['top',257,97,20],['glass',184,162,14],['flower',278,190,12],['time',352,128,18],['cat2',344,264,24]]},
+{n:'星をよむ塔',f:function(d){
+  R(0,0,400,300,lg(0,300,['#0a0c26','#1e2358','#4a3a6a']));for(var i=0;i<5;i++)PA('M-10 '+(50+i*20)+'C90 '+(10+i*26)+' 170 '+(120+i*8)+' 410 '+(30+i*24),null,'rgba(140,160,240,.10)',14);
+  for(i=0;i<34;i++)E((i*131)%400,(i*59)%180,1.3+i%3*.6,1.3+i%3*.6,'#fff2c8');
+  /* 星座 */var cs=[[250,40],[276,58],[304,52],[326,74],[318,104],[350,112],[362,82]];if(d.cons)cs.pop();for(i=1;i<cs.length;i++)LN([cs[i-1][0],cs[i-1][1],cs[i][0],cs[i][1]],'rgba(200,215,255,.5)',1.3);cs.forEach(function(p){star(p[0],p[1],5);});
+  /* 惑星 */E(76,64,19,19,d.plan?'#6aa0c8':'#d89a5a');PA('M44 72Q76 88 110 54',null,'#f0d8a0',4);if(!d.comet){PA('M176 34Q206 26 232 6Q204 36 178 42Z','rgba(190,220,255,.55)');E(176,38,5,5,'#fff');GL(176,38,20,'#a0c8ff',.9);}
+  /* 塔の部屋 */PA('M0 300V196H60V178H340V196H400V300Z','#2c2234');R(0,232,400,68,lg(232,300,['#5a3a2a','#2a1810']));PA('M60 232V178H340V232Z','rgba(12,14,40,.6)');for(i=0;i<8;i++)R(60+i*38,178,5,54,'#6a4a34');R(56,174,288,7,'#8a6a44');
+  /* 望遠鏡 */c0.save();c0.translate(196,190);c0.rotate(d.tele?.5:-.5);R(-52,-10,104,20,'#b8863a');R(44,-14,18,28,'#e0b860');R(-62,-6,12,12,'#6a4420');R(-12,-12,5,24,'#8a5a20');c0.restore();LN([196,196,170,266],'#5a3a20',5);LN([196,196,222,266],'#5a3a20',5);LN([196,196,196,268],'#5a3a20',5);
+  /* 学者 */PA('M88 284C88 236 100 216 116 214C134 216 146 236 146 284Z',d.robe?'#6a2a3a':'#28406a');E(118,200,12,14,'#e4bc98');PA('M106 204Q110 236 118 238Q128 234 130 204Q118 214 106 204Z',d.beard?'#5a3a20':'#e8e4dc');if(d.hat)PA('M105 198C102 180 134 180 131 198Q118 190 105 198Z','#e8e4dc');else{PL([102,194,118,154,134,194],'#28305a');star(118,176,4);}PA('M136 230L160 218',null,d.robe?'#6a2a3a':'#28406a',8);E(162,216,5,5,'#e4bc98');E(114,198,1.6,1.6,'#222');E(123,198,1.6,1.6,'#222');
+  /* 地球儀・本・ふくろう */E(284,232,d.globe?0:20,d.globe?0:20,'#3a7a9a');if(!d.globe){PA('M272 224q8 -8 14 0q4 10 -6 12q-10 -2 -8 -12M288 236q8 -4 10 4q-6 8 -10 -4','#7aa04a');PA('M284 210A22 22 0 0 1 284 254',null,'#c89a48',3);R(281,254,6,14,'#8a5a2c');E(284,270,14,4,'#8a5a2c');}
+  R(330,250,54,10,'#7a2a2a');R(334,240,48,10,'#2a5a4a');if(!d.bk)R(330,230,50,10,'#a87a34');
+  if(!d.owl){E(36,170,15,20,'#7a5a3a');E(30,162,6,6,'#fff4d0');E(42,162,6,6,'#fff4d0');E(30,162,3,3,'#222');E(42,162,3,3,'#222');PL([36,164,33,170,39,170],'#e0a040');PL([24,156,26,146,32,154],'#7a5a3a');PL([48,156,46,146,40,154],'#7a5a3a');}
+  E(246,262,6,8,'#ffd870');R(240,268,12,6,'#c89a48');if(!d.lampg)GL(246,260,40,'#ffb040',1);else E(246,262,6,8,'#4a4a5a');
+ },q:[['cons',356,98,22],['plan',76,64,23],['comet',200,27,24],['tele',214,178,30,138,257,148,232],['robe',118,258,26,88,162,216,284],['beard',118,222,15],['hat',118,172,20],['globe',284,234,24],['bk',355,235,20],['owl',36,166,20],['lampg',246,262,16]]},
+{n:'真夜中の庭園',f:function(d){
+  R(0,0,400,300,lg(0,170,['#0e1a34','#2a4668','#6a86a0']));E(92,54,23,23,'#f4f0dc');GL(92,54,80,'#dfe8ff',.4);if(!d.crat){E(84,48,5.5,5.5,'#b4b2a0');E(100,60,4.5,4.5,'#b4b2a0');E(88,66,3,3,'#b4b2a0');}
+  /* 屋敷 */R(230,76,150,96,'#2a2436');PL([222,78,305,38,388,78],'#1c1826');for(var i=0;i<4;i++)for(var j=0;j<2;j++)R(244+i*34,90+j*38,16,24,(i===2&&j===0)?(d.wino?'#3a3850':'#ffd070'):(i+j)%2?'#ffd070':'#3a3850');R(297,144,17,28,'#6a3a20');if(!d.chm)R(344,36,13,28,'#1c1826');
+  /* 生垣 */for(i=0;i<12;i++)E(i*38-6,174,27,17,'#16342a');R(0,176,400,124,lg(176,300,['#2a5038','#10261c']));PL([170,300,192,178,214,178,250,300],'#a89a80');
+  /* 噴水 */E(202,250,68,17,'#8a8a94');E(202,247,60,12,'#4a88a8');R(196,206,12,40,'#a8a8b0');E(202,206,30,7,'#8a8a94');E(202,204,25,4.6,'#6ab0d0');for(i=-2;i<=2;i++){if(d.jet&&i===2)continue;PA('M202 186Q'+(202+i*15)+' 172 '+(202+i*24)+' 240',null,'rgba(200,232,255,.75)',2.4);}LN([202,204,202,178],'rgba(220,240,255,.9)',4);
+  /* 像 */R(48,214,34,40,'#9a9aa4');R(44,210,42,6,'#b8b8c0');PA('M54 210C52 180 58 168 65 166C74 168 78 182 76 210Z','#c4c4cc');E(65,157,8,9,'#c4c4cc');if(d.arm)PA('M72 176Q86 186 82 204',null,'#c4c4cc',5);else PA('M72 176Q88 166 90 148',null,'#c4c4cc',5);
+  /* バラ */[[20,266],[42,276],[118,272],[138,284],[104,288]].forEach(function(p){E(p[0],p[1],11,9,'#1e4a30');E(p[0],p[1]-3,6,6,'#d83a4a');});E(282,276,16,11,'#1e4a30');E(276,270,6,6,d.rosec?'#f4d050':'#d83a4a');E(289,273,6,6,d.rosec?'#f4d050':'#d83a4a');
+  /* 椅子と本 */R(316,238,58,6,'#7a4a2c');R(316,220,58,5,'#7a4a2c');R(320,244,4,22,'#3a2414');R(366,244,4,22,'#3a2414');if(!d.bookb)PL([334,238,340,230,360,230,356,238],'#c23a3a');
+  /* 蝶・小鳥・街灯 */function bf(x,y,f){E(x-5,y-3,6,4.4,f,.5);E(x+5,y-3,6,4.4,f,-.5);E(x-4,y+4,4,3,f);E(x+4,y+4,4,3,f);LN([x,y-6,x,y+6],'#222',1.6);}bf(150,206,'#ffc850');if(!d.fly)bf(252,212,'#8ad0ff');
+  R(166,120,5,66,'#0c1018');E(168.5,112,8,10,'#ffe9a0');GL(168,112,40,'#ffe08a',.9);if(!d.bird){E(202,170,7,5,'#c8d8f0');E(208,166,3.6,3.6,'#c8d8f0');PL([211,166,216,167,211,168],'#e0a040');PL([196,170,188,167,196,173],'#c8d8f0');}
+  if(!d.bat){PA('M140 38q-9 -9 -17 -2q5 1 5 6q6 -3 12 1q6 -4 12 -1q0 -5 5 -6q-8 -7 -17 2Z','#0a0c16');}
+  /* 門と人影 */if(!d.key2){E(326,184,5,6,'#d8b090');PL([318,212,321,190,331,190,334,212],'#5a2440');}
+ },q:[['crat',91,55,20],['wino',320,102,14],['chm',350,46,16],['jet',240,214,18],['arm',85,176,20],['rosec',282,273,17],['bookb',347,234,15],['fly',252,212,14],['bird',203,169,14],['bat',140,38,19],['key2',326,198,18]]}
+];
+var tex=null;
+function texture(){if(tex)return tex;var v=tex=document.createElement('canvas');v.width=800;v.height=600;var c=v.getContext('2d'),r=NG.seed(9);c.fillStyle='#808080';c.fillRect(0,0,800,600);for(var i=0;i<4200;i++){var x=r()*800,y=r()*600,a=r()*.7-.35+(y>300?0:.6),l=10+r()*26;c.strokeStyle=r()<.5?'rgba(255,255,255,.10)':'rgba(0,0,0,.10)';c.lineWidth=2+r()*4;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke();}c.globalAlpha=.10;c.fillStyle='#000';for(i=0;i<800;i+=3)c.fillRect(i,0,1,600);for(i=0;i<600;i+=3)c.fillRect(0,i,800,1);return v;}
+function paint(i,d,mir){var v=document.createElement('canvas');v.width=800;v.height=600;var c=c0=v.getContext('2d');c.save();c.scale(2,2);if(mir){c.translate(400,0);c.scale(-1,1);}c.beginPath();c.rect(0,0,400,300);c.clip();SC[i].f(d||{});c.restore();
+  c.globalCompositeOperation='overlay';c.drawImage(texture(),0,0);c.globalCompositeOperation='source-over';var g=c.createRadialGradient(400,280,200,400,300,520);g.addColorStop(0,'rgba(60,30,0,0)');g.addColorStop(1,'rgba(20,8,0,.45)');c.fillStyle=g;c.fillRect(0,0,800,600);return v;}
+/* ---- 進行 ---- */
+var B=[];
+function layout(w,h){W=w;H=h;var top=78,bot=72,pad=12,ch=h-top-bot,land=w/ch>1.15,pw,ph;if(land){pw=Math.min((w-pad*3-24)/2.2,ch*4/3-40);ph=pw*.75;var gp=Math.max(34,pw*.1),x0=(w-pw*2-gp)/2;B=[{x:x0,y:top+(ch-ph)/2,w:pw,h:ph},{x:x0+pw+gp,y:top+(ch-ph)/2,w:pw,h:ph}];}
+  else{ph=Math.min((ch-44)/2,(w-pad*2-14)*.75);pw=ph/.75;var y0=top+(ch-ph*2-34)/2+4;B=[{x:(w-pw)/2,y:y0,w:pw,h:ph},{x:(w-pw)/2,y:y0+ph+34,w:pw,h:ph}];}}
+function begin(n,sc,lo){var i=(n-1)%8,hard=n>8,cnt=hard?7:5,q=K.shuf(SC[i].q).slice(0,cnt),mir=hard&&Math.random()<.5,da={},db={};q.forEach(function(k){(Math.random()<.5?da:db)[k[0]]=1;});
+  S={n:n,i:i,t:0,lim:hard?100-(n-9)*3:95-(n-1)*3,sc:sc||0,q:q.map(function(k){return{x:mir?400-k[1]:k[1],y:k[2],r:k[3],bx:k[4]==null?null:mir?[400-k[5],400-k[4],k[6],k[7]]:k.slice(4),f:0,a:0};}),im:[paint(i,da,mir),paint(i,db,mir)],lo:lo==null?2:lo,miss:0,co:0,end:0,hint:null,cross:[],found:0};S.left=S.lim;dots();}
+function dots(){$('dots').innerHTML=S.q.map(function(q,i){return'<i class="'+(i<S.found?'f':'')+'"></i>';}).join('');NG.set('nL',S.lo);$('tL').disabled=S.lo<1;}
+function tap(p){if(S.end||S.t<.5)return;for(var i=0;i<2;i++){var b=B[i];if(p.x<b.x-6||p.x>b.x+b.w+6||p.y<b.y-6||p.y>b.y+b.h+6)continue;var x=(p.x-b.x)/b.w*400,y=(p.y-b.y)/b.h*300,ex=Math.max(6,9*400/b.w),best=null,bd=1e9;S.q.forEach(function(q){var d=Math.hypot(q.x-x,q.y-y);if(!q.f&&d<Math.max(q.r+ex,20*400/b.w)&&d<bd){bd=d;best=q;}});
+    if(!best)S.q.forEach(function(q){if(!q.f&&q.bx&&x>q.bx[0]&&x<q.bx[1]&&y>q.bx[2]&&y<q.bx[3])best=q;});
+    if(best){best.f=1;S.found++;S.co++;var pt=Math.round(200+S.left*4)*Math.min(5,S.co);S.sc+=pt;S.hint=null;A.tone(600+S.co*90,.16,'triangle',.12);A.tone(900+S.co*120,.3,'sine',.08,.07);B.forEach(function(q){var X=q.x+best.x/400*q.w,Y=q.y+best.y/300*q.h;P.ring(X,Y,best.r*q.w/400,50,'#ffe08a');P.burst(X,Y,14,['#ffe08a','#ffffff'],{sp:140});});P.text(p.x,p.y-30,'+'+pt,'#ffe08a',22);dots();if(S.found>=S.q.length)win();}
+    else if(!S.q.some(function(q){return q.f&&Math.hypot(q.x-x,q.y-y)<q.r;})){S.co=0;S.miss++;S.left-=5;A.bad();NG.shake(6);S.cross.push({x:p.x,y:p.y,t:.8});P.text(p.x,p.y-26,'－5秒','#ff8a7a',20);}
+    return;}}
+function win(){S.end=1;var bonus=Math.round(S.left)*20,s=NG.store,n=S.n;S.sc+=bonus;s.room=Math.max(s.room||1,Math.min(16,n+1));var st=S.miss===0&&S.lo===S.lo0?3:S.miss<=2?2:1;s.st=s.st||{};var rec=S.sc-S.sc0>((s.pt=s.pt||{})[n]||0);if(rec)s.pt[n]=S.sc-S.sc0;s.st[n]=Math.max(s.st[n]||0,st);s.save();A.win();NG.ban('鑑定完了','すべての手ぐせを見抜いた',1.6);
+  NG.after(1.9,function(){NG.result({rank:'★'.repeat(st)+'<span style="opacity:.25">'+'★'.repeat(3-st)+'</span>',title:'第'+n+'展示室「'+SC[S.i].n+'」',big:(S.sc-S.sc0).toLocaleString()+' 点',rec:rec,rows:[['残り時間',Math.ceil(S.left)+'秒'],['見まちがい',S.miss+'回'],['ルーペ',(S.lo0-S.lo)+'回']],score:S.sc-S.sc0,next:n<16?{t:'次の展示室へ',fn:function(){NG.play(n+1);}}:null,share:'贋作ギャラリー 第'+n+'展示室の贋作を見抜いた！ 残り'+Math.ceil(S.left)+'秒、'+'★'.repeat(st)});});}
+function lose(){S.end=2;S.left=0;A.lose();NG.shake(10);NG.ban('時間切れ','光っている所が、残りのちがい',2.2);NG.after(3.2,function(){NG.result({title:'贋作は、闇に消えた',big:S.found+' / '+S.q.length,text:'もう一度遊ぶと、ちがいの場所が変わります。',rows:[['見まちがい',S.miss+'回']],score:0,share:'贋作ギャラリーに挑戦中。第'+S.n+'展示室の贋作が手ごわい…'});});}
+function loupe(){if(!S||S.end||S.lo<1||S.hint)return;var q=S.q.filter(function(k){return!k.f;});if(!q.length)return;S.lo--;var k=K.pick(q);S.hint={x:k.x+NG.rnd(-14,14),y:k.y+NG.rnd(-10,10),t:5};A.good();dots();}
+function update(dt){S.t+=dt;P.step(dt);S.q.forEach(function(q){if(q.f||S.end===2)q.a=Math.min(1,q.a+dt*3);});if(S.hint){S.hint.t-=dt;if(S.hint.t<=0)S.hint=null;}for(var i=S.cross.length-1;i>=0;i--)if((S.cross[i].t-=dt)<=0)S.cross.splice(i,1);
+  if(!S.end){var o=S.left;S.left-=dt;if(S.left<10&&Math.ceil(o)!==Math.ceil(S.left)){A.tone(880,.05,'square',.04);}A.intensity(S.left<20?1:0);if(S.left<=0)lose();}
+  NG.set('hSc',S.sc.toLocaleString());NG.set('hN','第'+S.n+'展示室「'+SC[S.i].n+'」');NG.bar('hP',S.left/S.lim);NG.set('hT',Math.max(0,Math.ceil(S.left)));}
+function frame(c,b,im,t){var f=Math.max(6,b.w*.028);c.save();c.shadowColor='rgba(0,0,0,.8)';c.shadowBlur=26;c.shadowOffsetY=10;c.fillStyle='#5a3a14';c.fillRect(b.x-f,b.y-f,b.w+f*2,b.h+f*2);c.restore();
+  var g=c.createLinearGradient(b.x-f,b.y-f,b.x+b.w+f,b.y+b.h+f);['#f6dc94','#a87428','#f0cc78','#7a4e18','#e8c06a'].forEach(function(q,i){g.addColorStop(i/4,q);});c.fillStyle=g;c.fillRect(b.x-f,b.y-f,b.w+f*2,b.h+f*2);c.strokeStyle='rgba(60,30,0,.7)';c.lineWidth=1;c.strokeRect(b.x-f*.55,b.y-f*.55,b.w+f*1.1,b.h+f*1.1);c.strokeStyle='rgba(255,240,190,.6)';c.strokeRect(b.x-f+1,b.y-f+1,b.w+f*2-2,b.h+f*2-2);c.fillStyle='#120a04';c.fillRect(b.x-1.5,b.y-1.5,b.w+3,b.h+3);c.drawImage(im,b.x,b.y,b.w,b.h);}
+function wall(c,w,h){var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#1a1410');g.addColorStop(.5,'#2e2018');g.addColorStop(1,'#120c0a');c.fillStyle=g;c.fillRect(-20,-20,w+40,h+40);c.strokeStyle='rgba(230,181,103,.05)';c.lineWidth=1;c.beginPath();for(var x=0;x<w;x+=34){c.moveTo(x,0);c.lineTo(x,h);}c.stroke();}
+function draw(c,w,h,dt,t){wall(c,w,h);if(!S)return;
+  B.forEach(function(b,i){NG.glow(c,b.x+b.w/2,b.y,b.w*.7,'#ffcf80',.22);var o=NG.ease(L(S.t*1.8-i*.2,0,1));c.save();c.globalAlpha=o;c.translate(0,(1-o)*24);frame(c,b,S.im[i],t);c.restore();
+    var k=b.w/400;S.q.forEach(function(q){if(!q.a)return;var X=b.x+q.x*k,Y=b.y+q.y*k,r=Math.max(13,q.r*k)*(1.5-.5*q.a);c.strokeStyle=q.f?'#ffe08a':'#ff6a5a';c.lineWidth=3;c.shadowColor='#000';c.shadowBlur=5;c.beginPath();c.arc(X,Y,r,-1.2,-1.2+TAU*q.a);c.stroke();c.shadowBlur=0;});
+    if(S.hint){var a=Math.min(1,S.hint.t),R1=52*k*(1+.08*Math.sin(t*5));c.save();c.beginPath();c.rect(b.x,b.y,b.w,b.h);c.clip();c.fillStyle='rgba(0,0,0,'+.5*a+')';c.beginPath();c.rect(b.x,b.y,b.w,b.h);c.arc(b.x+S.hint.x*k,b.y+S.hint.y*k,R1,0,TAU,true);c.fill();c.strokeStyle='#ffe08a';c.globalAlpha=a;c.lineWidth=4;c.beginPath();c.arc(b.x+S.hint.x*k,b.y+S.hint.y*k,R1,0,TAU);c.stroke();c.restore();}});
+  S.cross.forEach(function(q){c.globalAlpha=Math.min(1,q.t*2);c.strokeStyle='#ff5a4a';c.lineWidth=4;c.beginPath();c.moveTo(q.x-10,q.y-10);c.lineTo(q.x+10,q.y+10);c.moveTo(q.x+10,q.y-10);c.lineTo(q.x-10,q.y+10);c.stroke();c.globalAlpha=1;});
+  P.draw(c);NG.vig(c,w,h,.35);}
+function art(c,w,h){wall(c,w,h);NG.glow(c,w*.34,h*.1,h*.8,'#ffcf80',.35);NG.glow(c,w*.72,h*.1,h*.7,'#ffcf80',.25);var a=paint(0,{}),b=paint(1,{mole:1}),ph=h*.62;frame(c,{x:w*.05,y:h*.17,w:ph*4/3,h:ph},a);var q={x:w*.6,y:h*.25,w:h*.5*4/3,h:h*.5};frame(c,q,b);
+  var lx=w*.6,ly=h*.6,r=h*.25;c.save();c.shadowColor='#000';c.shadowBlur=24;c.strokeStyle='#2a1a0c';c.lineWidth=h*.055;c.lineCap='round';c.beginPath();c.moveTo(lx+r*.75,ly+r*.75);c.lineTo(lx+r*1.55,ly+r*1.5);c.stroke();c.restore();c.save();c.beginPath();c.arc(lx,ly,r,0,TAU);c.clip();c.fillStyle='#000';c.fillRect(lx-r,ly-r,r*2,r*2);var z=2.1,sw=800/z*(r*2)/(ph*4/3),sx=402-sw/2,sy=300-sw/2;c.drawImage(a,sx,sy,sw,sw,lx-r,ly-r,r*2,r*2);var g=c.createRadialGradient(lx-r*.4,ly-r*.5,2,lx,ly,r);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(.4,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.4)');c.fillStyle=g;c.fillRect(lx-r,ly-r,r*2,r*2);c.restore();c.strokeStyle='#e6b567';c.lineWidth=h*.024;c.beginPath();c.arc(lx,ly,r,0,TAU);c.stroke();NG.vig(c,w,h,.5);}
+var pick=0;function sel(){return pick||Math.min(16,NG.store.room||1);}
+function rooms(){var e=$('rooms');e.innerHTML='';for(var i=1;i<=16;i++)(function(i){var b=document.createElement('button');b.innerHTML=i+'<small>'+'★'.repeat((NG.store.st||{})[i]||0)+'</small>';b.setAttribute('aria-label','第'+i+'展示室');b.disabled=i>(NG.store.room||1);if(i===sel())b.className='on';b.onclick=function(){A.click();pick=i;rooms();};e.appendChild(b);})(i);}
+$('tL').onclick=loupe;
+NG.game({id:'fake',key:'noir_fake_v1',def:{room:1,st:{},pt:{}},music:{bpm:84,drum:0,ch:[[45,57,60,64],[41,53,57,60],[43,55,59,62],[40,52,55,59]],lead:.5,vol:.6},
+ resize:layout,art:art,stat:function(s){var n=0;for(var k in s.st||{})n+=s.st[k];return'集めた星 <b>'+n+'</b>/48';},onTitle:function(){pick=0;rooms();},again:function(){return S.n;},
+ start:function(n){begin(n||sel(),0,2);S.lo0=S.lo;S.sc0=S.sc;NG.ban('第'+S.n+'展示室',SC[S.i].n+'　ちがいは'+S.q.length+'か所',1.5);},update:update,draw:draw,down:tap,key2:function(k,d,r){if(d&&!r&&k==='h')loupe();},get S(){return S;},get B(){return B;},SC:SC,paint:paint});
+})();
+</script>
+</body>
+</html>

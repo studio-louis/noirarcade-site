@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ソリティア・ノワール｜必ず解ける配りで遊べる無料ソリティア | NOIR ARCADE</title>
+<meta name="description" content="検証ずみの「必ず解ける配り」だけで遊べる無料のソリティア（クロンダイク）。1枚めくりと3枚めくり、日替わりの勝負、ヒント、もどすボタンつき。スマホとPCで、登録なしで遊べます。">
+<link rel="canonical" href="https://noirarcade.com/games/solitaire/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ソリティア・ノワール｜必ず解ける配りで遊べる無料ソリティア">
+<meta property="og:description" content="配られるのは、必ず解けると確かめた並びだけ。負けたら言い訳できない、夜の無料ソリティア。">
+<meta property="og:url" content="https://noirarcade.com/games/solitaire/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/solitaire.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/games/solitaire/#game","name":"ソリティア・ノワール","url":"https://noirarcade.com/games/solitaire/","description":"配られるのは、必ず解けると確かめた並びだけ。負けたら言い訳できない、夜の無料ソリティア。","image":"https://noirarcade.com/assets/og/solitaire.jpg","inLanguage":"ja","genre":["カードゲーム","ソリティア"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 全年齢","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"author":{"@id":"https://noirarcade.com/#org"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png","email":"contact@noirarcade.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"ソリティア・ノワール","item":"https://noirarcade.com/games/solitaire/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<link rel="stylesheet" href="/assets/ng/ng.css?v=1">
+<style>
+:root{--acc:#e8c06a}
+.md{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(400px,100%)}.md button{border:1.5px solid var(--line);border-radius:12px;padding:8px 4px;background:rgba(255,255,255,.04);font-size:13px;font-weight:700}.md small{display:block;font-size:10.5px;color:var(--dim);font-weight:400}.md .on{border-color:var(--acc);background:rgba(232,192,106,.14)}
+.tools{position:absolute;left:0;right:0;bottom:0;padding:0 8px calc(env(safe-area-inset-bottom) + 10px);display:none;gap:8px;justify-content:center;z-index:12;pointer-events:none}
+.playing .tools{display:flex}.tools button{pointer-events:auto;border:1.5px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;background:rgba(6,24,20,.9);font-size:13px;font-weight:700;white-space:nowrap}.tools button:disabled{opacity:.35}.tools .go{background:linear-gradient(100deg,var(--acc),var(--gold2));color:#1a1206;border:0;display:none}
+</style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="hud" id="hud">
+<div class="c"><small id="hA">DEAL</small><b id="hS" style="font-size:18px"></b></div>
+  <div class="c" style="text-align:center"><small>TIME</small><b id="hT"></b></div>
+  <div class="c r"><small>MOVES</small><b id="hM" class="a"></b></div>
+  <button class="pz" id="bPause" aria-label="一時停止">II</button>
+</div>
+<div class="ban" id="ban"></div>
+<div class="tools"><button id="tU">↩ もどす</button><button id="tH">💡 ヒント</button><button id="tA" class="go">✨ 自動でしあげる</button></div>
+<div class="screen" id="sTitle">
+  <a class="back" href="/">‹ NOIR ARCADE</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">ONE MAN, FIFTY-TWO CARDS</div>
+  <h1>ソリティア・<br>ノワール</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495" role="img" aria-label="緑のテーブルに並ぶトランプと、帽子の探偵が描かれた絵札"></canvas></div>
+  <p>依頼のない夜、探偵はひとりでカードを並べる。<br>この山は、必ず解ける。</p>
+  <div class="row"><button class="btn main" id="bStart">カードを配る</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <div class="md" role="group" aria-label="めくり方"><button id="d1">1枚めくり<small>はじめての方へ</small></button><button id="d3">3枚めくり<small>じっくり考える</small></button><button id="dd">今夜の勝負<small>日替わり</small></button></div>
+  <div class="stat" id="tStat"></div>
+  <p class="ageline"><span class="rate">全年齢</span>　どなたでも遊べます</p>
+  <a class="artlink" href="/column/solitaire-odds/"><small>READ</small>読みもの「ソリティアは何回に1回解けるのか」</a>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>ソリティア・ノワールの遊び方</h2>
+    <ol><li>場札は、赤と黒を交互に、数字が1つずつ小さくなるように重ねます。</li><li>A（エース）が出たら上の組札へ。同じマークをAからKまで順番に積み、4つ完成するとクリアです。</li><li>左上の山札をタップするとカードがめくれます。山札は何回でもくり返せます。</li><li>空いた列に置けるのはK（キング）だけです。</li><li>カードをタップすると、置ける場所へ自動で動きます。指で運んで置くこともできます。</li><li>配られるのは、解けることをプログラムで確かめた並びだけです。</li></ol>
+    <p>PC：クリックで自動移動、ドラッグで運ぶ、スペースで山札、Zでもどす、Hでヒント</p>
+    <p>ジャンル：カードゲーム・ソリティア ／ プレイ時間：1回3〜8分 ／ 対象年齢：全年齢 ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/">NOIR ARCADEのほかのゲームを見る</a></p>
+  </details>
+</div>
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+    <div class="st"><i>🂠</i><div><b>赤と黒を交互に</b><span>数字が<em>1つ小さい、色ちがい</em>のカードを重ねていく。</span></div></div>
+    <div class="st"><i>🅰️</i><div><b>Aから順に積む</b><span>上の4か所に、同じマークを<em>AからKまで</em>。全部そろえばクリア。</span></div></div>
+    <div class="st"><i>👆</i><div><b>タップで自動移動</b><span>カードを押すと<em>置ける場所</em>へ動く。運んで置いてもいい。</span></div></div>
+    <div class="st"><i>🔍</i><div><b>必ず解ける</b><span>並びは<em>検証ずみ</em>。迷ったら、もどすとヒントは何回でも使える。</span></div></div>
+  </div>
+  <button class="btn main" id="bHowOk">わかった</button>
+</div>
+<div class="screen" id="sPause">
+  <div class="sub">PAUSED</div>
+  <h2>一時停止</h2>
+  <button class="btn main" id="bRes">続ける</button>
+  <div class="row"><button class="btn ghost" id="bRe">最初から</button><button class="btn ghost" id="bQuit">タイトルへ</button></div>
+</div>
+<div class="screen" id="sRes">
+  <div class="rank" id="rRank"></div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rBig"></div>
+  <p id="rText"></p>
+  <div class="rows" id="rRows"></div>
+  <div class="row"><button class="btn main" id="bNext"></button><button class="btn main" id="bAgain">もう一度</button></div>
+  <div class="row"><button class="btn ghost" id="bShare">結果をシェア</button><button class="btn ghost" id="bTitle">タイトルへ</button></div>
+  <a class="artlink" href="/column/solitaire-odds/"><small>READ</small>読みもの「ソリティアは何回に1回解けるのか」</a>
+  <div class="nx"><a href="/games/royal/">ロイヤル・ノワール<small>ポーカーの役で戦うカードゲーム</small></a><a href="/games/corridor/">午前0時の回廊<small>異変を見つけて進むホラー</small></a></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<script src="/assets/cg/kit.js"></script>
+<script src="/assets/ng/ng.js?v=2"></script>
+<script>
+(function(){
+'use strict';
+var S1=[1,2,4,5,8,10,11,12,13,14,15,16,19,20,21,22,24,26,27,29,30,32,33,34,35,36,37,38,39,41,42,43,44,45,46,48,49,50,52,53,55,56,59,60,61,62,64,65,66,67,68,69,70,72,73,74,75,77,78,79,80,82,84,85,86,88,90,93,95,96,97,98,99,100,102,103,105,108,109,110,111,112,115,116,118,120,121,122,123,124,125,127,128,129,130,132,133,134,135,136,138,139,141,142,143,144,148,149,151,152,153,156,157,158,159,161,162,164,165,166,168,169,170,171,174,175,176,177,178,181,182,183,186,187,188,189,190,192,194,195,196,197,198,199,201,202,204,206,210,211,216,220,221,224,225,226,227,228,231,232],S3=[1,2,4,8,9,11,12,13,14,16,19,21,22,23,24,25,26,27,28,29,30,33,34,35,37,38,39,41,42,43,44,45,46,47,48,49,50,52,53,54,55,56,59,60,62,63,64,65,66,67,69,70,72,73,75,77,78,79,80,84,85,86,88,89,90,93,95,96,99,100,103,105,108,109,110,111,116,118,120,121,122,125,127,128,130,131,132,133,134,135,136,138,141,143,144,146,147,148,149,150,151,152,153,156,159,161,162,164,165,166,168,170,171,174,175,177,181,182,183,187,188,189,192,194,195,196,197,198,199,201,202,203,204,206,208,210,211,212,213,214,216,220,221,224,225,226,227,228,231,232,233,236,241,242,246,247,249,250,253,257];
+var $=K.$,A=NG.snd,P=new NG.Parts(300),L=K.clamp,W=0,H=0,S=null,TAU=Math.PI*2,g={},tr=null;
+var RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],SU=['♠','♥','♦','♣'],IN=['#17171f','#b3202c','#b3202c','#17171f'];
+function rk(c){return c%13;}function su(c){return c/13|0;}function red(c){var s=su(c);return s===1||s===2;}
+/* ---- カードの絵 ---- */
+function suit(c,s,x,y,r,f){c.save();c.translate(x,y);c.scale(r,r);c.fillStyle=f||IN[s];c.beginPath();if(s===1){c.moveTo(0,.95);c.bezierCurveTo(-1.5,-.2,-.75,-1.15,0,-.42);c.bezierCurveTo(.75,-1.15,1.5,-.2,0,.95);}else if(s===2){c.moveTo(0,-1.05);c.quadraticCurveTo(.3,-.4,.78,0);c.quadraticCurveTo(.3,.4,0,1.05);c.quadraticCurveTo(-.3,.4,-.78,0);c.quadraticCurveTo(-.3,-.4,0,-1.05);}else if(s===0){c.moveTo(0,-1.05);c.bezierCurveTo(1.6,.1,.8,1.05,.08,.42);c.quadraticCurveTo(.1,.8,.38,1);c.lineTo(-.38,1);c.quadraticCurveTo(-.1,.8,-.08,.42);c.bezierCurveTo(-.8,1.05,-1.6,.1,0,-1.05);}else{c.arc(0,-.5,.45,0,TAU);c.moveTo(-.05,.22);c.arc(-.5,.22,.45,0,TAU);c.moveTo(.95,.22);c.arc(.5,.22,.45,0,TAU);c.rect(-.12,-.2,.24,.7);c.moveTo(-.38,1);c.quadraticCurveTo(-.08,.8,-.08,.2);c.lineTo(.08,.2);c.quadraticCurveTo(.08,.8,.38,1);}c.fill();c.restore();}
+var LK=[{f:0,skin:K.SKINS[1],hc:'#1a1210',hair:'side',top:'shirt'},{f:1,skin:K.SKINS[0],hc:'#1a1210',hair:'lwave',top:'dress',smile:1},{f:0,skin:K.SKINS[1],hc:'#8a8a90',hair:'slick',top:'blazer',beard:1}],SPR={},CW=0;
+function face(c,cd,w,h){var s=su(cd),r=rk(cd),ink=IN[s],sm=w<150;var g1=c.createLinearGradient(0,0,0,h);g1.addColorStop(0,'#fffdf6');g1.addColorStop(1,'#ece2cd');c.fillStyle=g1;NG.rr(c,.5,.5,w-1,h-1,w*.09);c.fill();c.strokeStyle='rgba(60,40,20,.5)';c.lineWidth=Math.max(1,w*.008);c.stroke();
+  if(r>9){var pw=Math.round(w*.88),ph=Math.round(h*.63),v=document.createElement('canvas');v.width=pw;v.height=ph;var q=Object.assign({},LK[r-10]);q.col=['#23283c','#8a1a28','#a05a1a','#1f3a30'][s];q.hc=r===12?'#8a8a90':['#1a1210','#7a3a1a','#c9a050','#2a1a14'][s];q.seed=s*7+r;q.bg='bar';try{K.por(v,q,{});}catch(e){}var x=(w-pw)/2,y=h-ph-w*.06;c.save();NG.rr(c,x,y,pw,ph,w*.05);c.clip();c.drawImage(v,x,y);
+      /* 役ごとの小物：J 中折れ帽、Q ティアラ、K 王冠 */c.fillStyle=red(cd)?'rgba(140,20,30,.20)':'rgba(20,24,50,.26)';c.fillRect(x,y,pw,ph);c.restore();c.strokeStyle=ink;c.lineWidth=w*.014;NG.rr(c,x,y,pw,ph,w*.05);c.stroke();}
+  else if(r===0){suit(c,s,w/2,h*.62,w*.27);c.globalAlpha=.25;suit(c,s,w/2-w*.05,h*.60,w*.07,'#fff');c.globalAlpha=1;}
+  else{suit(c,s,w*.5,h*.655,w*.255);}
+  c.fillStyle=ink;c.textBaseline='alphabetic';c.textAlign='left';c.font='700 '+Math.round(w*.42)+'px Oswald,sans-serif';if(r===9)c.font='700 '+Math.round(w*.37)+'px Oswald,sans-serif';c.fillText(RK[r],w*.075,h*.285);suit(c,s,w*.76,h*.165,w*.145);}
+function back(c,w,h){var g1=c.createLinearGradient(0,0,w,h);g1.addColorStop(0,'#5a1420');g1.addColorStop(1,'#2a0a14');c.fillStyle='#e9dcc0';NG.rr(c,.5,.5,w-1,h-1,w*.09);c.fill();c.fillStyle=g1;NG.rr(c,w*.05,w*.05,w*.9,h-w*.1,w*.06);c.fill();c.save();c.clip();c.strokeStyle='rgba(232,192,106,.34)';c.lineWidth=w*.014;for(var i=-12;i<24;i++){c.beginPath();c.moveTo(i*w*.13,0);c.lineTo(i*w*.13+h,h);c.moveTo(i*w*.13,0);c.lineTo(i*w*.13-h,h);c.stroke();}c.restore();c.fillStyle='#2a0a14';c.beginPath();c.arc(w/2,h/2,w*.23,0,TAU);c.fill();c.strokeStyle='#e8c06a';c.lineWidth=w*.022;c.stroke();c.fillStyle='#e8c06a';c.textAlign='center';c.textBaseline='middle';c.font='700 '+Math.round(w*.24)+'px Oswald,sans-serif';c.fillText('N',w/2,h/2+w*.015);}
+function spr(k,w,h){var id=k+'_'+Math.round(w);if(SPR[id])return SPR[id];var d=Math.min(3,Math.max(2,window.devicePixelRatio||1)),v=document.createElement('canvas');v.width=Math.ceil(w*d);v.height=Math.ceil(h*d);var c=v.getContext('2d');c.scale(v.width/w,v.height/h);if(k==='b')back(c,w,h);else face(c,k,w,h);return SPR[id]=v;}
+/* ---- 配りとルール ---- */
+function deck(sd){var r=NG.seed(sd*7919+13),d=[],i,j,t;for(i=0;i<52;i++)d.push(i);for(i=51;i>0;i--){j=Math.floor(r()*(i+1));t=d[i];d[i]=d[j];d[j]=t;}return d;}
+function begin(dr,sd,day){var d=deck(sd),k=0,i;S={dr:dr,sd:sd,day:day||0,tab:[],st:[],pos:0,f:[0,0,0,0],t:0,mv:0,hist:[],cd:[],drag:null,end:0,hints:0,go:0,hint:null,z:0,trail:0};for(i=0;i<7;i++){S.tab.push({c:d.slice(k,k+i+1),u:i});k+=i+1;}S.st=d.slice(k);layout(W,H);for(i=0;i<52;i++){S.cd.push({x:g.x0,y:g.y0,fl:0,dl:0,z:0});}
+  S.tab.forEach(function(t,a){t.c.forEach(function(c,b){S.cd[c].dl=(a+b*7)*.028;});});tr=null;ui();}
+function snap(){return JSON.stringify([S.tab,S.st,S.pos,S.f]);}
+function push(){S.hist.push(snap());if(S.hist.length>400)S.hist.shift();S.mv++;S.hint=null;}
+function undo(){if(!S||S.end||S.go||!S.hist.length)return;var q=JSON.parse(S.hist.pop());S.tab=q[0];S.st=q[1];S.pos=q[2];S.f=q[3];S.mv++;S.hint=null;A.whoosh();ui();}
+function ui(){$('tU').disabled=!S.hist.length||S.end;var a=!S.end&&!S.go&&S.st.length===0&&S.tab.every(function(t){return t.u===0;});if(S.dr===1&&!S.end&&!S.go&&S.tab.every(function(t){return t.u===0||!t.c.length;}))a=true;$('tA').style.display=a?'block':'none';}
+function flip(t){if(!t.c.length){t.u=0;return;}if(t.u>=t.c.length){t.u=t.c.length-1;A.noise(.06,.12,2600,.8);}}
+function canF(c){return S.f[su(c)]===rk(c);}
+function canT(c,i){var t=S.tab[i].c;if(!t.length)return rk(c)===12;var e=t[t.length-1];return rk(e)===rk(c)+1&&red(e)!==red(c);}
+function draw1(){if(S.end||S.go)return;if(!S.st.length)return;push();if(S.pos>=S.st.length){S.pos=0;A.whoosh();}else{for(var i=0;i<S.dr&&S.pos<S.st.length;i++){S.cd[S.st[S.pos]].z=++S.z;S.pos++;}A.noise(.07,.16,2200,.7);A.tone(420,.05,'triangle',.05);}ui();}
+/* 移動元：{t:列, j:番目} / {w:1} / {f:スート} */
+function cards(s){return s.w?[S.st[S.pos-1]]:s.f!=null?[s.f*13+S.f[s.f]-1]:S.tab[s.t].c.slice(s.j);}
+function pull(s){if(s.w){S.st.splice(S.pos-1,1);S.pos--;}else if(s.f!=null)S.f[s.f]--;else{S.tab[s.t].c.splice(s.j);flip(S.tab[s.t]);}}
+function move(s,d){var a=cards(s);push();pull(s);a.forEach(function(c){S.cd[c].z=++S.z;});if(d.f!=null){S.f[d.f]++;var x=g.fx+d.f*g.gx+g.w/2,y=g.y0+g.h/2;A.tone(392*Math.pow(1.0595,S.f[d.f]),.22,'triangle',.11);A.tone(784*Math.pow(1.0595,S.f[d.f]),.3,'sine',.05,.04);P.burst(x,y,8,['#e8c06a','#fff'],{sp:110,life:.5});}else{S.tab[d.t].c=S.tab[d.t].c.concat(a);A.noise(.05,.2,1500,.8);A.tone(260,.05,'triangle',.07);}
+  ui();if(S.f[0]+S.f[1]+S.f[2]+S.f[3]===52)win();}
+function legal(s,d){var a=cards(s);if(d.f!=null)return a.length===1&&d.f===su(a[0])&&canF(a[0]);if(s.t===d.t&&s.t!=null)return false;return canT(a[0],d.t);}
+function best(s){var a=cards(s),c=a[0],i,e=-1;if(s.f==null&&a.length===1&&canF(c))return{f:su(c)};for(i=0;i<7;i++)if(s.t!==i&&canT(c,i)){if(S.tab[i].c.length)return{t:i};if(e<0)e=i;}if(e>=0&&!(s.t!=null&&s.j===0))return{t:e};return null;}
+function hint(){if(!S||S.end||S.go)return;S.hints++;var i,j,m=Math.min.apply(null,S.f),t,c,o=[];
+  for(i=0;i<7;i++){t=S.tab[i];if(!t.c.length)continue;c=t.c[t.c.length-1];if(canF(c))o.push([rk(c)<=m+1?90:t.u===t.c.length-1&&t.u>0?70:25,{t:i,j:t.c.length-1},{f:su(c)}]);var a=t.c[t.u];for(j=0;j<7;j++)if(j!==i&&canT(a,j)&&!(rk(a)===12&&t.u===0))o.push([t.u>0?80+t.u:30,{t:i,j:t.u},{t:j}]);}
+  if(S.pos){c=S.st[S.pos-1];if(canF(c))o.push([rk(c)<=m+1?85:40,{w:1},{f:su(c)}]);for(j=0;j<7;j++)if(canT(c,j))o.push([rk(c)===12?60:50,{w:1},{t:j}]);}
+  o.sort(function(a,b){return b[0]-a[0];});if(o.length)S.hint={s:o[0][1],d:o[0][2],t:0};else if(S.st.length)S.hint={st:1,t:0};else K.toast('打つ手がありません。「もどす」で少し前へ戻ろう');A.tone(880,.12,'sine',.08);}
+function auto(){if(S.go||S.end)return;S.go=.01;ui();}
+function autoStep(){/* 仕上げ：組札へ置けるものを1枚ずつ。山札にあれば順に送る */for(var i=0;i<7;i++){var t=S.tab[i];if(t.c.length&&canF(t.c[t.c.length-1])){move({t:i,j:t.c.length-1},{f:su(t.c[t.c.length-1])});return;}}for(i=0;i<S.st.length;i++)if(canF(S.st[i])){S.pos=i+1;move({w:1},{f:su(S.st[i])});return;}S.go=0;ui();}
+function win(){S.end=1;ui();var s=NG.store,k=S.dr===3?'b3':'b1',rec=!s[k]||S.t<s[k];if(rec)s[k]=Math.round(S.t);s.win=(s.win||0)+1;s.str=(s.str||0)+1;if(S.day)s.dd=S.day;s.live=0;s.save();A.win();NG.ban('SOLVED','事件解決',1.6);S.fall=[];var t=0;for(var r=12;r>=0;r--)for(var f=0;f<4;f++){S.fall.push({c:f*13+r,f:f,x:g.fx+f*g.gx,y:g.y0,vx:(K.pick([-1,1])*NG.rnd(60,250)),vy:NG.rnd(-240,20),dl:t+=.085});}S.f2=S.f.slice();
+  var T=S.t;NG.after(NG.FAST?.8:4.6,function(){NG.result({rank:'SOLVED',title:(S.day?'今夜の勝負　':'')+S.dr+'枚めくり',big:tm(T),rec:rec,rows:[['動かした回数',S.mv+'回'],['ヒント',S.hints+'回'],['これまでの勝ち',s.win+'回']],text:S.hints===0&&S.mv<130?'むだのない手つき。次の依頼も任せられそうだ。':'',score:0,next:{t:'次のカードを配る',fn:function(){NG.play({n:1});}},share:'ソリティア・ノワール（'+S.dr+'枚めくり'+(S.day?'・今夜の勝負':'')+'）を'+tm(T)+'、'+S.mv+'手で解決！'});});}
+function tm(t){t=Math.floor(t);return Math.floor(t/60)+':'+('0'+t%60).slice(-2);}
+/* ---- 画面 ---- */
+function layout(w,h){W=w;H=h;var wide=w>h*1.05,gap,cw;if(wide){cw=Math.min((w-60)/7*.8,(h-150)/3.55/1.42,118);gap=cw*.2;}else{gap=Math.min(7,w*.014);cw=(Math.min(w,640)-14-gap*6)/7;}var ch=cw*1.45,tw=cw*7+gap*6;g={w:cw,h:ch,gx:cw+gap,x0:(w-tw)/2,y0:wide?70:82,wide:wide};g.fx=g.x0+g.gx*3;g.ty=g.y0+ch+(wide?18:22);g.bot=h-70;if(CW!==Math.round(cw)){SPR={};CW=Math.round(cw);}if(tr)tr=null;}
+function gapOf(t){var n=t.c.length,dn=t.u,up=Math.max(0,n-1-t.u),d=g.h*.13,u=g.h*.30,avail=g.bot-g.ty-g.h;var need=dn*d+up*u;if(need>avail){var k=avail/need;d*=Math.max(.6,k);u=Math.max(g.h*.17,(avail-dn*d)/Math.max(1,up));}return[d,u];}
+function tpos(i,j){var t=S.tab[i],q=gapOf(t);return[g.x0+i*g.gx,g.ty+Math.min(j,t.u)*q[0]+Math.max(0,j-t.u)*q[1]];}
+function wpos(k){/* k: めくり札の下からの番号 */var n=Math.min(3,S.pos),o=Math.max(0,k-(S.pos-n));return[g.x0+g.gx+(S.dr===3||1?o*g.w*.24:0),g.y0];}
+function update(dt){S.t+=S.end||S.mv===0?0:dt;P.step(dt);if(S.go){S.go+=dt;if(S.go>.11){S.go=.01;autoStep();}}var k=Math.min(1,dt*15);
+  function to(c,x,y,f){var q=S.cd[c];if(q.dl>0){q.dl-=dt;if(q.dl<=0&&S.t<.1)A.noise(.03,.06,2600);return;}if(S.drag&&S.drag.on&&S.drag.c.indexOf(c)>=0){var i=S.drag.c.indexOf(c);q.x+=(S.drag.x-S.drag.ox-q.x)*Math.min(1,dt*40);q.y+=(S.drag.y-S.drag.oy+i*g.h*.3-q.y)*Math.min(1,dt*40);}else{q.x+=(x-q.x)*k;q.y+=(y-q.y)*k;}q.fl+=(f-q.fl)*Math.min(1,dt*14);}
+  S.tab.forEach(function(t,i){t.c.forEach(function(c,j){var p=tpos(i,j);to(c,p[0],p[1],j>=t.u?1:0);});});S.st.forEach(function(c,j){if(j<S.pos){var p=wpos(j);to(c,p[0],p[1],1);}else to(c,g.x0,g.y0,0);});for(var s=0;s<4;s++)for(var r=0;r<S.f[s];r++)to(s*13+r,g.fx+s*g.gx,g.y0,1);
+  if(S.hint){S.hint.t+=dt;if(S.hint.t>2.6)S.hint=null;}
+  if(S.fall)S.fall.forEach(function(q){if(q.dl>0){q.dl-=dt;return;}q.vy+=1500*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y>H-g.h){q.y=H-g.h;q.vy*=-.78;}});
+  NG.set('hA',S.day?'DAILY':'DEAL');NG.set('hS',S.day?'今夜の勝負':S.dr+'枚めくり');NG.set('hT',tm(S.t));NG.set('hM',S.mv);}
+function table(c,w,h){var g1=c.createRadialGradient(w/2,h*.36,20,w/2,h*.4,Math.max(w,h)*.75);g1.addColorStop(0,'#1f6a52');g1.addColorStop(.55,'#114034');g1.addColorStop(1,'#061a16');c.fillStyle=g1;c.fillRect(-20,-20,w+40,h+40);var r=NG.seed(5);c.fillStyle='rgba(255,255,255,.018)';for(var i=0;i<260;i++)c.fillRect(r()*w,r()*h,1.5,1.5);}
+var bgc=null;
+function card(c,cd,x,y,fl,w,h,lift){w=w||g.w;h=h||g.h;var s=Math.abs(fl*2-1),k=fl>.5?cd:'b';if(lift){c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=18;c.shadowOffsetY=9;}else{c.fillStyle='rgba(0,0,0,.28)';NG.rr(c,x+1,y+2.5,w,h,w*.09);if(s>.9)c.fill();}c.drawImage(spr(k,w,h),x+w*(1-s)/2,y,w*s,h);if(lift)c.restore();}
+function place(c,x,y,s,t){c.fillStyle='rgba(0,0,0,.2)';NG.rr(c,x,y,g.w,g.h,g.w*.09);c.fill();c.strokeStyle='rgba(232,192,106,.32)';c.lineWidth=1.4;c.stroke();c.globalAlpha=.26;if(s!=null)suit(c,s,x+g.w/2,y+g.h/2,g.w*.26,'#e8c06a');else if(t){c.fillStyle='#e8c06a';c.font='700 '+g.w*.44+'px Oswald,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,x+g.w/2,y+g.h/2);}c.globalAlpha=1;}
+function draw(c,w,h,dt,t){if(!S)return;if(!bgc||bgc.width!==Math.ceil(w)||bgc.height!==Math.ceil(h)){bgc=document.createElement('canvas');bgc.width=Math.ceil(w);bgc.height=Math.ceil(h);var bc=bgc.getContext('2d');table(bc,w,h);NG.vig(bc,w,h,.4);}c.drawImage(bgc,-10,-10,w+20,h+20);var i,j;
+  place(c,g.x0,g.y0,null,'↻');for(i=0;i<4;i++)place(c,g.fx+i*g.gx,g.y0,i);for(i=0;i<7;i++)place(c,g.x0+i*g.gx,g.ty,null,'K');
+  if(S.fall){if(!tr){tr=document.createElement('canvas');var d=Math.min(2,window.devicePixelRatio||1);tr.width=w*d;tr.height=h*d;tr.d=d;}var q=tr.getContext('2d');q.setTransform(tr.d,0,0,tr.d,0,0);S.fall.forEach(function(f){if(f.dl>0)return;if(f.x>-g.w&&f.x<w)card(q,f.c,f.x,f.y,1);});for(i=0;i<4;i++){var left=S.fall.filter(function(f){return f.f===i&&f.dl>0;});if(left.length)card(c,left[0].c,g.fx+i*g.gx,g.y0,1);}c.drawImage(tr,0,0,w,h);P.draw(c);return;}
+  /* 重なり順：止まっている札 → 動いている札 → 持っている札 */var ls=[];function add(cd,o){var q=S.cd[cd];ls.push([o,cd,q]);}
+  var left=S.st.length-S.pos;for(i=0;i<Math.min(3,left);i++)card(c,0,g.x0-i*1.5,g.y0-i*1.5,0);S.st.forEach(function(cd,j){if(j<S.pos){if(j>=S.pos-5)add(cd,j);}else{var q=S.cd[cd];if(Math.abs(q.x-g.x0)>4&&q.dl<=0)add(cd,j);}});
+  for(i=0;i<4;i++)for(j=Math.max(0,S.f[i]-3);j<S.f[i];j++)add(i*13+j,j);S.tab.forEach(function(t1){t1.c.forEach(function(cd,j){add(cd,j);});});
+  function mvg(q,cd){var o=S.drag&&S.drag.on&&S.drag.c.indexOf(cd)>=0;if(o)return 3000;return 0;}
+  ls.forEach(function(e){var q=e[2],cd=e[1],s=dest(cd),d=s?Math.hypot(q.x-s[0],q.y-s[1]):0;e[0]+=mvg(q,cd)+(d>6?1000+q.z:0);});ls.sort(function(a,b){return a[0]-b[0];});ls.forEach(function(e){if(e[2].dl>0){card(c,0,g.x0,g.y0,0);return;}card(c,e[1],e[2].x,e[2].y,e[2].fl,0,0,e[0]>=3000);});
+  if(S.hint){var a=.5+.5*Math.sin(S.hint.t*9),hs=function(x,y,hh){c.strokeStyle='rgba(255,226,140,'+(.35+.65*a)+')';c.lineWidth=3.5;NG.rr(c,x-2,y-2,g.w+4,hh+4,g.w*.1);c.stroke();NG.glow(c,x+g.w/2,y+hh/2,g.w,'#ffe08a',.35*a);};if(S.hint.st)hs(g.x0,g.y0,g.h);else{var s=S.hint.s,p=s.w?wpos(S.pos-1):tpos(s.t,s.j);hs(p[0],p[1],g.h);var e=S.hint.d;if(e.f!=null)hs(g.fx+e.f*g.gx,g.y0,g.h);else{var n=S.tab[e.t].c.length;p=n?tpos(e.t,n-1):[g.x0+e.t*g.gx,g.ty];hs(p[0],p[1],g.h);}}}
+  if(S.drag&&S.drag.on)for(i=0;i<7;i++)if(legal(S.drag.s,{t:i})){var n2=S.tab[i].c.length,p2=n2?tpos(i,n2-1):[g.x0+i*g.gx,g.ty];c.strokeStyle='rgba(255,226,140,.5)';c.lineWidth=2.5;NG.rr(c,p2[0]-1,p2[1]-1,g.w+2,g.h+2,g.w*.1);c.stroke();}
+  if(left>0){c.font='700 12px Oswald,sans-serif';c.fillStyle='rgba(255,240,200,.8)';c.textAlign='center';c.textBaseline='alphabetic';c.fillText(left,g.x0+g.w/2,g.y0+g.h+14);}
+  P.draw(c);}
+function dest(cd){for(var i=0;i<7;i++){var j=S.tab[i].c.indexOf(cd);if(j>=0)return tpos(i,j);}var k=S.st.indexOf(cd);if(k>=0)return k<S.pos?wpos(k):[g.x0,g.y0];return[g.fx+su(cd)*g.gx,g.y0];}
+function art(c,w,h){table(c,w,h);var cw=h*.36,ch=cw*1.45,ls=[[12,-.34,.13,.30],[24+1,-.12,.30,.24],[10+26,.10,.47,.25],[0,.30,.63,.32],[11+13,.0,.84,.36]],od=[0,1,2,3];od.forEach(function(i){var p=ls[i];c.save();c.translate(w*p[2]+cw*.25,h*p[3]+ch*.36);c.rotate(p[1]);c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=24;c.shadowOffsetY=8;c.drawImage(spr([12,24,36,0][i],cw,ch),-cw/2,-ch/2,cw,ch);c.restore();});var x=w*.80,y=h*.10;for(var i=0;i<3;i++){c.drawImage(spr('b',cw,ch),x+i*3,y+i*cw*.2,cw,ch);}c.save();c.shadowColor='#000';c.shadowBlur=16;c.drawImage(spr(11+13,cw,ch),x+9,y+cw*.62,cw,ch);c.restore();NG.vig(c,w,h,.55);SPR={};}
+/* ---- 入力 ---- */
+function pick(p){var i,j;if(S.pos){var q=wpos(S.pos-1);if(p.x>=q[0]&&p.x<=q[0]+g.w&&p.y>=q[1]&&p.y<=q[1]+g.h)return{w:1};}for(i=0;i<4;i++)if(S.f[i]&&p.x>=g.fx+i*g.gx&&p.x<=g.fx+i*g.gx+g.w&&p.y>=g.y0&&p.y<=g.y0+g.h)return{f:i};i=Math.floor((p.x-g.x0+(g.gx-g.w)/2)/g.gx);if(i<0||i>6||p.y<g.ty)return null;var t=S.tab[i];for(j=t.c.length-1;j>=t.u;j--){q=tpos(i,j);if(p.y>=q[1]&&p.y<=q[1]+g.h)return t.c.length?{t:i,j:j}:null;}return null;}
+function down(p){if(!S||S.end||S.go||S.drag)return;if(p.x<=g.x0+g.w+4&&p.x>=g.x0-8&&p.y>=g.y0-4&&p.y<=g.y0+g.h+16){draw1();return;}var s=pick(p);if(!s)return;var a=cards(s),q=S.cd[a[0]];S.drag={s:s,c:a,x:p.x,y:p.y,sx:p.x,sy:p.y,ox:p.x-q.x,oy:p.y-q.y,on:false,id:p.id};}
+function mv(p){var d=S&&S.drag;if(!d||p.id!==d.id)return;d.x=p.x;d.y=p.y;if(!d.on&&Math.hypot(p.x-d.sx,p.y-d.sy)>9){d.on=true;A.noise(.03,.08,2600);}}
+function up(p){var d=S&&S.drag;if(!d||p.id!==d.id)return;S.drag=null;if(NG.state!=='play')return;if(!d.on){var b=best(d.s);if(b)move(d.s,b);else{A.tone(170,.08,'triangle',.08);}return;}var x=d.x-d.ox+g.w/2,y=d.y-d.oy+g.h*.3,bd=1e9,to=null;if(y<g.ty-4){for(var i=0;i<4;i++){var l=Math.abs(g.fx+i*g.gx+g.w/2-x);if(l<g.w*1.1&&legal(d.s,{f:i})&&l<bd){bd=l;to={f:i};}}}else for(i=0;i<7;i++){l=Math.abs(g.x0+i*g.gx+g.w/2-x);if(l<g.w*.95&&l<bd&&legal(d.s,{t:i})){bd=l;to={t:i};}}if(to)move(d.s,to);else A.tone(170,.06,'triangle',.06);}
+function today(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
+function md(){var d=NG.store.dr||1;$('d1').className=d===1?'on':'';$('d3').className=d===3?'on':'';}
+$('d1').onclick=function(){NG.store.dr=1;NG.store.save();A.click();md();};$('d3').onclick=function(){NG.store.dr=3;NG.store.save();A.click();md();};$('dd').onclick=function(){A.click();var t=today();NG.play({day:t});};
+$('tU').onclick=undo;$('tH').onclick=hint;$('tA').onclick=auto;
+NG.game({id:'solitaire',key:'noir_solitaire_v1',def:{dr:1,win:0,ply:0},music:{bpm:84,drum:0,ch:[[38,53,57,60,64],[43,53,57,59,64],[36,52,55,59,62],[45,55,60,61,64]],lead:.55,vol:.5,swing:.3},
+ resize:function(w,h){layout(w,h);},art:art,stat:function(s){return'勝ち <b>'+(s.win||0)+'</b>'+(s.b1?'　1枚の最速 <b>'+tm(s.b1)+'</b>':'')+(s.b3?'　3枚 <b>'+tm(s.b3)+'</b>':'')+(s.dd===today()?'　今夜の勝負 <b>解決</b>':'');},onTitle:function(){begin(1,S1[3]);md();S.idle=1;},again:function(){return{sd:S.sd,dr:S.dr,day:S.day};},
+ start:function(a){var s=NG.store,d=s.dr||1;if(a&&a.day&&!a.sd){var n=Math.floor(Date.parse(String(a.day).replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3'))/864e5);begin(1,S1[(n*37)%S1.length],a.day);}else if(a&&a.sd)begin(a.dr,a.sd,a.day);else{s.ix=((s.ix==null?Math.floor(Math.random()*150):s.ix)+K.ri(1,7))%150;s.ply=(s.ply||0)+1;s.save();begin(d,(d===3?S3:S1)[s.ix]);}},
+ idle:update,update:update,draw:draw,down:down,move:mv,up:up,key2:function(k,d,r){if(!d||r)return;if(k==='z')undo();else if(k==='h')hint();else if(k===' '||k==='space')draw1();},get S(){return S;},geo:function(){return g;},T:{move:move,draw1:draw1,hint:hint,auto:auto,snap:snap,canF:canF,canT:canT}});
+})();
+</script>
+</body>
+</html>

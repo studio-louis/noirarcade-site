@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JF21C61YSZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JF21C61YSZ');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ディープ・ナイト｜光る深海生物を探して潜る無料探索ゲーム | NOIR ARCADE</title>
+<meta name="description" content="小さな潜水艇で水深4000mへ。ライトを消すと、暗やみに光る生きものが見えてくる無料の深海探索ゲーム。18種の図鑑を集めて、艇を強化しよう。スマホとPCで、登録なしで遊べます。">
+<link rel="canonical" href="https://noirarcade.com/games/abyss/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR ARCADE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ディープ・ナイト｜光る深海生物を探して潜る無料探索ゲーム">
+<meta property="og:description" content="ライトを消すと、海が光りだす。18種の光る生きものを記録しながら、水深4000mをめざす深海探索。">
+<meta property="og:url" content="https://noirarcade.com/games/abyss/">
+<meta property="og:image" content="https://noirarcade.com/assets/og/abyss.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","@id":"https://noirarcade.com/games/abyss/#game","name":"ディープ・ナイト","url":"https://noirarcade.com/games/abyss/","description":"ライトを消すと、海が光りだす。18種の光る生きものを記録しながら、水深4000mをめざす深海探索。","image":"https://noirarcade.com/assets/og/abyss.jpg","inLanguage":"ja","genre":["アクション","探索"],"gamePlatform":["Web browser","スマートフォン","PC"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","contentRating":"対象年齢 全年齢","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY","availability":"https://schema.org/InStock"},"author":{"@id":"https://noirarcade.com/#org"},"publisher":{"@type":"Organization","@id":"https://noirarcade.com/#org","name":"NOIR ARCADE","url":"https://noirarcade.com/","logo":"https://noirarcade.com/apple-touch-icon.png","email":"contact@noirarcade.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOIR ARCADE","item":"https://noirarcade.com/"},{"@type":"ListItem","position":2,"name":"ディープ・ナイト","item":"https://noirarcade.com/games/abyss/"}]}]}
+</script>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/cg/kit.css">
+<link rel="stylesheet" href="/assets/ng/ng.css?v=1">
+<style>
+:root{--acc:#5fe0e8}
+.pan{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 22px) 14px 24px;background:rgba(2,8,16,.95);text-align:center;overflow:auto;touch-action:pan-y}.pan.on{display:flex}
+.pan h2{font-family:var(--disp);font-size:28px;color:var(--acc);margin:0}.pan p{margin:0;font-size:13.5px;color:var(--dim)}.pan p b{color:#fff;font-family:var(--disp);font-size:20px}
+.ups{display:grid;gap:8px;width:min(420px,100%)}.ups button{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.04)}.ups button:disabled{opacity:.42}.ups i{font-style:normal;font-size:24px}.ups b{display:block;font-size:14.5px}.ups small{color:var(--dim);font-size:12px}.ups em{font-style:normal;font-family:var(--disp);color:var(--acc);font-size:17px}
+.zu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;width:min(760px,100%)}.zu div{border:1px solid var(--line);border-radius:12px;padding:6px 8px 9px;background:#030a14;font-size:11.5px;line-height:1.5;color:var(--dim);text-align:left}.zu canvas{width:100%;height:74px;display:block}.zu b{display:block;color:#fff;font-size:13px}.zu em{font-style:normal;color:var(--acc);font-family:var(--disp);font-size:11px}
+.lamp{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:12;display:none;width:92px;height:92px;border-radius:50%;border:2px solid var(--acc);background:rgba(4,20,34,.85);font-size:13px;font-weight:700;line-height:1.4}.playing .lamp{display:block}.lamp.on{background:#fff2c0;color:#1a1608;border-color:#fff}.lamp b{display:block;font-size:26px;line-height:1.1}
+</style>
+<link rel="stylesheet" href="/assets/game-skin.css?v=1">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="hud" id="hud">
+<div class="c"><small>DEPTH</small><b id="hD" class="a"></b><span id="hZ" style="font-size:11px;color:var(--dim)"></span></div>
+  <div class="c" style="flex:1;max-width:200px;text-align:center"><small>OXYGEN</small><div class="mt2" style="margin-top:4px"><i id="hO"></i></div><small id="hN" style="letter-spacing:0;color:#fff;font-size:11.5px"></small></div>
+  <div class="c r"><small>HULL</small><b id="hH" style="font-size:16px;letter-spacing:.05em"></b></div>
+  <button class="pz" id="bPause" aria-label="一時停止">II</button>
+</div>
+<div class="ban" id="ban"></div>
+<button class="lamp" id="lamp"></button><div class="pan" id="shop"><h2>整備ドック</h2><p>研究費 <b id="cash"></b></p><div class="ups" id="ups"></div><button class="btn" id="bNext">もう一度潜る</button></div><div class="pan" id="zukan"><h2>発光生物図鑑</h2><p id="zc"></p><div class="zu" id="zu"></div><button class="btn" id="bZ">とじる</button></div>
+<div class="screen" id="sTitle">
+  <a class="back" href="/">‹ NOIR ARCADE</a>
+  <button class="snd" id="bSnd">音 ON</button>
+  <div class="sub">LIGHTS OFF, LIFE ON</div>
+  <h1>ディープ・ナイト</h1>
+  <div class="keyart"><canvas id="art" width="880" height="495" role="img" aria-label="暗い深海を潜る黄色い潜水艇と、青く光るクラゲやアンコウ"></canvas></div>
+  <p>水深200m。日の光は、ここで終わる。<br>この先で光るものは、すべて生きている。</p>
+  <div class="row"><button class="btn main" id="bStart">潜航する</button><button class="btn ghost" id="bHow">遊び方</button></div>
+  <button class="btn ghost" id="bBook">📖 図鑑</button>
+  <div class="stat" id="tStat"></div>
+  <p class="ageline"><span class="rate">全年齢</span>　どなたでも遊べます</p>
+  <a class="artlink" href="/column/deep-sea-glow/"><small>READ</small>読みもの「深海の生きものは、なぜ光るのか」</a>
+  <details class="info"><summary>遊び方・ゲーム紹介</summary>
+    <h2>ディープ・ナイトの遊び方</h2>
+    <ol><li>画面に指を置くと、その方向へ潜水艇が進みます。</li><li>ライトをつけると岩や機雷が見えますが、生きものは逃げていきます。</li><li>ライトを消すと、生きもの自身の光が見えます。近づいてそばにいると、記録の輪がたまって研究費になります。</li><li>酸素がなくなると浮上します。海底のわき出る泡で少し回復できます。</li><li>研究費で酸素や船体を強化すると、もっと深くまで潜れます。船体の限界より深く潜ると、ひびが入ります。</li></ol>
+    <p>PC：マウスを押した方向へ進む、または矢印キー／WASD。スペースでライト ／ Pで一時停止</p>
+    <p>ジャンル：アクション・探索 ／ プレイ時間：1回2〜4分 ／ 対象年齢：全年齢 ／ 無料・インストール不要・スマホとPCのブラウザで遊べます。</p>
+    <p><a href="/">NOIR ARCADEのほかのゲームを見る</a></p>
+  </details>
+</div>
+<div class="screen" id="sHow">
+  <div class="sub">HOW TO PLAY</div>
+  <h2>遊び方</h2>
+  <div class="how">
+    <div class="st"><i>👆</i><div><b>置いた方向へ進む</b><span>指を置いた方向へ<em>潜水艇が進む</em>。離すとゆっくり止まる。</span></div></div>
+    <div class="st"><i>💡</i><div><b>ライトで岩を見る</b><span>つけると<em>道が見える</em>。でも、生きものは逃げる。</span></div></div>
+    <div class="st"><i>🌌</i><div><b>消すと、海が光る</b><span>暗やみで光る生きものに近づき、<em>輪がたまるまで</em>そばにいる。</span></div></div>
+    <div class="st"><i>🫧</i><div><b>酸素に気をつけて</b><span>なくなると浮上。<em>泡</em>で回復。研究費で艇を強化しよう。</span></div></div>
+  </div>
+  <button class="btn main" id="bHowOk">わかった</button>
+</div>
+<div class="screen" id="sPause">
+  <div class="sub">PAUSED</div>
+  <h2>一時停止</h2>
+  <button class="btn main" id="bRes">続ける</button>
+  <div class="row"><button class="btn ghost" id="bRe">最初から</button><button class="btn ghost" id="bQuit">タイトルへ</button></div>
+</div>
+<div class="screen" id="sRes">
+  <div class="rank" id="rRank"></div>
+  <div class="rtitle" id="rTitle"></div>
+  <div class="big" id="rBig"></div>
+  <p id="rText"></p>
+  <div class="rows" id="rRows"></div>
+  <div class="row"><button class="btn main" id="bNext"></button><button class="btn main" id="bAgain">もう一度</button></div>
+  <div class="row"><button class="btn ghost" id="bShare">結果をシェア</button><button class="btn ghost" id="bTitle">タイトルへ</button></div>
+  <a class="artlink" href="/column/deep-sea-glow/"><small>READ</small>読みもの「深海の生きものは、なぜ光るのか」</a>
+  <div class="nx"><a href="/games/highway/">ミッドナイト・ハイウェイ<small>夜の高速を走りぬけるレース</small></a><a href="/games/swing/">ネオン・スイング<small>ワイヤーで夜の街を飛ぶ</small></a></div>
+  <div class="adbox"><span class="al">広告</span><!-- admax --><script src="https://adm.shinobi.jp/s/9225e9de10d2ca8e77dcbdd06c85ca32"></script><!-- admax --></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mT"></h3><div class="mt" id="mB"></div><div class="row" id="mR"></div></div></div>
+<script src="/assets/cg/kit.js"></script>
+<script src="/assets/ng/ng.js?v=2"></script>
+<script>
+(function(){
+'use strict';
+var $=K.$,A=NG.snd,P=new NG.Parts(260),L=K.clamp,W=0,H=0,S=null,TAU=Math.PI*2,U=60,keys={};
+/* 1マス＝U px。深さは y*8m */
+var M=8;
+/* 生きもの：n 名前, d 深さの範囲(m), k 形, c 色, z 大きさ, p 研究費, sp 速さ, t 図鑑の説明 */
+var CR=[
+{n:'ヤコウチュウの群れ',d:[0,500],k:'dots',c:'#4fc8ff',z:.8,p:8,sp:.2,t:'波や船にふれると青く光る、とても小さな生きもの。'},
+{n:'オワンクラゲ',d:[0,400],k:'jelly',c:'#5affc0',z:.7,p:10,sp:.35,t:'緑の光のもとになるGFPは、この仲間から見つかった。'},
+{n:'ホタルイカ',d:[200,900],k:'squid',c:'#5aa0ff',z:.55,p:14,sp:.9,t:'腕の先と体の下側が青く光る。春の富山湾で有名。'},
+{n:'クシクラゲの仲間',d:[200,1100],k:'comb',c:'#a8e0ff',z:.75,p:14,sp:.3,t:'くし板が虹色に見えるのは反射。自分で出す光は青緑。'},
+{n:'ハダカイワシ',d:[250,1400],k:'fish',c:'#6ad0ff',z:.5,p:12,sp:1.2,t:'腹の発光器で自分の影を消し、下からの敵をあざむく。'},
+{n:'ムネエソ',d:[300,1500],k:'hatchet',c:'#7fc0ff',z:.5,p:16,sp:.7,t:'銀色のうすい体。腹の光で、上からの明るさにまぎれる。'},
+{n:'ヒカリボヤ',d:[300,1300],k:'tube',c:'#7affea',z:1.1,p:18,sp:.2,t:'小さな個体が筒の形に集まり、そろって光を放つ。'},
+{n:'オキアミ',d:[200,1200],k:'krill',c:'#6ab8ff',z:.45,p:10,sp:1,t:'群れで泳ぎ、体の下側の発光器を光らせる。'},
+{n:'ホウライエソ',d:[600,2000],k:'viper',c:'#5affd8',z:.8,p:24,sp:.9,t:'背びれの先の光でえものを誘う、長いきばの魚。'},
+{n:'ワニトカゲギス',d:[700,2300],k:'dragon',c:'#ff5a5a',z:.85,p:30,sp:1,t:'仲間には、ほかの魚に見えにくい赤い光を出すものがいる。'},
+{n:'クダクラゲ',d:[700,2700],k:'siph',c:'#ff9ad0',z:1.7,p:32,sp:.25,t:'たくさんの個体が鎖のようにつながって、1匹のようにくらす。'},
+{n:'コウモリダコ',d:[800,2800],k:'vamp',c:'#7fa8ff',z:.8,p:34,sp:.6,t:'腕の先が光る。おどろくと、光る粘液を出して逃げる。'},
+{n:'アカチョウチンクラゲ',d:[900,3000],k:'lantern',c:'#ff6a7a',z:.7,p:30,sp:.35,t:'赤いちょうちんのような内がさを持つ、深海のクラゲ。'},
+{n:'チョウチンアンコウ',d:[1000,3400],k:'angler',c:'#8affc8',z:.9,p:42,sp:.45,t:'頭の先の明かりは、すまわせている細菌の光。'},
+{n:'フクロウナギ',d:[1500,3800],k:'gulper',c:'#ff8ac0',z:1.2,p:46,sp:.6,t:'体の大半が口。尾の先に光る器官がある。'},
+{n:'ムラサキカムリクラゲ',d:[1500,4000],k:'atolla',c:'#5a9aff',z:.95,p:48,sp:.4,t:'おそわれると、輪の光を回して助けを呼ぶといわれる。'},
+{n:'光るナマコ',d:[2200,4000],k:'cuke',c:'#8ad8ff',z:.9,p:52,sp:.3,t:'海の底近くを泳ぐ仲間は、はがれる皮ふを光らせて身を守る。'},
+{n:'ダイオウイカ',d:[600,1500],k:'giant',c:'#c8dcff',z:3.2,p:120,sp:.8,t:'体は光らない。まわりの光をさえぎる、大きな影で気づく。'}];
+var UP=[['o','🫧','酸素タンク','長く潜れる',[90,240,460,780,1200]],['h','🛡','チタン船体','限界深度と船体が強くなる',[110,280,540,900,1400]],['e','⚙️','静かなエンジン','速く、小回りがきく',[100,260,520]],['r','📡','記録装置','遠くから、早く記録できる',[100,260,520]]];
+function lv(k){return(NG.store.up||{})[k]||0;}
+function lim(){return 900+lv('h')*620;}
+function mxo(){return 62+lv('o')*15;}
+/* 谷の形：両がわの壁 */
+var sd=7;
+function n1(x){var i=Math.floor(x),f=x-i,h=function(q){var s=Math.sin(q*127.1+sd*311.7)*43758.5453;return s-Math.floor(s);};f=f*f*(3-2*f);return h(i)*(1-f)+h(i+1)*f;}
+function midx(y){return Math.sin(y*.045+sd)*3.2+(n1(y*.09)-.5)*7+Math.sin(y*.011)*4;}
+function half(y){return 4.7+n1(y*.13+50)*2.6-Math.min(1.3,y*.0026)+(y<6?6-y:0);}
+function wl(y){return midx(y)-half(y)-(n1(y*.9+200)-.5)*1.1;}
+function wr(y){return midx(y)+half(y)+(n1(y*.9+400)-.5)*1.1;}
+var BOT=4000/M;
+function begin(){sd=K.ri(1,900);var y,i,r=Math.random;S={t:0,x:midx(3),y:3,vx:0,vy:0,o:mxo(),hp:3+Math.floor(lv('h')/2),mhp:3+Math.floor(lv('h')/2),lamp:true,la:1,cr:[],rk:[],bb:[],mn:[],mxd:0,cash:0,rec:[],nw:[],end:0,cy:0,inv:0,ptr:null,ang:0,co:0,warn:0,seen:{},cx:0,up:0,snow:[],face:1};S.cx=S.x;
+  for(y=12;y<BOT-3;y+=5.5+r()*4){var w=half(y);if(r()<.62){var sx=r()<.5?-1:1,q=1.0+r()*1.3;S.rk.push({x:midx(y)+sx*r()*w*.62,y:y,r:q,s:r()*99|0});}}
+  for(y=46;y<BOT;y+=22+r()*20)if(y*M>500)S.mn.push({x:midx(y)+(r()-.5)*half(y)*1.4,y:y,p:r()*9});
+  for(y=28;y<BOT;y+=30+r()*12){var s=r()<.5?-1:1;S.bb.push({x:midx(y)+s*(half(y)-1.5),y:y,a:1});}
+  for(y=7;y<BOT-1;y+=3.4+r()*2.4){var m=y*M,l=CR.filter(function(c){return m>=c.d[0]&&m<=c.d[1];});if(!l.length)continue;var bk=NG.store.bk||{},c=null;for(i=0;i<2;i++){c=l[Math.floor(r()*l.length)];if(!bk[CR.indexOf(c)])break;}if(c.k==='giant'&&r()<.55)continue;var n=c.k==='fish'||c.k==='krill'?3:1;S.cr.push({c:c,i:CR.indexOf(c),x:midx(y)+(r()-.5)*half(y)*1.3,y:y,d:r()<.5?-1:1,t:r()*9,n:n,k:0,done:0,fl:0,vx:0,vy:0});}
+  for(i=0;i<70;i++)S.snow.push([r(),r(),.4+r()*.9,r()*9]);
+  btn();}
+function btn(){$('lamp').className='lamp'+(S.lamp?' on':'');$('lamp').innerHTML='<b>'+(S.lamp?'💡':'🌌')+'</b>'+(S.lamp?'ライトを消す':'ライトをつける');$('lamp').style.fontSize='11px';}
+function lamp(){if(!S||S.end)return;S.lamp=!S.lamp;A.click();A.tone(S.lamp?620:310,.18,'sine',.09,0,S.lamp?880:180);btn();}
+function zone(m){return m<200?'表層':m<1000?'中深層（薄明の海）':m<4000?'漸深層（真夜中の海）':'深海底';}
+function hurt(n,m){if(S.inv>0||S.end)return;S.hp-=n;S.inv=1.6;A.boom();A.glass();NG.shake(13);say(m,'#ff9a8a');if(S.hp<=0){S.hp=0;over('hull');}}
+function say(s,c){S.msg=s;S.mc=c||'#fff';S.mt=2.2;}
+function over(w){if(S.end)return;S.end=1;S.why=w;var s=NG.store,rec=S.mxd>(s.best||0);if(rec)s.best=Math.round(S.mxd);var dm=Math.round(S.mxd/60);S.cash+=dm;s.cash=(s.cash||0)+S.cash;s.save();if(w==='goal'){A.win();NG.ban('4000m','海底に着いた',2);}else{A.lose();NG.ban(w==='hull'?'緊急浮上':'酸素切れ',w==='hull'?'船体が限界です':'バラストを捨てて浮上します',1.6);}
+  NG.after(NG.FAST?.5:2,function(){var bk=NG.store.bk||{},n=Object.keys(bk).length;NG.result({rank:w==='goal'?'S':S.mxd>2800?'A':S.mxd>1600?'B':S.mxd>800?'C':'D',title:w==='goal'?'海底到達':'浮上',big:Math.round(S.mxd)+' m',rec:rec,text:S.nw.length?'新しく記録：'+S.nw.map(function(i){return CR[i].n;}).join('、'):w==='goal'?'ここまで来ても、まだ光はあった。':S.lit>S.t*.75?'ライトを消す時間をふやすと、もっと多くの生きものに会える。':'',rows:[['記録した生きもの',S.rec.length+'匹'],['もらった研究費',S.cash],['図鑑',n+' / '+CR.length+'種']],score:Math.round(S.mxd),next:{t:'艇を整備する',fn:shop},share:'ディープ・ナイトで水深'+Math.round(S.mxd)+'mまで潜った！ 図鑑'+n+'/'+CR.length+'種'});});}
+function shop(){var s=NG.store;$('shop').className='pan on';$('cash').textContent=s.cash||0;$('ups').innerHTML='';UP.forEach(function(u){var l=lv(u[0]),mx=u[4].length,b=document.createElement('button'),c=u[4][l];b.innerHTML='<i>'+u[1]+'</i><span><b>'+u[2]+'　'+'●'.repeat(l)+'○'.repeat(mx-l)+'</b><small>'+(u[0]==='h'?'限界深度 '+lim()+'m'+(l<mx?' → '+(lim()+620)+'m':''):u[0]==='o'?'酸素 '+mxo()+'秒'+(l<mx?' → '+(mxo()+15)+'秒':''):u[3])+'</small></span><em>'+(l>=mx?'最高':c)+'</em>';b.disabled=l>=mx||(s.cash||0)<c;b.onclick=function(){s.cash-=c;(s.up=s.up||{})[u[0]]=l+1;s.save();A.coin();shop();};$('ups').appendChild(b);});}
+function zukan(){var bk=NG.store.bk||{},e=$('zu');e.innerHTML='';$('zc').innerHTML='記録 <b>'+Object.keys(bk).length+'</b> / '+CR.length+'種（深さはゲーム内の目安）';CR.forEach(function(q,i){var d=document.createElement('div'),v=document.createElement('canvas');v.width=300;v.height=148;var c=v.getContext('2d');c.translate(150,74);if(bk[i]){creature(c,q,1.6,(q.k==='giant'?44:q.k==='siph'||q.k==='gulper'?66:62)/Math.sqrt(q.z)/(q.k==='giant'?1.9:1)*(q.z<.9?1.12:1),1,1);}else{c.fillStyle='rgba(255,255,255,.14)';c.font='700 50px Oswald,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('?',0,0);}d.appendChild(v);d.insertAdjacentHTML('beforeend','<em>'+q.d[0]+'〜'+q.d[1]+'m</em><b>'+(bk[i]?q.n:'未記録')+'</b>'+(bk[i]?q.t:''));e.appendChild(d);});$('zukan').className='pan on';}
+$('lamp').onclick=lamp;$('bNext').onclick=function(){$('shop').className='pan';A.click();NG.play();};$('bBook').onclick=function(){A.click();zukan();};$('bZ').onclick=function(){$('zukan').className='pan';A.click();};
+function dirv(){var x=0,y=0;if(keys.arrowleft||keys.a||keys.left)x--;if(keys.arrowright||keys.d||keys.right)x++;if(keys.arrowup||keys.w||keys.up)y--;if(keys.arrowdown||keys.s||keys.down)y++;if(x||y){var l=Math.hypot(x,y);return[x/l,y/l];}var p=S.ptr;if(p){x=p.x-(W/2+(S.x-S.cx)*U);y=p.y-(H*.42+(S.y-S.cy)*U);l=Math.hypot(x,y);if(l>16)return[x/l*Math.min(1,l/90),y/l*Math.min(1,l/90)];}return[0,0];}
+function update(dt){S.t+=dt;P.step(dt);if(S.mt>0)S.mt-=dt;if(S.inv>0)S.inv-=dt;S.la+=((S.lamp?1:0)-S.la)*Math.min(1,dt*7);S.up+=dt;
+  var d=S.end?[0,S.why==='goal'?0:-1.6]:S.auto||dirv(),v=(4.1+lv('e')*.55),k=Math.min(1,dt*(2.6+lv('e')*.6));S.vx+=(d[0]*v-S.vx)*k;S.vy+=(d[1]*v*.92+(S.end?0:.12)-S.vy)*k;S.x+=S.vx*dt;S.y+=S.vy*dt;if(S.y<1.5){S.y=1.5;S.vy=Math.max(0,S.vy);}if(Math.abs(d[0])>.15)S.face=d[0]<0?-1:1;S.ang+=(L(S.vy*.12,-.5,.5)-S.ang)*Math.min(1,dt*5);S.cx+=(S.x-S.cx)*Math.min(1,dt*4);S.cy+=(S.y-S.cy)*Math.min(1,dt*4);
+  if(Math.random()<dt*9*(Math.hypot(d[0],d[1])+.1)){var X=sx(S.x-S.face*.55),Y=sy(S.y);P.add({x:X,y:Y,vx:NG.rnd(-14,14),vy:NG.rnd(-60,-25),life:1,r:NG.rnd(1,3),col:'#9fe8ff',g:-20,drag:.4,glow:false});}
+  if(S.end)return;
+  var m=S.y*M;S.mxd=Math.max(S.mxd,m);S.o-=dt;if(S.lamp)S.lit=(S.lit||0)+dt;if(S.o<=0){S.o=0;over('o2');return;}if(m>=4000){S.mxd=4000;over('goal');return;}
+  /* 壁と岩 */var a=wl(S.y)+.5,b=wr(S.y)-.5,h=0;if(S.x<a){S.x=a;h=Math.abs(S.vx);S.vx=Math.abs(S.vx)*.5;}if(S.x>b){S.x=b;h=Math.abs(S.vx);S.vx=-Math.abs(S.vx)*.5;}
+  S.rk.forEach(function(r){if(Math.abs(r.y-S.y)>4)return;var x=S.x-r.x,y=S.y-r.y,l=Math.hypot(x,y),q=r.r*.93+.42;if(l<q){var n=[x/l,y/l],vn=S.vx*n[0]+S.vy*n[1];S.x=r.x+n[0]*q;S.y=r.y+n[1]*q;if(vn<0){h=Math.max(h,-vn);S.vx-=n[0]*vn*1.5;S.vy-=n[1]*vn*1.5;}}});
+  if(h>2.7)hurt(1,'岩にぶつかった！');else if(h>.8){A.hit(.5);NG.shake(3);}
+  S.mn.forEach(function(q){if(q.x0==null)q.x0=q.x;q.x=q.x0+Math.sin(S.t*.6+q.p)*.6;if(Math.hypot(q.x-S.x,q.y-S.y)<.85){q.y=-99;hurt(1,'沈んでいた機雷にふれた！');P.burst(sx(S.x),sy(S.y),26,['#ffb05a','#fff'],{sp:260,life:.8});}});
+  S.bb.forEach(function(q){if(q.a>0&&Math.abs(q.x-S.x)<1.5&&S.y<q.y+.8&&S.y>q.y-3.6){q.a-=dt/1.6;S.o=Math.min(mxo(),S.o+dt*8);if(Math.random()<dt*8)A.tone(NG.rnd(600,1200),.07,'sine',.05);if(!q.m){q.m=1;say('酸素を補給中','#9fffe0');}}});
+  /* 限界深度 */var li=lim();if(m>li){S.warn+=dt;if(S.warn>3.2){S.warn=0;S.inv=0;hurt(1,'水圧でひびが入った！');}else if(!S.wm||S.t-S.wm>3){S.wm=S.t;say('限界深度'+li+'mをこえています','#ffb05a');A.tone(300,.3,'square',.05);}}else{S.warn=0;if(m>li-90&&!S.w2){S.w2=1;say('もうすぐ船体の限界です','#ffb05a');A.tone(300,.3,'square',.05);}}
+  if(S.o<12){S.be=(S.be||0)-dt;if(S.be<=0){S.be=S.o<6?.5:1;A.tone(980,.08,'square',.05);}}
+  /* 生きもの */var near=null,rg=2.1+lv('r')*.35,sp=1/(1.5-lv('r')*.25);S.cr.forEach(function(q){if(Math.abs(q.y-S.y)>9)return;q.t+=dt;var c=q.c,dx=q.x-S.x,dy=q.y-S.y,l=Math.hypot(dx,dy)||1,big=c.k==='giant',al=S.lamp&&l<5.2&&!big;if(al)q.fl=Math.min(1,q.fl+dt*1.6);else q.fl=Math.max(0,q.fl-dt*.25);var vx=q.d*c.sp*(big?1.1:1)+dx/l*q.fl*3.4,vy=Math.sin(q.t*.8)*.22*(1+c.sp)+dy/l*q.fl*1.6;q.vx+=(vx-q.vx)*Math.min(1,dt*2.5);q.vy+=(vy-q.vy)*Math.min(1,dt*2.5);q.x+=q.vx*dt;q.y+=q.vy*dt;var A1=wl(q.y)+.6,B=wr(q.y)-.6;if(q.x<A1){q.x=A1;q.d=1;}if(q.x>B){q.x=B;q.d=-1;}
+    if(!q.done&&!S.lamp&&l<rg+c.z*.5&&(!near||l<near.l))near={q:q,l:l};else if(!q.done)q.k=Math.max(0,q.k-dt*.4);});
+  if(near){var q=near.q;q.k+=dt*sp/(q.c.k==='giant'?1.8:1);S.sc=(S.sc||0)-dt;if(S.sc<=0){S.sc=.13;A.tone(500+q.k*700,.05,'sine',.04);}if(q.k>=1){q.done=1;var bk=NG.store.bk=NG.store.bk||{},nw=!bk[q.i],p=q.c.p*(nw?2:1);bk[q.i]=(bk[q.i]||0)+1;S.cash+=p;S.rec.push(q.i);if(nw)S.nw.push(q.i);S.o=Math.min(mxo(),S.o+1.5);[0,4,7,11].slice(0,nw?4:3).forEach(function(z,i){A.tone(660*Math.pow(1.0595,z),.4,'sine',.08,i*.07);});var X=sx(q.x),Y=sy(q.y);P.ring(X,Y,10,90,q.c.c);P.burst(X,Y,18,[q.c.c,'#fff'],{sp:140,life:.9});P.text(X,Y-34,(nw?'NEW! ':'')+q.c.n+' +'+p,q.c.c,16);NG.store.save();}}S.near=near;
+  if(S.t>5&&S.lamp&&!S.h1&&!(NG.store.best>300)){S.h1=1;say('ライトを消すと、生きものの光が見えます');}
+  NG.set('hD',Math.round(m)+'<span style="font-size:13px">m</span>');NG.set('hZ',zone(m));NG.bar('hO',S.o/mxo());$('hO').style.background=S.o<12?'#ff5a4a':'';NG.set('hN','研究費 '+S.cash);NG.set('hH','<span style="color:#7fe08a">'+'■'.repeat(S.hp)+'</span><span style="opacity:.25">'+'■'.repeat(S.mhp-S.hp)+'</span>');}
+function sx(x){return W/2+(x-S.cx)*U;}function sy(y){return H*.42+(y-S.cy)*U;}
+/* ---- 生きものの絵（原点中心、s=1の大きさのpx、a=明るさ） ---- */
+function creature(c,q,t,s,d,a){var i,col=q.c,z=q.z*s,k=q.k,w=Math.sin(t*3);c.save();c.scale(d,1);c.globalCompositeOperation='lighter';c.globalAlpha=a;c.lineCap='round';c.lineJoin='round';
+  function G(x,y,r,cc,al){var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,K.rgba(cc||col,al==null?.8:al));g.addColorStop(.35,K.rgba(cc||col,(al==null?.8:al)*.35));g.addColorStop(1,K.rgba(cc||col,0));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
+  function D(x,y,r,cc){c.fillStyle=cc||'#ffffff';c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
+  function LN(p,cc,lw,al){c.strokeStyle=K.rgba(cc||col,al==null?.8:al);c.lineWidth=lw;c.beginPath();for(var j=0;j<p.length;j+=2)j?c.lineTo(p[j],p[j+1]):c.moveTo(p[j],p[j+1]);c.stroke();}
+  function body(f,al,cc){c.fillStyle=K.rgba(cc||col,al==null?.2:al);c.beginPath();f();c.fill();}
+  if(k!=='giant')G(0,0,z*1.7,col,.22);
+  if(k==='dots'){for(i=0;i<42;i++){var an=i*2.4,r=Math.sqrt(i/42)*z*1.1,b=.5+.5*Math.sin(t*2+i*1.7);G(Math.cos(an)*r+Math.sin(t+i)*2,Math.sin(an)*r*.7,z*.10*(.5+b),col,.9);D(Math.cos(an)*r+Math.sin(t+i)*2,Math.sin(an)*r*.7,z*.018+b*.6);}}
+  else if(k==='jelly'||k==='lantern'||k==='atolla'){var p=1+.12*Math.sin(t*2.4),R=z*.62*p,h=z*.52/p;body(function(){c.moveTo(-R,0);c.bezierCurveTo(-R,-h*1.4,R,-h*1.4,R,0);c.quadraticCurveTo(0,h*.35,-R,0);},.24);LN([-R,0],col,1);c.strokeStyle=K.rgba(col,.9);c.lineWidth=z*.03;c.beginPath();c.moveTo(-R,0);c.bezierCurveTo(-R,-h*1.4,R,-h*1.4,R,0);c.stroke();if(k==='lantern'){G(0,-h*.42,z*.4,'#ff3a4a',.95);body(function(){c.ellipse(0,-h*.45,R*.36,h*.42,0,0,TAU);},.8,'#ff4a5a');}
+      var n=k==='jelly'?16:12;for(i=0;i<n;i++){var x=-R+R*2*i/(n-1),on=k==='atolla'?Math.pow(Math.max(0,Math.sin(t*4-i*.52)),3):.5+.5*Math.sin(t*2+i);G(x,Math.sin(i/(n-1)*Math.PI)*h*.17,z*.15*(.5+on),col,.35+on*.65);D(x,Math.sin(i/(n-1)*Math.PI)*h*.17,z*.02+on*z*.02);if(i%2===0){c.strokeStyle=K.rgba(col,.35);c.lineWidth=z*.016;c.beginPath();c.moveTo(x,h*.1);c.quadraticCurveTo(x+Math.sin(t*1.5+i)*z*.16,z*.55,x+Math.sin(t*1.2+i)*z*.2,z*(.8+(i%3)*.13));c.stroke();}}if(k==='atolla'){c.strokeStyle=K.rgba('#ff8a9a',.6);c.lineWidth=z*.03;c.beginPath();c.moveTo(R*.4,h*.1);c.quadraticCurveTo(R*1.2,z*.5,-R*1.1,z*1.2+w*4);c.stroke();G(0,-h*.35,z*.4,'#8a3aff',.4);}}
+  else if(k==='comb'){body(function(){c.ellipse(0,0,z*.42,z*.6,0,0,TAU);},.13);for(i=-3;i<4;i++){for(var j=0;j<13;j++){var y=-z*.52+j*z*.087,hu=(j*24+t*220+i*40)%360;c.fillStyle='hsla('+hu+',95%,70%,.75)';c.beginPath();c.arc(i*z*.125*Math.sqrt(Math.max(.05,1-Math.pow(y/z/.6,2))),y,z*.024,0,TAU);c.fill();}}}
+  else if(k==='squid'||k==='giant'){var gi=k==='giant';if(gi){c.globalCompositeOperation='source-over';c.fillStyle='rgba(1,3,8,.96)';}else c.fillStyle=K.rgba(col,.24);c.beginPath();c.moveTo(z*.75,0);c.quadraticCurveTo(z*.45,-z*.2,0,-z*.17);c.lineTo(-z*.12,-z*.1);c.lineTo(-z*.12,z*.1);c.lineTo(0,z*.17);c.quadraticCurveTo(z*.45,z*.2,z*.75,0);c.fill();c.beginPath();c.moveTo(z*.75,0);c.lineTo(z*.5,-z*.3);c.lineTo(z*.36,-z*.12);c.lineTo(z*.36,z*.12);c.lineTo(z*.5,z*.3);c.fill();for(i=0;i<8;i++){var yy=(i-3.5)*z*.045,ln=gi&&(i===2||i===5)?1.5:.78;c.strokeStyle=gi?'rgba(1,3,8,.96)':K.rgba(col,.5);c.lineWidth=z*(gi?.05:.035);c.beginPath();c.moveTo(-z*.1,yy);c.bezierCurveTo(-z*.3,yy*2.2,-z*.45,yy*2+Math.sin(t*2+i)*z*.1,-z*ln,yy*2.6+Math.sin(t*1.7+i)*z*.14);c.stroke();if(!gi&&(i===3||i===4||i===0)){G(-z*ln,yy*2.6+Math.sin(t*1.7+i)*z*.14,z*.24,'#bfe0ff',.95);D(-z*ln,yy*2.6+Math.sin(t*1.7+i)*z*.14,z*.04);}}
+      if(gi){c.globalCompositeOperation='lighter';c.strokeStyle='rgba(140,180,230,.4)';c.lineWidth=2;c.beginPath();c.moveTo(z*.75,0);c.quadraticCurveTo(z*.45,-z*.2,0,-z*.17);c.lineTo(-z*.12,-z*.1);c.stroke();G(-z*.03,-z*.04,z*.10,'#ffd86a',.55);D(-z*.03,-z*.04,z*.03,'rgba(255,230,150,.7)');c.fillStyle='#02050c';c.globalCompositeOperation='source-over';c.beginPath();c.arc(-z*.03,-z*.04,z*.014,0,TAU);c.fill();}else{for(i=0;i<9;i++)D(z*(.04+i*.07),z*(.09-Math.abs(i-4)*.006),z*.018,'#cfe6ff');D(-z*.04,-z*.03,z*.045,'#fff');}}
+  else if(k==='fish'||k==='hatchet'||k==='viper'||k==='dragon'||k==='gulper'){var H1={fish:.2,hatchet:.42,viper:.13,dragon:.14,gulper:.12}[k],T=Math.sin(t*7)*z*.07;c.fillStyle=K.rgba(col,.17);c.beginPath();c.moveTo(z*.55,0);c.bezierCurveTo(z*.35,-z*H1*1.5,-z*.1,-z*H1,-z*.5,T*.4);c.bezierCurveTo(-z*.1,z*H1*(k==='hatchet'?1.8:1),z*.35,z*H1*1.5,z*.55,0);c.fill();c.strokeStyle=K.rgba(col,.55);c.lineWidth=z*.022;c.stroke();
+      if(k!=='gulper'){c.fillStyle=K.rgba(col,.3);c.beginPath();c.moveTo(-z*.46,T*.4);c.lineTo(-z*.72,-z*.17+T);c.lineTo(-z*.62,T);c.lineTo(-z*.72,z*.17+T);c.fill();}var N=k==='hatchet'?8:k==='fish'?9:14;for(i=0;i<N;i++){var u=i/(N-1),x1=z*(.4-u*.82),y1=z*H1*(k==='hatchet'?1.05:.62)*Math.sin((u*.86+.12)*Math.PI);if(k==='gulper')continue;G(x1,y1,z*.075,k==='dragon'?'#6ad0ff':col,.8);D(x1,y1,z*.014);}D(z*.36,-z*H1*.32,z*.05,'#fff');
+      if(k==='viper'||k==='dragon'){c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=z*.014;for(i=0;i<5;i++){c.beginPath();c.moveTo(z*(.54-i*.035),z*.01);c.lineTo(z*(.545-i*.035),z*(.11-i*.008));c.stroke();}}
+      if(k==='viper'){c.strokeStyle=K.rgba(col,.6);c.beginPath();c.moveTo(z*.2,-z*.14);c.quadraticCurveTo(z*.3,-z*.6,z*.66,-z*.36+w*3);c.stroke();G(z*.66,-z*.36+w*3,z*.26,col,1);D(z*.66,-z*.36+w*3,z*.035);}
+      if(k==='dragon'){G(z*.33,z*.03,z*.3,'#ff2a2a',1);D(z*.33,z*.03,z*.045,'#ffb0a0');c.strokeStyle=K.rgba('#6ad0ff',.6);c.beginPath();c.moveTo(z*.42,z*.12);c.quadraticCurveTo(z*.5,z*.4,z*.4+w*4,z*.55);c.stroke();G(z*.4+w*4,z*.55,z*.2,'#6ad0ff',.9);}
+      if(k==='gulper'){c.fillStyle=K.rgba(col,.22);c.beginPath();c.moveTo(z*.2,-z*.06);c.lineTo(z*.72,-z*.14);c.quadraticCurveTo(z*.75,z*.42+w*4,z*.18,z*.12);c.fill();c.strokeStyle=K.rgba(col,.7);c.stroke();c.beginPath();c.moveTo(-z*.45,0);for(i=0;i<16;i++)c.lineTo(-z*.45-i*z*.055,Math.sin(t*3-i*.5)*z*.09);c.stroke();G(-z*1.3,Math.sin(t*3-7.5)*z*.09,z*.3,col,1);D(-z*1.3,Math.sin(t*3-7.5)*z*.09,z*.035);}}
+  else if(k==='krill'){for(i=0;i<9;i++){var kx=-z*.4+i*z*.10,ky=Math.sin(i*.4)*-z*.1;body(function(){c.ellipse(kx,ky,z*.075,z*.11,0,0,TAU);},.4);c.strokeStyle=K.rgba(col,.4);c.lineWidth=z*.02;c.beginPath();c.moveTo(kx,ky+z*.08);c.lineTo(kx-z*.05+Math.sin(t*12+i)*z*.04,ky+z*.26);c.stroke();if(i%2){G(kx,ky+z*.1,z*.13,col,.9);D(kx,ky+z*.1,z*.022);}}D(z*.44,-z*.05,z*.05,'#fff');LN([z*.44,-z*.06,z*.85,-z*.25+w*2],col,z*.015,.5);LN([z*.44,-z*.04,z*.9,-z*.05],col,z*.015,.5);}
+  else if(k==='tube'){for(i=0;i<90;i++){var q1=i%15,q2=i/15|0,xx=-z*.62+q1*z*.088,yy2=(q2-2.5)*z*.085*(1-q1*.012),on2=.35+.65*Math.max(0,Math.sin(t*3-q1*.45));G(xx,yy2,z*.085,col,on2*.8);D(xx,yy2,z*.012,K.rgba('#ffffff',on2));}}
+  else if(k==='siph'){for(i=0;i<34;i++){var sx1=z*.7-i*z*.042,sy1=Math.sin(t*1.4-i*.28)*z*.17,o3=.4+.6*Math.max(0,Math.sin(t*3-i*.35));G(sx1,sy1,z*.1,i%5?col:'#8ad8ff',o3*.8);D(sx1,sy1,z*.013);if(i%2){c.strokeStyle=K.rgba(col,.28);c.lineWidth=1;c.beginPath();c.moveTo(sx1,sy1);c.quadraticCurveTo(sx1-z*.03,sy1+z*.14,sx1+Math.sin(t+i)*z*.05,sy1+z*(.22+(i%3)*.06));c.stroke();}}}
+  else if(k==='vamp'){body(function(){c.ellipse(z*.18,0,z*.4,z*.3,0,0,TAU);},.22,'#a03a5a');body(function(){c.moveTo(0,-z*.28);c.lineTo(-z*.66,-z*.42+w*4);c.quadraticCurveTo(-z*.5,-z*.12,-z*.68,0);c.quadraticCurveTo(-z*.5,z*.12,-z*.66,z*.42-w*4);c.lineTo(0,z*.28);},.24,'#a03a5a');body(function(){c.ellipse(z*.36,-z*.3,z*.16,z*.07,-.7+w*.3,0,TAU);c.ellipse(z*.36,z*.3,z*.16,z*.07,.7-w*.3,0,TAU);},.4,'#a03a5a');G(z*.22,-z*.05,z*.2,'#5ab0ff',.9);D(z*.22,-z*.05,z*.07,'#bfe4ff');[-.42,-.2,0,.2,.42].forEach(function(e,i){var o=.5+.5*Math.sin(t*4+i*1.4);G(-z*.67,e*z,z*.2,col,o);D(-z*.67,e*z,z*.03);});}
+  else if(k==='angler'){body(function(){c.ellipse(0,z*.05,z*.44,z*.36,0,0,TAU);},.18,'#6a8a9a');c.strokeStyle=K.rgba('#8ab0c0',.5);c.lineWidth=z*.025;c.beginPath();c.ellipse(0,z*.05,z*.44,z*.36,0,0,TAU);c.stroke();body(function(){c.moveTo(-z*.38,z*.05);c.lineTo(-z*.72,-z*.16+w*3);c.lineTo(-z*.72,z*.26-w*3);},.25,'#6a8a9a');c.strokeStyle='rgba(230,255,250,.75)';c.lineWidth=z*.02;c.beginPath();c.moveTo(z*.42,z*.0);for(i=0;i<8;i++)c.lineTo(z*(.42-i*.045),z*(.0+(i%2?.11:.02)+i*.022));c.stroke();D(z*.2,-z*.1,z*.035,'#dff');c.strokeStyle=K.rgba(col,.6);c.beginPath();c.moveTo(z*.05,-z*.28);c.quadraticCurveTo(z*.2,-z*.85,z*.68,-z*.42+w*4);c.stroke();G(z*.68,-z*.42+w*4,z*.55,col,1);D(z*.68,-z*.42+w*4,z*.065);}
+  else if(k==='cuke'){body(function(){c.ellipse(0,0,z*.55,z*.25,0,0,TAU);},.22,'#c06a9a');for(i=0;i<26;i++){var q4=i*2.4,r4=Math.sqrt(i/26);G(Math.cos(q4)*r4*z*.5,Math.sin(q4)*r4*z*.22,z*.08,col,.45+.45*Math.sin(t*2+i));}for(i=0;i<7;i++){LN([z*(-.3+i*.1),z*.2,z*(-.32+i*.1)+w*2,z*.38],'#c06a9a',z*.03,.5);}body(function(){c.moveTo(z*.1,-z*.2);c.quadraticCurveTo(z*.4,-z*.62,z*.6,-z*.36+w*3);c.quadraticCurveTo(z*.5,-z*.2,z*.4,-z*.16);},.24,'#c06a9a');}
+  c.restore();}
+function sub(c,x,y,s,f,a,la,t){c.save();c.translate(x,y);c.scale(f,1);c.rotate(a);c.fillStyle='#1c2430';c.fillRect(-s*.86,-s*.07,s*.2,s*.14);c.save();c.translate(-s*.88,0);c.scale(1,Math.abs(Math.sin(t*14))*.8+.2);c.fillStyle='#8a94a4';c.fillRect(-s*.05,-s*.28,s*.08,s*.56);c.restore();var g=c.createLinearGradient(0,-s*.4,0,s*.4);g.addColorStop(0,'#ffe27a');g.addColorStop(.5,'#f2ae2e');g.addColorStop(1,'#8a4a10');c.fillStyle=g;NG.rr(c,-s*.72,-s*.34,s*1.3,s*.68,s*.33);c.fill();c.fillStyle='#d8901e';NG.rr(c,-s*.28,-s*.56,s*.46,s*.3,s*.08);c.fill();c.fillStyle='#6a3a0c';c.fillRect(-s*.05,-s*.72,s*.06,s*.2);c.fillStyle='#2a3444';NG.rr(c,-s*.62,s*.34,s*1.06,s*.11,s*.05);c.fill();c.fillStyle='#0c2a3a';c.beginPath();c.arc(s*.34,-s*.02,s*.29,0,TAU);c.fill();var q=c.createRadialGradient(s*.26,-s*.12,2,s*.34,0,s*.28);q.addColorStop(0,'#d8fbff');q.addColorStop(.5,'#4ab8d0');q.addColorStop(1,'#0f4a62');c.fillStyle=q;c.beginPath();c.arc(s*.34,-s*.02,s*.24,0,TAU);c.fill();c.fillStyle='#10222e';c.beginPath();c.arc(s*.34,s*.04,s*.10,0,TAU);c.fill();c.beginPath();c.ellipse(s*.34,s*.2,s*.16,s*.09,0,0,TAU);c.fill();[-.42,-.12].forEach(function(e){c.fillStyle='#0c2a3a';c.beginPath();c.arc(s*e,0,s*.1,0,TAU);c.fill();c.fillStyle='#ffe9a0';c.beginPath();c.arc(s*e,0,s*.065,0,TAU);c.fill();});c.fillStyle='#39424f';c.fillRect(s*.36,s*.3,s*.18,s*.1);c.fillStyle=la>.5?'#fffbe0':'#5a6470';c.beginPath();c.arc(s*.58,s*.35,s*.08,0,TAU);c.fill();c.restore();}
+function bg(c,w,h,m,t){var a=L(1-m/900,0,1),b=L(1-m/200,0,1);var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,K.mix('#01040a',b>.4?'#0f6a94':'#083a60',a));g.addColorStop(1,K.mix('#010207','#04243f',a));c.fillStyle=g;c.fillRect(-20,-20,w+40,h+40);if(a>.15){c.save();c.globalCompositeOperation='lighter';for(var i=0;i<5;i++){var x=w*(.1+i*.22)+Math.sin(t*.3+i)*30;var q=c.createLinearGradient(0,0,0,h*.9);q.addColorStop(0,'rgba(120,210,255,'+.10*a+')');q.addColorStop(1,'rgba(120,210,255,0)');c.fillStyle=q;c.beginPath();c.moveTo(x-18,-10);c.lineTo(x+22,-10);c.lineTo(x+110,h);c.lineTo(x-90,h);c.fill();}c.restore();}}
+function wallPath(c,s){var y0=S.cy-H*.42/U-1,y1=y0+H/U+2,y,e=s<0?-60:W+60;c.beginPath();c.moveTo(e,sy(y0));for(y=y0;y<=y1;y+=.28)c.lineTo(sx(s<0?wl(y):wr(y)),sy(y));c.lineTo(e,sy(y1));c.closePath();}
+var lc=null;
+function draw(c,w,h,dt,t){if(!S)return;U=Math.min(64,Math.max(44,Math.min(w/8.4,h/12)));var m=S.y*M,i,la=S.la,X=sx(S.x),Y=sy(S.y);bg(c,w,h,m,S.t);
+  S.snow.forEach(function(q){var y=((q[1]*h-S.cy*U*q[2]*.7+S.t*7)%h+h)%h,x=((q[0]*w-S.cx*U*q[2]*.7+Math.sin(S.t*.4+q[3])*8)%w+w)%w;c.fillStyle='rgba(190,225,240,'+.22*q[2]+')';c.fillRect(x,y,1.6*q[2],1.6*q[2]);});
+  /* 暗い地形 */var am=L(1-m/900,0,1),wc=K.mix('#04070f','#0a2438',am);c.fillStyle=wc;c.lineWidth=2;c.strokeStyle='rgba(110,170,200,'+(.13+.12*am)+')';[-1,1].forEach(function(s){wallPath(c,s);c.fill();c.stroke();});var vis=function(q,r){return Math.abs(sy(q.y)-h/2)<h/2+r*U;};function rock(r,f,st){var R=NG.seed(r.s+1);c.fillStyle=f;c.beginPath();for(var i=0;i<=11;i++){var a=i/11*TAU,q=r.r*(i===11?1:.86+R()*.24);if(i===0||i===11)q=r.r;c.lineTo(sx(r.x)+Math.cos(a)*q*U,sy(r.y)+Math.sin(a)*q*U*.92);}c.closePath();c.fill();if(st){c.strokeStyle=st;c.stroke();}}
+  S.rk.forEach(function(r){if(vis(r,3))rock(r,wc,'rgba(110,170,200,'+(.13+.12*am)+')');});
+  /* 海底 */if(sy(BOT)<h+40){c.fillStyle='#0a0f18';c.fillRect(-20,sy(BOT)+18,w+40,h);}
+  /* ダイオウイカは影なので、明かりの前に */S.cr.forEach(function(q){if(q.c.k==='giant'&&vis(q,5)){NG.glow(c,sx(q.x),sy(q.y),q.c.z*U*.9,'#1f5a8a',.5);c.save();c.translate(sx(q.x),sy(q.y));creature(c,q.c,q.t,U,q.d,1);c.restore();}});
+  /* ライトで照らされた地形 */if(la>.02){if(!lc||lc.width!==Math.ceil(w)||lc.height!==Math.ceil(h)){lc=document.createElement('canvas');lc.width=Math.ceil(w);lc.height=Math.ceil(h);}var k=lc.getContext('2d');k.globalCompositeOperation='source-over';k.clearRect(0,0,w,h);var o=c;c=k;var rc=k.createLinearGradient(0,0,w,h);rc.addColorStop(0,'#6a8a92');rc.addColorStop(1,'#4a6470');[-1,1].forEach(function(s){wallPath(k,s);k.fillStyle=rc;k.fill();for(var z=1;z<4;z++){k.save();k.clip();k.translate(s*z*U*.42,0);wallPath(k,s);k.fillStyle='rgba(10,26,36,.30)';k.fill();k.restore();wallPath(k,s);}});S.rk.forEach(function(r){if(!vis(r,3))return;rock(r,'#5f7f88','#9fc0c4');k.fillStyle='rgba(10,26,36,.34)';k.beginPath();k.ellipse(sx(r.x)+r.r*U*.18,sy(r.y)+r.r*U*.3,r.r*U*.62,r.r*U*.46,0,0,TAU);k.fill();});S.mn.forEach(function(q){if(vis(q,2))mine(k,sx(q.x),sy(q.y),U*.42,t);});c=o;
+      k.globalCompositeOperation='destination-in';var R=U*(6.2+lv('r')*.2),g=k.createRadialGradient(X,Y,U*.4,X,Y,R);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.5,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(0,0,w,h);c.globalAlpha=la;c.drawImage(lc,0,0);c.globalAlpha=1;
+      c.save();c.globalCompositeOperation='lighter';c.translate(X+S.face*U*.55,Y+U*.3);c.rotate(S.face*(S.ang+.34)+(S.face<0?Math.PI:0));g=c.createRadialGradient(0,0,0,0,0,U*6.5);g.addColorStop(0,'rgba(255,248,214,'+.42*la+')');g.addColorStop(1,'rgba(180,230,240,0)');c.fillStyle=g;c.beginPath();c.moveTo(0,0);c.arc(0,0,U*6.5,-.36,.36);c.fill();c.restore();}
+  S.mn.forEach(function(q){if(vis(q,2)&&Math.sin(S.t*3+q.p)>.6)NG.glow(c,sx(q.x),sy(q.y),U*.3,'#ff4a3a',.8);});
+  /* わき出る泡 */S.bb.forEach(function(q){if(!vis(q,4))return;for(i=0;i<14;i++){var u=(i/14+S.t*.22)%1,x=sx(q.x)+Math.sin(u*9+i)*U*.4,y=sy(q.y)-u*U*3.4;c.strokeStyle='rgba(170,240,255,'+(1-u)*(q.a>0?.75:.15)+')';c.lineWidth=1.4;c.beginPath();c.arc(x,y,2+u*6,0,TAU);c.stroke();}if(q.a>0)NG.glow(c,sx(q.x),sy(q.y)-U,U*1.6,'#7fe8ff',.2);});
+  /* 生きもの */S.cr.forEach(function(q){if(q.c.k==='giant'||!vis(q,2.5))return;var a=(1-la*.72)*(1-q.fl*.55)*(q.done?.55:1);for(i=0;i<q.n;i++){c.save();c.translate(sx(q.x)+(i-(q.n-1)/2)*U*.55,sy(q.y)+Math.sin(i*2.4+q.t)*U*.3);creature(c,q.c,q.t+i,U*1.12,q.vx<0?-1:1,a);c.restore();}});
+  if(S.near&&!S.end){var q=S.near.q,r=U*(.75+q.c.z*.35),x=sx(q.x),y=sy(q.y);c.lineWidth=4;c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();c.strokeStyle='#fff';c.beginPath();c.arc(x,y,r,-Math.PI/2,-Math.PI/2+TAU*L(q.k,0,1));c.stroke();}
+  if(!(S.inv>0&&Math.sin(S.inv*30)>0)){NG.glow(c,X,Y,U*1.5,'#ffd98a',.14+.1*la);sub(c,X,Y,U*.72,S.face,S.ang,la,S.t*(Math.hypot(S.vx,S.vy)>.6?1:.2));}
+  P.draw(c);if(S.warn>0){c.fillStyle='rgba(255,40,20,'+(.10+.08*Math.sin(t*9))+')';c.fillRect(-20,-20,w+40,h+40);}
+  if(S.mt>0){c.globalAlpha=L(S.mt*2,0,1);c.font='700 15px "Zen Kaku Gothic New",sans-serif';var mw=c.measureText(S.msg).width+30;c.fillStyle='rgba(2,10,18,.8)';NG.rr(c,w/2-mw/2,h*.78-16,mw,32,16);c.fill();c.fillStyle=S.mc;c.textAlign='center';c.textBaseline='middle';c.fillText(S.msg,w/2,h*.78);c.globalAlpha=1;}
+  if(S.ptr&&!S.end){c.strokeStyle='rgba(160,235,255,.4)';c.lineWidth=2;c.beginPath();c.arc(S.ptr.x,S.ptr.y,20+Math.sin(t*6)*2,0,TAU);c.stroke();}NG.vig(c,w,h,.5);}
+function mine(c,x,y,r,t){c.fillStyle='#7a6a5a';for(var i=0;i<8;i++){c.save();c.translate(x,y);c.rotate(i/8*TAU);c.fillRect(-r*.09,-r*1.3,r*.18,r*.5);c.restore();}var g=c.createRadialGradient(x-r*.3,y-r*.3,1,x,y,r);g.addColorStop(0,'#c0a890');g.addColorStop(1,'#4a3a30');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
+function art(c,w,h){bg(c,w,h,760,1);var i,r=NG.seed(5);for(i=0;i<70;i++){c.fillStyle='rgba(190,225,240,'+r()*.3+')';c.fillRect(r()*w,r()*h,2,2);}c.fillStyle='#02060e';c.beginPath();c.moveTo(0,h);c.lineTo(0,h*.55);for(i=0;i<9;i++)c.lineTo(w*i*.035,h*(.6+i*.045+r()*.05));c.lineTo(w*.34,h);c.fill();c.beginPath();c.moveTo(w,h);c.lineTo(w,h*.25);for(i=0;i<9;i++)c.lineTo(w*(1-i*.02),h*(.3+i*.08+r()*.03));c.fill();
+  function at(k,x,y,s,d,t){c.save();c.translate(w*x,h*y);creature(c,CR.filter(function(q){return q.k===k;})[0],t||1,h*s,d||1,1);c.restore();}at('siph',.30,.17,.34,1,2);at('atolla',.62,.34,.52,1,1.2);at('angler',.80,.68,.56,-1,2);at('fish',.55,.84,.34,1);at('fish',.46,.78,.28,1);at('squid',.88,.22,.42,-1,1);at('jelly',.08,.30,.34,1,.6);at('dots',.38,.92,.24);at('viper',.12,.86,.42,1,1);
+  NG.glow(c,w*.32,h*.52,h*.4,'#ffd98a',.28);sub(c,w*.32,h*.53,h*.24,1,.08,0,1);NG.vig(c,w,h,.55);}
+NG.game({id:'abyss',key:'noir_abyss_v1',def:{best:0,cash:0,up:{},bk:{}},music:{bpm:58,drum:0,ch:[[33,45,52,56,59],[30,42,49,52,57],[35,47,50,54,57],[28,40,47,51,56]],lead:.45,vol:.6,pad:'sine'},
+ resize:function(w,h){W=w;H=h;},art:art,stat:function(s){return'最深 <b>'+(s.best||0)+'m</b>　図鑑 <b>'+Object.keys(s.bk||{}).length+'</b>/'+CR.length+'　研究費 <b>'+(s.cash||0)+'</b>';},onTitle:function(){$('shop').className=$('zukan').className='pan';begin();S.y=S.cy=70;S.lamp=false;S.la=0;S.x=S.cx=midx(70);},start:function(){keys={};begin();NG.ban('DIVE','限界深度 '+lim()+'m',1.3);},idle:function(dt){S.t+=dt;S.y+=dt*.8;S.x=S.cx=midx(S.y);S.cy=S.y;S.cr.forEach(function(q){q.t+=dt;});},update:update,draw:draw,
+ down:function(p){if(S)S.ptr={x:p.x,y:p.y,id:p.id};},move:function(p){if(S&&S.ptr&&S.ptr.id===p.id){S.ptr.x=p.x;S.ptr.y=p.y;}},up:function(p){if(S&&S.ptr&&S.ptr.id===p.id)S.ptr=null;},key2:function(k,d,r){keys[k]=d;if(d&&!r&&(k===' '||k==='space'))lamp();},get S(){return S;},T:{lamp:lamp,midx:midx,zukan:zukan,shop:shop,CR:CR,wl:wl,wr:wr}});
+})();
+</script>
+</body>
+</html>
